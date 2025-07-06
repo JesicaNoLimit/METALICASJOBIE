@@ -1,0 +1,513 @@
+/* jesica css style */
+html {
+  scroll-behavior: smooth;
+}
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #ffffff;
+  background-color: #1e2a38; /* azul oscuro para fondo */
+  line-height: 1.6;
+}
+
+/* contenedor general */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* contenedor flex para nav/header */
+.container-flex {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* nav-container */
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: #2c3e50; /* barra header gris-azulado */
+}
+
+/* logo imagen */
+.logo-img {
+  height: 60px;
+  width: auto;
+}
+
+/* nav (desktop) */
+.nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  list-style: none;
+}
+
+.nav ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-direction: row;
+}
+
+ul {
+  list-style: none;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #ffffff; /* blanco */
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.nav a:hover {
+  color: #00aaff; /* azul más intenso al pasar */
+}
+
+/* Hero */
+.hero-section {
+  /*nombro la capa oscura con relative*/
+   position: relative;
+  background-image: url("../imagenes/imagenHero.png");
+  background-size: cover;
+  background-position: center;
+  padding: 120px 20px;
+  color: rgb(171, 212, 225);
+  text-align: center;
+  min-height: 60vh;
+}
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+/* La capa oscura */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+.hero-content p {
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 60px 20px;
+    min-height: 70vh; /* ✅ Esto asegura que ocupe suficiente altura */
+  }
+
+  .hero-content h1 {
+    font-size: 28px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 28px; /* más pequeño en móvil */
+    line-height: 1.3;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    padding: 0 10px;
+  }
+
+  .btn {
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+}
+
+/* Estilo base para todos los botones */
+.btn {
+  display: inline-block;
+  background-color: #004a7c;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Solo para botones destacados (como el del Hero) */
+.btn-grande {
+  display: inline-block;
+  background-color: #004a7c;
+  color: white;
+  padding: 60px 90px;
+  font-size: 55px;
+  min-width: 60px;
+  min-height: 60px;
+  line-height: 1;
+  color: white;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+@media (max-width: 768px) {
+  .btn-grande {
+    padding: 12px 20px !important;
+    font-size: 1rem !important;
+    width: 100% !important;
+    max-width: 300px;
+    display: block;
+    margin: 0 auto;
+    line-height: 1.2;
+    white-space: normal;
+    border-radius: 8px;
+  }
+}
+.btn:hover {
+  background-color: #003857;
+}
+
+/* Secciones */
+.seccion {
+  padding: 30px 20px;
+  color: #f0f0f0;
+  font-size: 18px;
+  line-height: 1.8;
+}
+.seccion p {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 20px auto; /* centrado + margen inferior */
+}
+
+/* Centramos títulos en secciones normales */
+.seccion h2,
+.seccion h3 {
+  text-align: center;
+  margin: 0 auto 20px auto;
+}
+
+.seccion h2 {
+  font-size: 32px;
+  color: #ffffff;
+}
+
+/* Sub secciones */
+.sub-seccion {
+  padding: 40px 20px;
+  text-align: center;
+  background-color: #1e2a38;
+}
+
+.sub-seccion h2 {
+  font-size: 30px;
+  color: #00aaff;
+  margin-bottom: 15px;
+}
+
+.sub-seccion p {
+  color: #e0e0e0;
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto 40px auto;
+}
+
+.sub-seccion img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-top: 20px; /* si antes era mayor, bájalo */
+  margin-bottom: 20px; /* añade un poco para separarlo del texto siguiente */
+}
+
+/* SUB-NAV: Estilo limpio, horizontal en desktop, vertical en mobile */
+.sub-nav {
+  margin: 20px auto; /* espacio con respecto al header */
+  text-align: center;
+}
+
+.sub-nav ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  background: none; /* sin fondo */
+}
+
+.sub-nav li {
+  margin: 0;
+}
+
+.sub-nav a {
+  color: #ffffff; /* blanco */
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.sub-nav a:hover {
+  color: #00aaff;
+}
+
+/* Mobile: vertical */
+@media (max-width: 768px) {
+  .sub-nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+/* Formulario */
+.formulario-caja {
+  background: linear-gradient(145deg, #3a3a45, #2c2c34);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  max-width: 600px;
+  margin: 40px auto;
+  border: 1px solid #555;
+}
+
+.formulario-caja input,
+.formulario-caja textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: #f1f1f1;
+  font-size: 16px;
+}
+
+.formulario-caja label {
+  font-weight: bold;
+  color: #ddd;
+}
+
+/* Animación index */
+#titulo-animado span {
+  display: inline-block;
+  opacity: 0;
+  margin-right: 10px;
+}
+
+/* Servicios / proyectos */
+.section {
+  padding: 40px 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.service,
+.project {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  color: #2c3e50;
+}
+
+.services,
+.galleryservice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(250px, 1fr));
+  gap: 20px;
+}
+/* Corrección responsiva para los recuadros de servicios */
+@media (max-width: 1024px) {
+  .services {
+    grid-template-columns: 1fr; /* una columna en móvil */
+    padding: 0 1rem; /* espacio a los lados para que no se peguen */
+  }
+  .service {
+    max-width: 100%;
+  }
+}
+/* Menú hamburguesa */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  z-index: 1000; /* Asegura que está encima */
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #ffffff; /* blanco */
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Hover: cambia a azul claro */
+.hamburger:hover span {
+  background: #67c6e3;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav {
+    position: absolute;
+    top: 100px; /* justo debajo del header */
+    right: 0;
+    width: 160px; /* más estrecho */
+    background: #2c3e50; /* mismo color que header */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+  }
+
+  .nav.active {
+    max-height: 400px;
+    width: 160px;
+    padding: 0;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    padding: 5px;
+    margin: 0;
+  }
+
+  .nav ul li {
+    padding: 8px 20px;
+    width: 100%;
+  }
+
+  .nav ul li a {
+    color: #ffffff;
+    font-size: 16px;
+    width: 100%;
+    display: block;
+  }
+
+  .nav ul li a:hover {
+    color: #67c6e3;
+  }
+}
+
+/* BOTÓN SUBIR */
+#btn-top {
+  position: fixed;
+  bottom: 20px; /* igual margen que WhatsApp */
+  left: 50%; /* centrado horizontal */
+  transform: translateX(-50%); /* centra exacto */
+  background: #3498db; /* azul */
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 45px; /* más pequeño */
+  height: 45px;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  cursor: pointer;
+  z-index: 998;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s, opacity 0.3s;
+  animation: pulse 2s infinite;
+}
+
+#btn-top.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#btn-top:hover {
+  transform: translateX(-50%) scale(1.1);
+  background: #2980b9;
+}
+
+/* ====== MENSAJES DE ERROR EN FORMULARIO ====== */
+.error {
+  color: red;
+  font-size: 0.9em;
+  margin-top: 5px;
+  display: block;
+}
+
+#mensaje-gracias .btn {
+  display: flex;
+  justify-content: center; /* centrado horizontal */
+  align-items: center;     /* centrado vertical */
+  text-align: center;
+  height: 50px;
+  padding: 0 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  background-color: #007bff;
+  color: white;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  min-width: 200px; /* opcional: mantiene buen ancho */
+}
+
+#mensaje-gracias .btn:hover {
+  background-color: #0056b3;
+}
