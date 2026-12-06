@@ -1,0 +1,152 @@
+---
+import { getDictionary, type Locale } from '../i18n/dictionaries';
+import { getPagePath } from '../i18n/routes';
+import AboutIllustration from './AboutIllustration.astro';
+import Button from './Button.astro';
+import Heading from './Heading.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const { locale } = Astro.props as { locale: Locale };
+const copy = getDictionary(locale);
+const content = copy.aboutPage;
+---
+
+<BaseLayout
+  locale={locale}
+  currentPage="about"
+  title={content.title}
+  description={content.lead}
+>
+  <section class="editorial-hero about-hero" aria-labelledby="about-title">
+    <div class="container editorial-hero__grid">
+      <div class="editorial-hero__copy">
+        <p class="eyebrow">{content.eyebrow}</p>
+        <Heading id="about-title" level={1}>{content.title}</Heading>
+        <p class="editorial-lead">{content.lead}</p>
+        <a class="text-link" href={getPagePath(locale, 'services')}
+          >{copy.nav.services}<span aria-hidden="true"> ↗</span></a
+        >
+      </div>
+      <AboutIllustration title={content.heroAlt} />
+    </div>
+  </section>
+
+  <section
+    class="editorial-section philosophy-section"
+    aria-labelledby="philosophy-title"
+  >
+    <div class="container philosophy-grid">
+      <p class="eyebrow">{content.philosophyLabel}</p>
+      <div>
+        <Heading id="philosophy-title" level={2}
+          >{content.philosophyTitle}</Heading
+        >
+        <p class="editorial-copy">{content.philosophyBody}</p>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="editorial-section values-section"
+    aria-labelledby="values-title"
+  >
+    <div class="container">
+      <div class="editorial-section__heading">
+        <p class="eyebrow">{content.valuesLabel}</p>
+        <Heading id="values-title" level={2}>{content.valuesTitle}</Heading>
+      </div>
+      <ol class="value-editorial-list">
+        {
+          content.values.map((value, index) => (
+            <li id={`value-${value.id}`}>
+              <span class="value-editorial-list__number">0{index + 1}</span>
+              <div>
+                <>
+                  <h3>{value.title}</h3>
+                  <p>{value.body}</p>
+                </>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section
+    class="editorial-section materials-section"
+    aria-labelledby="materials-title"
+  >
+    <div class="container materials-grid">
+      <div class="materials-intro">
+        <p class="eyebrow">{content.materialsLabel}</p>
+        <Heading id="materials-title" level={2}
+          >{content.materialsTitle}</Heading
+        >
+        <p class="editorial-copy">{content.materialsBody}</p>
+      </div>
+      <ul class="material-list">
+        {
+          content.materials.map((material, index) => (
+            <li>
+              <span class="material-list__number">0{index + 1}</span>
+              <div>
+                <>
+                  <h3>{material.title}</h3>
+                  <p>{material.body}</p>
+                </>
+              </div>
+              <span class="material-list__rule" aria-hidden="true" />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section
+    class="editorial-section process-section"
+    aria-labelledby="about-process-title"
+  >
+    <div class="container process-editorial-grid">
+      <div>
+        <p class="eyebrow">{content.processLabel}</p><Heading
+          id="about-process-title"
+          level={2}>{content.processTitle}</Heading
+        >
+      </div>
+      <div>
+        <ol class="process-line">
+          {
+            copy.home.processSteps.map((step) => (
+              <li>
+                <>
+                  <span>{step.number}</span>
+                  <h3>{step.title}</h3>
+                </>
+              </li>
+            ))
+          }
+        </ol><p class="editorial-copy">{content.processBody}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-cta" aria-labelledby="about-cta-title">
+    <div class="container about-cta__inner">
+      <div>
+        <p class="eyebrow">{copy.home.demoNotice}</p><Heading
+          id="about-cta-title"
+          level={2}>{content.ctaTitle}</Heading
+        ><p>{content.ctaBody}</p>
+      </div>
+      <div class="about-cta__actions">
+        <Button href={getPagePath(locale, 'services')}
+          >{content.servicesLink}</Button
+        ><a class="button button--secondary" href={getPagePath(locale, 'quote')}
+          >{content.quoteLink}</a
+        >
+      </div>
+    </div>
+  </section>
+</BaseLayout>

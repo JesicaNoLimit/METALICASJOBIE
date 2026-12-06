@@ -1,0 +1,45 @@
+---
+const { alt, caption } = Astro.props as { alt: string; caption: string };
+---
+
+<figure class="hero-visual">
+  <svg
+    class="hero-visual__drawing"
+    viewBox="0 0 720 560"
+    role="img"
+    aria-labelledby="hero-visual-title"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title id="hero-visual-title">{alt}</title>
+    <path
+      class="drawing-grid"
+      d="M60 100H660M60 180H660M60 260H660M60 340H660M60 420H660M120 60V500M220 60V500M320 60V500M420 60V500M520 60V500M620 60V500"
+    ></path>
+    <path
+      class="drawing-structure"
+      d="M105 474V168l248-94 260 82v318H493V226L355 181l-164 63v230H105Z"
+    ></path>
+    <path
+      class="drawing-structure drawing-structure--fine"
+      d="M191 474V244l164-63 138 45v248M355 181v293M493 226v248M105 168l86 76M353 74l2 107M613 156l-120 70"
+    ></path>
+    <path
+      class="drawing-detail"
+      d="M191 338h302M191 402h302M248 221v253M430 205v269M493 226l120-70M105 168l248-94"
+    ></path>
+    <path class="drawing-accent" d="M355 181v157m0 64v72m138-248v70m0 48v60"
+    ></path>
+    <path
+      class="drawing-callout"
+      d="M105 128H58V96m508 13h47v-33M544 474h69v29M191 338h-62m502 0h-54"
+    ></path>
+    <circle class="drawing-node" cx="355" cy="181" r="8"></circle>
+    <circle class="drawing-node" cx="493" cy="226" r="8"></circle>
+    <circle class="drawing-node" cx="191" cy="244" r="8"></circle>
+    <path class="drawing-ground" d="M64 500H658"></path>
+  </svg>
+  <figcaption>
+    <span class="eyebrow">{caption}</span><span aria-hidden="true">MJ — 01</span
+    >
+  </figcaption>
+</figure>

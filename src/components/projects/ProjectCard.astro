@@ -1,0 +1,67 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../../i18n/dictionaries';
+import { getDictionary } from '../../i18n/dictionaries';
+import { getProjectPath, type ProjectPathMap } from '../../i18n/projects';
+const {
+  project,
+  locale,
+  categories,
+  paths,
+  index = 0,
+} = Astro.props as {
+  project: CollectionEntry<'projects'>;
+  locale: Locale;
+  categories: CollectionEntry<'categories'>[];
+  paths: ProjectPathMap;
+  index?: number;
+};
+const copy = getDictionary(locale);
+const data = project.data;
+const category = categories.find(
+  (entry) => entry.data.categoryId === data.categoryIds[0],
+);
+const hero =
+  data.images.find((image) => image.role === 'hero') ?? data.images[0];
+const href = getProjectPath(paths, locale, data.projectId) ?? '#';
+---
+
+<article
+  class="project-card"
+  data-project-card
+  data-category={data.categoryIds[0]}
+>
+  <a
+    class="project-card__visual"
+    href={href}
+    aria-label={`${copy.portfolioPage.openProject}: ${data.title}`}
+  >
+    <img
+      src={hero.src}
+      alt={hero.alt}
+      width={hero.width}
+      height={hero.height}
+      loading={index < 2 ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+    <span class="project-card__number"
+      >{String(index + 1).padStart(2, '0')}</span
+    >
+  </a>
+  <div class="project-card__body">
+    <div class="project-card__meta">
+      <span>{category?.data.label}</span><span class="project-card__badge"
+        >{copy.portfolioPage.concept}</span
+      >
+    </div>
+    <h3><a href={href}>{data.title}</a></h3>
+    <p>{data.summary}</p>
+    <p class="project-card__materials">
+      <span>{copy.portfolioPage.materials}:</span>
+      {data.materials.join(' · ')}
+    </p>
+    <a class="text-link" href={href}
+      >{copy.portfolioPage.openProject}<span aria-hidden="true"> ↗</span></a
+    >
+  </div>
+</article>

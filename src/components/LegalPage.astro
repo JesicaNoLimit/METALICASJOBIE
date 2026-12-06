@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Heading from './Heading.astro';
+import { getDictionary, type Locale } from '../i18n/dictionaries';
+import { getPagePath } from '../i18n/routes';
+import { getContactLegal } from '../i18n/contact-legal';
+
+const { locale } = Astro.props as { locale: Locale };
+const copy = getDictionary(locale);
+const content = getContactLegal(locale).legal;
+---
+
+<BaseLayout
+  locale={locale}
+  currentPage="legal"
+  title={content.title}
+  description={content.lead}
+>
+  <section class="legal-hero" aria-labelledby="legal-title">
+    <div class="container legal-hero__inner">
+      <p class="eyebrow">{content.eyebrow}</p>
+      <Heading id="legal-title" level={1}>{content.title}</Heading>
+      <p class="editorial-lead">{content.lead}</p>
+      <p class="legal-review-notice">{content.reviewNotice}</p>
+    </div>
+  </section>
+
+  <div class="container legal-document">
+    <nav class="legal-toc" aria-label={content.contents}>
+      <h2>{content.contents}</h2>
+      <ol>
+        {
+          content.sections.map((section) => (
+            <li>
+              <a href={`#${section.id}`}>{section.title}</a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <div class="legal-sections">
+      {
+        content.sections.map((section) => (
+          <section id={section.id} aria-labelledby={`${section.id}-title`}>
+            <Heading id={`${section.id}-title`} level={2}>
+              {section.title}
+            </Heading>
+            <p>{section.body}</p>
+            <ul>
+              {section.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <nav class="legal-related" aria-label={copy.footerPrimary}>
+        <a href={getPagePath(locale, 'contact')}
+          >{content.contactLink}<span aria-hidden="true"> ↗</span></a
+        >
+        <a href={getPagePath(locale, 'quote')}
+          >{content.quoteLink}<span aria-hidden="true"> ↗</span></a
+        >
+      </nav>
+    </div>
+  </div>
+</BaseLayout>

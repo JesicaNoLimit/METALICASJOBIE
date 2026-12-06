@@ -1,0 +1,13 @@
+---
+const { title, items, number } = Astro.props as {
+  title: string;
+  items: string[];
+  number: string;
+};
+---
+
+<section class="service-attribute" aria-labelledby={`attribute-${number}`}>
+  <span class="service-attribute__number">{number}</span>
+  <h2 id={`attribute-${number}`}>{title}</h2>
+  <ul>{items.map((item) => <li>{item}</li>)}</ul>
+</section>

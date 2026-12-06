@@ -1,5 +1,9 @@
 # Requisitos de producto
 
+## Registro de verificación integrada
+
+La implementación y el estado comprobado requisito por requisito se mantienen en [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md). Las páginas no se consideran listas para publicación por el hecho de estar implementadas: continúan `noindex`, las traducciones GL/EN requieren revisión humana, los textos legales son provisionales y las imágenes definitivas no están autorizadas/producidas.
+
 ## 1. Objetivo del producto
 
 Crear una web corporativa contemporánea y accesible que presente METÁLICAS JOBIE, sus servicios y un portfolio de trabajos; facilite una solicitud estructurada de presupuesto; y permita consultar la experiencia en español, gallego e inglés y en tema claro u oscuro.
@@ -78,3 +82,10 @@ Requisitos de interacción y datos están detallados en [QUOTE_FLOW.md](QUOTE_FL
 ## 6. Fuera de alcance sin aprobación adicional
 
 Precios automáticos; contratación/pago; envío real de presupuestos; correo/SMS/WhatsApp automáticos; base de datos; almacenamiento de solicitudes; cuenta de usuario; panel de administración; CMS; mapas o analítica de terceros; copy que afirme actividad empresarial real; dominio o despliegue productivo.
+
+## 7. Contacto y transparencia — Fase 4.6
+
+- Contacto debe guiar al configurador demostrativo y explicar sus cinco pasos; no incorpora un segundo formulario ni canales de atención ficticios.
+- La página incluye preguntas frecuentes nativas y enlaces a servicios, portfolio conceptual, Nosotros, presupuesto y privacidad.
+- La información legal es provisional, describe solo el comportamiento observado del código y separa el procesamiento de la aplicación de cualquier tratamiento futuro del hosting.
+- Antes de publicar deben revisarse responsable aplicable, proveedor y registros, dominio, derechos, contenido legal y traducciones por personas competentes. No se afirma exención ni cumplimiento legal completo.

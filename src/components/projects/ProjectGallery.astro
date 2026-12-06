@@ -1,0 +1,96 @@
+---
+import type { Locale } from '../../i18n/dictionaries';
+import { getDictionary } from '../../i18n/dictionaries';
+import type { GalleryImage } from '../../schemas/content';
+const { images, locale, title } = Astro.props as {
+  images: GalleryImage[];
+  locale: Locale;
+  title: string;
+};
+const copy = getDictionary(locale).projectPage;
+---
+
+<section class="project-gallery" aria-labelledby="project-gallery-title">
+  <h2 id="project-gallery-title">{copy.gallery}</h2>
+  <div class="project-gallery__grid">
+    {
+      images.map((image, index) => (
+        <button
+          class="project-gallery__item"
+          type="button"
+          data-gallery-open
+          data-src={image.src}
+          data-alt={image.alt}
+          aria-label={`${copy.openImage}: ${image.alt}`}
+        >
+          <img
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            loading="lazy"
+            decoding="async"
+          />
+          <span>{String(index + 1).padStart(2, '0')}</span>
+        </button>
+      ))
+    }
+  </div>
+  <dialog
+    class="project-lightbox"
+    aria-label={`${copy.gallery}: ${title}`}
+    data-gallery-dialog
+    data-position-template={copy.imagePosition}
+  >
+    <button
+      class="project-lightbox__close"
+      type="button"
+      data-gallery-close
+      aria-label={copy.closeGallery}>×</button
+    >
+    <img
+      data-gallery-image
+      src={images[0]?.src}
+      alt={images[0]?.alt}
+      width={images[0]?.width ?? 1200}
+      height={images[0]?.height ?? 900}
+    />
+    <p data-gallery-position aria-live="polite"></p>
+  </dialog>
+</section>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>(
+    '[data-gallery-dialog]',
+  );
+  const image = dialog?.querySelector<HTMLImageElement>('[data-gallery-image]');
+  const position = dialog?.querySelector<HTMLElement>(
+    '[data-gallery-position]',
+  );
+  let opener: HTMLButtonElement | null = null;
+  const openers = [
+    ...document.querySelectorAll<HTMLButtonElement>('[data-gallery-open]'),
+  ];
+  const close = dialog?.querySelector<HTMLButtonElement>(
+    '[data-gallery-close]',
+  );
+  openers.forEach((button, index) =>
+    button.addEventListener('click', () => {
+      if (!dialog || !image) return;
+      opener = button;
+      image.src = button.dataset.src ?? '';
+      image.alt = button.dataset.alt ?? '';
+      if (position)
+        position.textContent = (
+          dialog.dataset.positionTemplate ?? '{current} / {total}'
+        )
+          .replace('{current}', String(index + 1))
+          .replace('{total}', String(openers.length));
+      dialog.showModal();
+    }),
+  );
+  close?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog?.addEventListener('close', () => opener?.focus());
+</script>

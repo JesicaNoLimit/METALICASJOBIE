@@ -1,6 +1,20 @@
 # METÁLICAS JOBIE 2.0 — Diseño y arquitectura
 
-Estado: **Fase 2 documental completada; implementación no iniciada.**
+## Estado vigente — Fase 4.7.1
+
+Fases 0–4.6 completadas según sus informes; la revisión integrada de Fase 4.7.1 está implementada y validada localmente. Incluye recorridos completos, fallback móvil sin JavaScript y artefactos documentales de trazabilidad, publicación, producción de imágenes y consolidación Git. No se inició la producción de imágenes de Fase 4.7.2 ni la Fase 5. No hay commit, merge, push o despliegue. Consulte [PHASE_4_7_1_REPORT.md](PHASE_4_7_1_REPORT.md) como informe vigente; [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md) detalla lo realmente verificado.
+
+Entregables complementarios: [IMAGE_PRODUCTION_MANIFEST.md](IMAGE_PRODUCTION_MANIFEST.md), [RELEASE_READINESS.md](RELEASE_READINESS.md) y [GIT_CONSOLIDATION_PLAN.md](GIT_CONSOLIDATION_PLAN.md). Las imágenes finales, dominio, hosting, revisión legal y lingüística humana siguen pendientes.
+
+## Estado tras Fase 4.3
+
+Nosotros, Servicios y las doce fichas de servicio localizadas están implementados. Consulte [PHASE_4_3_REPORT.md](PHASE_4_3_REPORT.md). La validación final y las capturas siguen en curso; la revisión humana de gallego e inglés, derechos de imágenes, dominio y contenido legal continúa pendiente. No se ha hecho commit, merge, push ni despliegue. La Fase 4.4 no ha comenzado.
+
+## Estado tras Fase 4.2
+
+La homepage premium, identidad SVG y layout global se implementaron en tres locales. Consulte [PHASE_4_2_REPORT.md](PHASE_4_2_REPORT.md), [BRAND_IDENTITY.md](BRAND_IDENTITY.md), [IMAGE_PRODUCTION_PLAN.md](IMAGE_PRODUCTION_PLAN.md) y capturas en `screenshots/phase-4-2/`. El resultado histórico de esa fase queda documentado en su informe.
+
+Estado: **Fases 0–4.3 implementadas; el cierre de Fase 4.3 está documentado en PHASE_4_3_REPORT.md. Fase 4.4 pendiente de autorización expresa.**
 
 Esta carpeta define la propuesta de producto, arquitectura, contenido, identidad, internacionalización, calidad y migración de la V2. La aplicación académica y `docs/academic-v1/` quedan preservados.
 
@@ -20,6 +34,14 @@ Esta carpeta define la propuesta de producto, arquitectura, contenido, identidad
 | [MIGRATION_PLAN.md](MIGRATION_PLAN.md) | Preservación académica, migración gradual y reglas Git |
 | [ROADMAP.md](ROADMAP.md) | Fases de V2 y criterios de aceptación |
 | [DECISIONS.md](DECISIONS.md) | Decisiones recomendadas, alternativas y aprobaciones pendientes |
+| [DEPENDENCIES.md](DEPENDENCIES.md) | Versiones exactas instaladas, licencias y justificación |
+| [DEVELOPMENT_SETUP.md](DEVELOPMENT_SETUP.md) | Requisitos y comandos para desarrollo local |
+| [FOUNDATION_REPORT.md](FOUNDATION_REPORT.md) | Cambios, validación ejecutada, estado Git y limitaciones de Fase 3 |
+| [PHASE_4_7_1_REPORT.md](PHASE_4_7_1_REPORT.md) | Integración global, pruebas, rutas, tamaños y limitaciones |
+| [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md) | Requisitos contrastados con rutas, código, pruebas y estado |
+| [IMAGE_PRODUCTION_MANIFEST.md](IMAGE_PRODUCTION_MANIFEST.md) | Inventario deduplicado y prompts para recursos futuros |
+| [RELEASE_READINESS.md](RELEASE_READINESS.md) | Condiciones pendientes antes de publicar |
+| [GIT_CONSOLIDATION_PLAN.md](GIT_CONSOLIDATION_PLAN.md) | Inventario seguro de cambios y propuesta de commits |
 
 ## Resumen de propuesta
 
@@ -30,16 +52,40 @@ Esta carpeta define la propuesta de producto, arquitectura, contenido, identidad
 - Español, gallego e inglés; español predeterminado y slugs traducibles asociados a identificadores estables.
 - Tema inicial del sistema, con elección manual persistente y soporte de movimiento reducido.
 - Adaptador simulado para el presupuesto. No se envían solicitudes reales ni se guardan datos personales en almacenamiento del navegador.
-- Sin CMS, base de datos, autenticación, panel ni proveedor de formularios hasta aprobar una necesidad concreta.
+- Sin CMS, base de datos, autenticación, panel ni proveedor de formularios.
+- Empresa ficticia de demostración; ningún dato empresarial se presenta como real.
+- No se usan imágenes académicas; tipografías locales con licencia SIL OFL.
 
-## Decisiones que bloquean la implementación
+## Pendiente antes de páginas y contenido de producto
 
-Consultar [DECISIONS.md](DECISIONS.md). Las principales son: carácter ficticio/demo o empresarial real del contenido; derechos de uso de imágenes; envío o solo simulación del presupuesto; rutas con o sin prefijo `/es/`; aprobación humana de traducciones; datos legales y de contacto; alojamiento/dominio; y adopción definitiva de diseño, tipografías y versiones recomendadas.
+Consultar [DECISIONS.md](DECISIONS.md). Continúan pendientes los derechos de imágenes, revisión humana de traducciones gallegas e inglesas, URL pública, datos verificables de contacto/legal y autorización de cualquier envío real futuro. El presupuesto permanece simulado.
 
-## Estado Git al completar Fase 2
+## Estado Git al completar Fase 3
 
-Verificado al inicio y al cierre: rama `develop/v2-professional-edition`, `main` y `develop` en `3791d7539718d845e8b2e71bec478f4718352030`; árbol limpio al inicio. Tag `v1.0.0-academic` apunta a `86772b8954ce8c876c580d3f417e8837410b2aa9`. No se hicieron instalaciones, commits, merges, push, cambios en `main`/tag ni despliegues. Los nuevos archivos se limitan a esta carpeta documental.
+Preflight: rama `develop/v2-professional-edition`, commit `5dfa6fa57d2b64258a9e1301c309225d2db7c153`, árbol limpio; `main` en `3791d7539718d845e8b2e71bec478f4718352030`; tag `v1.0.0-academic` resuelve al commit `86772b8954ce8c876c580d3f417e8837410b2aa9`. Fase 3 no creó commits, merges, push ni despliegues y no cambió `main` ni el tag. Los archivos legacy de la aplicación y `docs/academic-v1/` no se modificaron.
 
 ## Próximo paso
 
-La Fase 3 propuesta en [ROADMAP.md](ROADMAP.md) puede comenzar solo tras aprobación expresa de su alcance y de los criterios de entrada. Esta fase no inicializa Astro ni crea componentes.
+La Fase 4.4 queda pendiente de autorización expresa. Su propuesta y condiciones de entrada están en [ROADMAP.md](ROADMAP.md).
+
+## Estado tras Fase 4.1
+
+La navegación global, rutas localizadas, 404 y la infraestructura SEO inicial están implementadas en `develop/v2-professional-edition`. Las páginas internas siguen siendo marcadores demostrativos no indexables. Consulta [PHASE_4_1_REPORT.md](PHASE_4_1_REPORT.md) y las capturas en `screenshots/phase-4-1/`.
+
+La Fase 4.2 está propuesta, pero requiere autorización expresa y aprobación/revisión de contenido. No iniciar implementación adicional sin esa autorización.
+
+## Estado tras Fase 4.4
+
+El portfolio conceptual está implementado desde Astro Content Collections: seis conceptos en tres idiomas, 18 fichas estáticas, filtros progresivos, galería ampliable y relaciones con portada, servicios y CTA de presupuesto simulado. Ver PHASE_4_4_REPORT.md. La traducción GL/EN requiere revisión humana; las ilustraciones son demostrativas y el sitio permanece noindex. No iniciar Fase 4.5 sin aprobación expresa.
+
+## Estado tras Fase 4.5
+
+El configurador de solicitudes de presupuesto está implementado en cinco pasos como isla React de las tres rutas localizadas. Usa Zod y reducer; recibe contexto validado de servicios/proyectos, conserva respuestas en memoria, permite editar el resumen y utiliza solo el adaptador simulado. No calcula precios, realiza solicitudes de red ni persiste datos personales. Informe, pruebas y capturas: [PHASE_4_5_REPORT.md](PHASE_4_5_REPORT.md), [QUOTE_FLOW.md](QUOTE_FLOW.md), `screenshots/phase-4-5/`.
+
+Validación final: 37 unitarias y 35 E2E aprobadas; typecheck, lint, formato y build correctos. La traducción de gallego e inglés requiere revisión humana. Siguiente propuesta: Fase 4.6, pendiente de autorización expresa.
+
+## Estado tras Fase 4.6
+
+Contacto ahora guía al configurador sin un segundo formulario; Legal resume el comportamiento de privacidad confirmado y mantiene visibles los límites y revisiones pendientes. Ambas páginas funcionan en ES/GL/EN, permanecen `noindex` y no incluyen contactos ficticios. La auditoría técnica y el informe de validación están en [PRIVACY_TECHNICAL_AUDIT.md](PRIVACY_TECHNICAL_AUDIT.md) y [PHASE_4_6_REPORT.md](PHASE_4_6_REPORT.md); capturas en `screenshots/phase-4-6/`.
+
+Resultado: 39 pruebas unitarias; 39 pruebas E2E distintas aprobadas (38 funcionales/regresión más captura), typecheck, lint, formato y build correctos. Los textos legales son provisionales y requieren revisión profesional y lingüística antes de publicar. Fase 4.7 queda pendiente de autorización.

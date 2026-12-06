@@ -1,0 +1,35 @@
+---
+import Badge from './Badge.astro';
+import Button from './Button.astro';
+import Heading from './Heading.astro';
+import Section from './Section.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getDictionary, type Locale } from '../i18n/dictionaries';
+import { getPagePath, type PageId } from '../i18n/routes';
+const { locale, page } = Astro.props as {
+  locale: Locale;
+  page: Exclude<PageId, 'home'>;
+};
+const copy = getDictionary(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  currentPage={page}
+  title={copy.pageTitles[page]}
+  description={copy.pageDescriptions[page]}
+>
+  <Section class="placeholder-page" labelledBy="page-title">
+    <Badge>{copy.pending}</Badge>
+    <p class="eyebrow">{copy.demoHeading}</p>
+    <Heading id="page-title" level={1}>{copy.pageTitles[page]}</Heading>
+    <p class="hero__copy">{copy.placeholderBody}</p>
+    {
+      page === 'quote' && (
+        <p class="demo-notice">{copy.pageDescriptions.quote}</p>
+      )
+    }
+    {page === 'contact' && <p class="demo-notice">{copy.noContact}</p>}
+    <Button href={getPagePath(locale, 'home')}>{copy.backHome}</Button>
+  </Section>
+</BaseLayout>

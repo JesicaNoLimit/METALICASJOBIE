@@ -1,0 +1,109 @@
+---
+import Brand from './Brand.astro';
+import LanguagePicker from './LanguagePicker.astro';
+import ThemePicker from './ThemePicker.astro';
+import type { Locale } from '../i18n/dictionaries';
+import { getDictionary } from '../i18n/dictionaries';
+import { getPagePath, type PageId } from '../i18n/routes';
+const { locale, currentPage, languageTargets } = Astro.props as {
+  locale: Locale;
+  currentPage: PageId | 'notFound';
+  languageTargets?: Partial<Record<Locale, string>>;
+};
+const copy = getDictionary(locale);
+const links: {
+  page: PageId;
+  key: 'home' | 'about' | 'services' | 'work' | 'contact';
+}[] = [
+  { page: 'home', key: 'home' },
+  { page: 'about', key: 'about' },
+  { page: 'services', key: 'services' },
+  { page: 'portfolio', key: 'work' },
+  { page: 'contact', key: 'contact' },
+];
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <Brand locale={locale} />
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+      data-menu-toggle
+      data-open-label={copy.menu}
+      data-close-label={copy.closeMenu}
+    >
+      <span data-menu-label>{copy.menu}</span><span
+        class="menu-toggle__icon"
+        aria-hidden="true">☰</span
+      >
+    </button>
+    <div class="header-panel" id="primary-navigation" data-header-panel>
+      <nav class="primary-nav" aria-label={copy.mainNav}>
+        {
+          links.map(({ page, key }) => (
+            <a
+              href={getPagePath(locale, page)}
+              aria-current={currentPage === page ? 'page' : undefined}
+            >
+              {copy.nav[key]}
+            </a>
+          ))
+        }
+      </nav>
+      <div class="site-tools">
+        <LanguagePicker
+          locale={locale}
+          currentPage={currentPage}
+          alternatePaths={languageTargets}
+        />
+        <ThemePicker locale={locale} />
+        <a
+          class="button header-cta"
+          href={getPagePath(locale, 'quote')}
+          aria-current={currentPage === 'quote' ? 'page' : undefined}
+          >{copy.nav.quote}<span aria-hidden="true"> ↗</span></a
+        >
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle =
+    document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-header-panel]');
+  const label = document.querySelector<HTMLElement>('[data-menu-label]');
+  function setOpen(open: boolean) {
+    if (!toggle || !panel) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.dataset.open = String(open);
+    if (label)
+      label.textContent = open
+        ? (toggle.dataset.closeLabel ?? '')
+        : (toggle.dataset.openLabel ?? '');
+  }
+  toggle?.addEventListener('click', () =>
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true'),
+  );
+  toggle?.addEventListener('keydown', (event) => {
+    if (
+      event.key === 'Escape' &&
+      toggle.getAttribute('aria-expanded') === 'true'
+    ) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  panel?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      setOpen(false);
+      toggle?.focus();
+    }
+  });
+  panel
+    ?.querySelectorAll('a')
+    .forEach((link) => link.addEventListener('click', () => setOpen(false)));
+</script>

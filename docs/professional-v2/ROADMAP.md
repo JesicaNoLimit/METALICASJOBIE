@@ -1,14 +1,34 @@
 # Hoja de ruta V2
 
-Todas las etapas posteriores requieren la autorización indicada. No implica calendario, instalación o implementación en esta Fase 2.
+## Estado vigente — cierre de Fase 4.7.1
+
+La integración funcional y revisión global se completó localmente. Se verificaron 52 páginas generadas, recorridos generales, de portfolio y contacto, privacidad, rutas localizadas y responsive representativo. Se corrigió la navegación/selección de idioma en móvil sin JavaScript. Resultados y limitaciones están en [PHASE_4_7_1_REPORT.md](PHASE_4_7_1_REPORT.md), con requisitos en [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md). No se hizo commit ni se desplegó. La siguiente fase autorizable es 4.7.2 (producción e integración de recursos), no iniciada. Fase 5 tampoco iniciada.
+
+Los estados históricos de fases descritos abajo se conservan como registro de cada momento; este apartado es el estado más reciente.
+
+## Estado actual — cierre de Fase 4.3
+
+Fase 4.3 está implementada; cierre sujeto a la validación final reflejada en [PHASE_4_3_REPORT.md](PHASE_4_3_REPORT.md). Nosotros, Servicios y las cuatro fichas por idioma ya están integrados desde contenido tipado. El siguiente alcance propuesto es Fase 4.4 (portfolio), pero no comenzará sin autorización expresa.
+
+## Fase 4.2 — Homepage premium e identidad visual
+
+**Estado: implementada y validada localmente; sin commit.** Portada ES/GL/EN, marca MJ original, categorías desde colecciones, portfolio vacío, proceso conceptual, CTA simulado, cabecera/footer refinados, temas claros/oscuros y capturas responsivas. Typecheck, lint, 20 unit tests, 14 E2E y build estático pasan. Lighthouse no medido y traducciones GL/EN pendientes de revisión humana. Ver [PHASE_4_2_REPORT.md](PHASE_4_2_REPORT.md).
+
+## Registro de cierre de Fase 4.3
+
+Fase 4.3 implementó Nosotros, el índice de Servicios y doce fichas con contenido tipado. Quedan pendientes revisiones humanas de gallego e inglés, derechos de imágenes, dominio y aprobación de contenido legal; estas limitaciones mantienen `noindex`. Los resultados están en [PHASE_4_3_REPORT.md](PHASE_4_3_REPORT.md).
+
+Fases 3, 4.1, 4.2 y 4.3 completadas sin commit. La Fase 4.4 requiere autorización expresa. Se mantienen los límites de producto y preservación descritos abajo.
 
 ## Fase 3 — Base técnica y contratos de diseño
 
-**Propuesta:** en `develop/v2-professional-edition`, revisar paquetes/peer dependencies vigentes; aprobar Node y package manager; inicializar Astro con TypeScript estricto, colección vacía, Tailwind, CI base, tokens de los dos temas y estructura de contenido/rutas. Preservar todos los archivos de V1. Sin CMS/backend ni envío real.
+**Estado: completada.** Preflight de rama, árbol y refs; Astro estático, TypeScript estricto, Tailwind 4, integración React, Zod y colecciones con loaders; tokens, fuentes locales, componentes base, i18n, tema claro/oscuro/sistema, transport simulado, Vitest/Playwright y CI sin despliegue. Node 24.12.0/npm 11.6.2 fijados para reproducir el entorno. Archivos originales y baseline académico preservados.
 
-**Aceptación:** build estático reproducible; check/lint/format cierran; rutas locales iniciales por locale; tokens claro/oscuro pasan comprobación de contraste; `docs/academic-v1` y V1 intactos; CI no realiza despliegues; lockfile revisado. Capturas del shell en 390/768/1440 y teclado básico.
+**Validación:** `npm ci`; typecheck, lint, formato, Vitest, Playwright, build de producción; tres rutas ES/GL/EN, cambio/persistencia del tema, teclado, ausencia de tráfico externo, ausencia de errores de consola y overflow horizontal en anchuras de referencia. Capturas de la shell en `screenshots/` (390×844, 768×1024, 1440×900). Resultados detallados en [FOUNDATION_REPORT.md](FOUNDATION_REPORT.md).
 
 ## Fase 4 — Shell, navegación e internacionalización
+
+**Estado: Fases 4.1, 4.2 y 4.3 completadas.** Navegación, rutas localizadas, 404, Inicio, Nosotros, Servicios y doce fichas localizadas están implementadas. Contacto y Legal conservan páginas demostrativas mínimas; Portfolio y el asistente de presupuestos continúan pendientes.
 
 - Layout, header/footer, skip link, navegación responsive, selector idioma equivalentes y tema.
 - Diccionarios completos de UI; selector conserva la página; canonical/hreflang/sitemap/404.
@@ -43,3 +63,35 @@ Todas las etapas posteriores requieren la autorización indicada. No implica cal
 ## Fase 10 — Revisión final, merge y release
 
 Fuera de autorización actual. Requiere revisión de Pull Request, aprobación explícita para merge a `main`, autorización explícita para tag `v2.0.0` y una autorización independiente para publicación si se desea. No crear tag o deploy como automatismo.
+
+## Estado actualizado — Fase 4.1 (2026-12-05)
+
+**Completada:** mapa central con 21 rutas equivalentes, cabecera responsive, navegación activa, selector de idioma por página, temas, footer, páginas mínimas no indexables, 404 estática, robots y sitemap sin URLs publicadas. El detalle se registra en [PHASE_4_1_REPORT.md](PHASE_4_1_REPORT.md).
+
+**Siguiente propuesta: Fase 4.2 — Contenido editorial de Nosotros y Servicios.** Requiere aprobación del contenido demostrativo y revisión humana para gallego e inglés. Mantener `noindex` hasta aprobar textos, legales y dominio. Sin imágenes hasta verificar derechos.
+
+La ficha del portfolio, el asistente de presupuestos, las imágenes y el contenido comercial continúan fuera del alcance implementado.
+
+## Estado de Fase 4.4 — Portfolio conceptual
+
+Implementación en curso sobre develop/v2-professional-edition. Catálogo localizado y seis conceptos explícitamente demostrativos, con filtros, 18 rutas de detalle, galería local y relaciones con homepage/servicios. Resultados de validación y evidencias: PHASE_4_4_REPORT.md. La siguiente fase propuesta es 4.5 (asistente de presupuesto simulado); requiere aprobación expresa.
+
+## Final check - Phase 4.4
+
+Completed and validated locally: 6 conceptual projects, 18 detail routes, and 24 screenshots. Build: 52 pages; unit tests 26/26; E2E tests 26/26; typecheck, lint, and format checks pass. Fase 4.5 remains pending express approval.
+
+## Fase 4.5 — Configurador de presupuesto simulado (completada)
+
+Implementado el wizard accesible de cinco pasos en ES/GL/EN con React, reducer y validación Zod; contexto validado desde servicios/proyectos; edición y conservación en memoria; transporte simulado, sin precios ni red; protección ante duplicados, reinicio y confirmación de pérdida al cambiar idioma. Sin persistencia de datos personales.
+
+Aceptación verificada localmente: 37/37 unit tests, 35/35 E2E, Astro Check limpio, lint/format correctos y build estático de 52 páginas. Se archivaron 13 capturas. No se registró Lighthouse ni baseline previo comparable de JavaScript. Ver `PHASE_4_5_REPORT.md` y `QUOTE_FLOW.md`.
+
+**Siguiente propuesta: Fase 4.6**, limitada al alcance que se autorice expresamente. No se inició aquí; conexión real, publicación o tratamiento persistente de datos requieren una aprobación distinta.
+
+## Fase 4.6 — Contacto, transparencia e información legal (completada)
+
+Contacto y Legal se implementaron en tres idiomas. Contacto prioriza el wizard existente y FAQ nativas; Legal describe la naturaleza ficticia, el flujo en memoria, la única preferencia persistida, las solicitudes de red observadas, derechos/recursos y límites. No se añadieron canales comerciales, analytics, cookies, backend ni receptor.
+
+Validación local: 39 unit tests; 38 pruebas E2E funcionales/regresión y una prueba E2E de capturas aprobadas; typecheck limpio, lint, formato y build de 52 páginas correctos. Capturas: 4. Lighthouse y revisión legal profesional no ejecutados. Ver `PHASE_4_6_REPORT.md` y `PRIVACY_TECHNICAL_AUDIT.md`.
+
+**Siguiente propuesta: Fase 4.7**, pendiente de autorización expresa y del alcance que se apruebe.

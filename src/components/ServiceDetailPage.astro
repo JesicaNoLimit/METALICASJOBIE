@@ -1,0 +1,217 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getDictionary, type Locale, locales } from '../i18n/dictionaries';
+import {
+  buildServicePathMap,
+  getServicePath,
+  serviceQuotePath,
+} from '../i18n/services';
+import { getPagePath } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from './Button.astro';
+import Heading from './Heading.astro';
+import ServiceArtwork from './home/ServiceArtwork.astro';
+import ServiceAttributeList from './ServiceAttributeList.astro';
+import { getCollection } from 'astro:content';
+import {
+  buildProjectPathMap,
+  validateProjectRelations,
+} from '../i18n/projects';
+import ProjectCard from './projects/ProjectCard.astro';
+
+const { locale, service, allServices, categoryLabel } = Astro.props as {
+  locale: Locale;
+  service: CollectionEntry<'services'>;
+  allServices: CollectionEntry<'services'>[];
+  categoryLabel: string;
+};
+const copy = getDictionary(locale);
+const content = copy.servicePage;
+const data = service.data;
+const pathMap = buildServicePathMap(allServices);
+const localizedPaths = Object.fromEntries(
+  locales.map((item) => [item, getServicePath(pathMap, item, data.serviceId)]),
+) as Partial<Record<Locale, string>>;
+const serviceIds = [
+  ...new Set(
+    allServices
+      .filter((entry) => entry.data.published)
+      .map((entry) => entry.data.serviceId),
+  ),
+];
+const quoteHref = serviceQuotePath(locale, data.serviceId, serviceIds);
+const related = allServices.filter(
+  (entry) =>
+    entry.data.published &&
+    entry.data.locale === locale &&
+    entry.data.serviceId !== data.serviceId,
+);
+const [allProjects, allCategories] = await Promise.all([
+  getCollection('projects'),
+  getCollection('categories'),
+]);
+validateProjectRelations(allProjects, allCategories, allServices);
+const relatedProjects = allProjects.filter(
+  (entry) =>
+    entry.data.published &&
+    entry.data.locale === locale &&
+    entry.data.serviceId === data.serviceId,
+);
+const projectPaths = buildProjectPathMap(allProjects);
+---
+
+<BaseLayout
+  locale={locale}
+  currentPage="services"
+  title={data.seo?.title ?? data.title}
+  description={data.seo?.description ?? data.summary}
+  languageTargets={localizedPaths}
+>
+  <nav class="breadcrumbs container" aria-label={content.breadcrumb}>
+    <ol>
+      <li><a href={getPagePath(locale, 'home')}>{copy.nav.home}</a></li>
+      <li><a href={getPagePath(locale, 'services')}>{copy.nav.services}</a></li>
+      <li aria-current="page">{data.title}</li>
+    </ol>
+  </nav>
+
+  <article class="service-detail">
+    <section class="service-detail-hero" aria-labelledby="service-title">
+      <div class="container service-detail-hero__grid">
+        <div class="service-detail-hero__copy">
+          <p class="eyebrow">{content.eyebrow} · {categoryLabel}</p>
+          <Heading id="service-title" level={1}>{data.title}</Heading>
+          <p class="editorial-lead">{data.summary}</p>
+          <p class="service-detail__notice">{content.demoNotice}</p>
+          <Button href={quoteHref}
+            >{content.quoteAction}<span aria-hidden="true"> ↗</span></Button
+          >
+        </div>
+        <ServiceArtwork
+          categoryId={data.categoryId ?? 'metal-structures'}
+          alt={`${copy.home.serviceVisualAlt} ${data.title}`}
+        />
+      </div>
+    </section>
+
+    {
+      relatedProjects.length > 0 && (
+        <section
+          class="service-projects container"
+          aria-labelledby="service-projects-title"
+        >
+          <>
+            <p class="eyebrow">{copy.projectPage.relatedProjects}</p>
+            <Heading id="service-projects-title" level={2}>
+              {copy.home.portfolioTitle}
+            </Heading>
+          </>
+          <div class="project-grid">
+            {relatedProjects.map((project, index) => (
+              <ProjectCard
+                project={project}
+                locale={locale}
+                categories={allCategories.filter(
+                  (entry) => entry.data.locale === locale,
+                )}
+                paths={projectPaths}
+                index={index}
+              />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <section
+      class="editorial-section service-description"
+      aria-labelledby="service-description-title"
+    >
+      <div class="container service-description__grid">
+        <div>
+          <p class="eyebrow">{content.descriptionLabel}</p><Heading
+            id="service-description-title"
+            level={2}>{data.title}</Heading
+          >
+        </div>
+        <div>
+          <p class="editorial-copy">{data.description}</p><span
+            class="service-detail__demo-tag">{copy.home.conceptLabel}</span
+          >
+        </div>
+      </div>
+    </section>
+
+    <div class="service-attributes">
+      <div class="container service-attributes__grid">
+        <ServiceAttributeList
+          title={content.applicationsLabel}
+          items={data.applications}
+          number="01"
+        />
+        <ServiceAttributeList
+          title={content.materialsLabel}
+          items={data.possibleMaterials}
+          number="02"
+        />
+        <ServiceAttributeList
+          title={content.customizationsLabel}
+          items={data.customizations}
+          number="03"
+        />
+      </div>
+      <p class="container service-attributes__notice">{content.demoNotice}</p>
+    </div>
+
+    <section class="service-related" aria-labelledby="related-services-title">
+      <div class="container">
+        <div class="service-related__heading">
+          <p class="eyebrow">{content.relatedLabel}</p><Heading
+            id="related-services-title"
+            level={2}>{copy.home.servicesTitle}</Heading
+          >
+        </div>
+        <div class="service-related__links">
+          {
+            related.map((entry) => {
+              const href = getServicePath(
+                pathMap,
+                locale,
+                entry.data.serviceId,
+              )!;
+              return (
+                <a href={href}>
+                  <>
+                    <span>{entry.data.title}</span>
+                    <span aria-hidden="true">↗</span>
+                  </>
+                </a>
+              );
+            })
+          }
+        </div>
+        <a
+          class="text-link service-all-link"
+          href={getPagePath(locale, 'services')}>{content.allServices}</a
+        >
+      </div>
+    </section>
+
+    <section
+      class="about-cta service-detail-cta"
+      aria-labelledby="service-cta-title"
+    >
+      <div class="container about-cta__inner">
+        <div>
+          <p class="eyebrow">{copy.home.demoNotice}</p><Heading
+            id="service-cta-title"
+            level={2}>{content.quoteAction}</Heading
+          ><p>{content.demoNotice}</p>
+        </div>
+        <Button href={quoteHref}
+          >{copy.nav.quote}<span aria-hidden="true"> ↗</span></Button
+        >
+      </div>
+    </section>
+  </article>
+</BaseLayout>

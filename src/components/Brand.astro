@@ -1,0 +1,20 @@
+---
+import type { Locale } from '../i18n/dictionaries';
+import { getDictionary } from '../i18n/dictionaries';
+import { getPagePath } from '../i18n/routes';
+const { locale } = Astro.props as { locale: Locale };
+const copy = getDictionary(locale);
+---
+
+<a class="brand" href={getPagePath(locale, 'home')} aria-label={copy.brand}>
+  <img
+    class="brand__mark"
+    src="/brand/mark.svg"
+    width="48"
+    height="48"
+    alt=""
+  />
+  <span class="brand__wordmark"
+    ><span>METÁLICAS</span><strong>JOBIE</strong></span
+  >
+</a>

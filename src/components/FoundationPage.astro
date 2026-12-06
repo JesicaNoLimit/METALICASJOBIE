@@ -1,0 +1,151 @@
+---
+import Badge from './Badge.astro';
+import Button from './Button.astro';
+import Card from './Card.astro';
+import Heading from './Heading.astro';
+import Input from './Input.astro';
+import Section from './Section.astro';
+import Select from './Select.astro';
+import Textarea from './Textarea.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getDictionary, type Locale } from '../i18n/dictionaries';
+
+const { locale, currentPage = 'home' } = Astro.props as {
+  locale: Locale;
+  currentPage?: 'home';
+};
+const copy = getDictionary(locale);
+const colors =
+  locale === 'en'
+    ? [
+        ['Charcoal', '#101214'],
+        ['Graphite', '#24282D'],
+        ['Steel', '#A1A7AE'],
+        ['Copper', '#D97732'],
+        ['Ivory', '#F5F4F0'],
+      ]
+    : locale === 'gl'
+      ? [
+          ['Carbón', '#101214'],
+          ['Grafito', '#24282D'],
+          ['Aceiro', '#A1A7AE'],
+          ['Cobre', '#D97732'],
+          ['Marfil', '#F5F4F0'],
+        ]
+      : [
+          ['Carbón', '#101214'],
+          ['Grafito', '#24282D'],
+          ['Acero', '#A1A7AE'],
+          ['Cobre', '#D97732'],
+          ['Marfil', '#F5F4F0'],
+        ];
+const paletteLabel =
+  locale === 'en'
+    ? 'Semantic palette'
+    : locale === 'gl'
+      ? 'Paleta semántica'
+      : 'Paleta semántica';
+const controlsLabel =
+  locale === 'en'
+    ? 'Reusable controls'
+    : locale === 'gl'
+      ? 'Controis reutilizables'
+      : 'Controles reutilizables';
+const fieldLabel =
+  locale === 'en'
+    ? 'Sample field'
+    : locale === 'gl'
+      ? 'Campo de exemplo'
+      : 'Campo de ejemplo';
+const noteLabel =
+  locale === 'en' ? 'Notes' : locale === 'gl' ? 'Notas' : 'Notas';
+const buttonLabel =
+  locale === 'en'
+    ? 'Non-submitting button'
+    : locale === 'gl'
+      ? 'Botón sen envío'
+      : 'Botón sin envío';
+const materials =
+  locale === 'en'
+    ? [
+        { value: 'steel', label: 'Steel' },
+        { value: 'aluminium', label: 'Aluminium' },
+      ]
+    : locale === 'gl'
+      ? [
+          { value: 'steel', label: 'Aceiro' },
+          { value: 'aluminium', label: 'Aluminio' },
+        ]
+      : [
+          { value: 'steel', label: 'Acero' },
+          { value: 'aluminium', label: 'Aluminio' },
+        ];
+---
+
+<BaseLayout
+  locale={locale}
+  currentPage={currentPage}
+  title={copy.pageTitles.home}
+  description={copy.pageDescriptions.home}
+>
+  <Section id="intro" class="hero">
+    <Badge>{copy.demo}</Badge>
+    <p class="eyebrow">Industrial Editorial Premium</p>
+    <Heading level={1}>{copy.heading}</Heading>
+    <p class="hero__copy">{copy.body}</p>
+    <div><Button href="#tokens">{copy.action}</Button></div>
+  </Section>
+  <Section id="tokens" labelledBy="tokens-heading">
+    <Heading id="tokens-heading" level={2} eyebrow={paletteLabel}
+      >{paletteLabel}</Heading
+    >
+    <div class="token-grid">
+      {
+        colors.map(([name, value]) => (
+          <Card class="token-card">
+            <>
+              <span
+                class="token-swatch"
+                style={`background:${value}`}
+                aria-hidden="true"
+              />
+              <div>
+                <>
+                  <strong>{name}</strong>
+                  <br />
+                  <code>{value}</code>
+                </>
+              </div>
+            </>
+          </Card>
+        ))
+      }
+    </div>
+  </Section>
+  <Section id="controls" labelledBy="controls-heading">
+    <Heading id="controls-heading" level={2} eyebrow={controlsLabel}
+      >{controlsLabel}</Heading
+    >
+    <div class="sample-controls">
+      <Input
+        id="sample-name"
+        name="sample-name"
+        label={fieldLabel}
+        description={copy.demo}
+      />
+      <Select
+        id="sample-material"
+        name="sample-material"
+        label="Material"
+        options={materials}
+      />
+      <Textarea
+        id="sample-notes"
+        name="sample-notes"
+        label={noteLabel}
+        rows={2}
+      />
+      <Button type="button">{buttonLabel}</Button>
+    </div>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import ServicesIndexPage from '../../../components/ServicesIndexPage.astro';
+import { serviceOrder } from '../../../i18n/services';
+const allServices = await getCollection('services');
+const services = allServices
+  .filter((service) => service.data.published && service.data.locale === 'gl')
+  .sort(
+    (a, b) =>
+      serviceOrder.indexOf(a.data.serviceId as (typeof serviceOrder)[number]) -
+      serviceOrder.indexOf(b.data.serviceId as (typeof serviceOrder)[number]),
+  );
+---
+
+<ServicesIndexPage locale="gl" services={services} allServices={allServices} />

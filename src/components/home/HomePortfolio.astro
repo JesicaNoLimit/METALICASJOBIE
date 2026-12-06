@@ -1,0 +1,101 @@
+---
+import Heading from '../Heading.astro';
+import { getDictionary, type Locale } from '../../i18n/dictionaries';
+import { getPagePath } from '../../i18n/routes';
+import { getCollection } from 'astro:content';
+import {
+  buildProjectPathMap,
+  validateProjectRelations,
+  projectOrder,
+} from '../../i18n/projects';
+import ProjectCard from '../projects/ProjectCard.astro';
+const { locale } = Astro.props as { locale: Locale };
+const copy = getDictionary(locale);
+const [allProjects, categories, services] = await Promise.all([
+  getCollection('projects'),
+  getCollection('categories'),
+  getCollection('services'),
+]);
+validateProjectRelations(allProjects, categories, services);
+const projectPaths = buildProjectPathMap(allProjects);
+const featured = allProjects
+  .filter(
+    (entry) =>
+      entry.data.published &&
+      entry.data.featured &&
+      entry.data.locale === locale,
+  )
+  .sort(
+    (a, b) =>
+      projectOrder.indexOf(a.data.projectId as (typeof projectOrder)[number]) -
+      projectOrder.indexOf(b.data.projectId as (typeof projectOrder)[number]),
+  );
+---
+
+<section
+  class="home-section home-portfolio"
+  id="portfolio"
+  aria-labelledby="portfolio-title"
+>
+  <div class="container">
+    <div class="portfolio-heading">
+      <div>
+        <p class="eyebrow">{copy.home.portfolioEyebrow}</p>
+        <Heading id="portfolio-title" level={2}
+          >{copy.home.portfolioTitle}</Heading
+        >
+      </div>
+      <p class="portfolio-heading__body">{copy.home.portfolioBody}</p>
+    </div>
+    {
+      featured.length > 0 ? (
+        <div class="project-grid home-project-grid">
+          {featured.map((project, index) => (
+            <ProjectCard
+              project={project}
+              locale={locale}
+              categories={categories.filter(
+                (entry) => entry.data.locale === locale,
+              )}
+              paths={projectPaths}
+              index={index}
+            />
+          ))}
+          <a
+            class="text-link home-project-all"
+            href={getPagePath(locale, 'portfolio')}
+          >
+            {copy.nav.work}
+            <span aria-hidden="true"> ↗</span>
+          </a>
+        </div>
+      ) : (
+        <div class="portfolio-empty" aria-labelledby="portfolio-empty-title">
+          <div
+            class="portfolio-empty__art"
+            role="img"
+            aria-label={copy.home.portfolioVisualAlt}
+          >
+            <svg viewBox="0 0 1000 380" aria-hidden="true" focusable="false">
+              <path d="M0 310 242 64l145 147L552 20l184 190 139-119 125 121v168H0Z" />
+              <path d="M92 310V164h204v146m66 0V124h203v186m67 0V96h183v214M0 310h1000" />
+              <path d="M192 164v146m268-186v186m268-214v214M92 238h204m66-18h203m67-16h183" />
+            </svg>
+            <span class="portfolio-empty__label">
+              {copy.home.portfolioStatus}
+            </span>
+          </div>
+          <div class="portfolio-empty__copy">
+            <span class="eyebrow">{copy.home.conceptLabel}</span>
+            <h3 id="portfolio-empty-title">{copy.home.portfolioEmptyTitle}</h3>
+            <p>{copy.home.portfolioEmptyBody}</p>
+            <a class="text-link" href={getPagePath(locale, 'portfolio')}>
+              {copy.nav.work}
+              <span aria-hidden="true"> ↗</span>
+            </a>
+          </div>
+        </div>
+      )
+    }
+  </div>
+</section>

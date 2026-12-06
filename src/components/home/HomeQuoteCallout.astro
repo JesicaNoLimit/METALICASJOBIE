@@ -1,0 +1,20 @@
+---
+import Button from '../Button.astro';
+import { getDictionary, type Locale } from '../../i18n/dictionaries';
+import { getPagePath } from '../../i18n/routes';
+const { locale } = Astro.props as { locale: Locale };
+const copy = getDictionary(locale);
+---
+
+<section class="home-quote" id="quote" aria-labelledby="quote-title">
+  <div class="container home-quote__inner">
+    <div>
+      <p class="eyebrow">{copy.home.ctaEyebrow}</p>
+      <h2 id="quote-title">{copy.home.ctaTitle}</h2>
+      <p>{copy.home.ctaBody}</p>
+    </div>
+    <Button href={getPagePath(locale, 'quote')} variant="secondary"
+      >{copy.home.ctaButton}<span aria-hidden="true"> ↗</span></Button
+    >
+  </div>
+</section>

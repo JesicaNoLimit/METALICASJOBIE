@@ -1,0 +1,26 @@
+# Dependencies and package manager caches
+node_modules/
+.npm/
+
+# Astro/Vite build output and generated types
+dist/
+.astro/
+.vite/
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editor and OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp

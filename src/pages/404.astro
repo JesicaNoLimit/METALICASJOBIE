@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Heading from '../components/Heading.astro';
+import Button from '../components/Button.astro';
+import { getDictionary } from '../i18n/dictionaries';
+import { getPagePath } from '../i18n/routes';
+const copy = getDictionary('es');
+---
+
+<BaseLayout locale="es" currentPage="notFound" robots="noindex, nofollow">
+  <Section class="placeholder-page" labelledBy="not-found-title">
+    <p class="eyebrow">404</p>
+    <Heading id="not-found-title" level={1}>{copy.notFoundTitle}</Heading>
+    <p class="hero__copy">{copy.notFoundBody}</p>
+    <div class="not-found-links">
+      <Button href={getPagePath('es', 'home')}>{copy.backHome}</Button>
+      <a href={getPagePath('es', 'services')}>{copy.nav.services}</a>
+      <a href={getPagePath('es', 'portfolio')}>{copy.nav.work}</a>
+      <a href={getPagePath('es', 'contact')}>{copy.nav.contact}</a>
+    </div>
+  </Section>
+</BaseLayout>

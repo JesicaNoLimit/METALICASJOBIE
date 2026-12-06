@@ -1,0 +1,23 @@
+---
+const { title } = Astro.props as { title: string };
+---
+
+<figure class="about-illustration" aria-label={title}>
+  <svg viewBox="0 0 760 560" role="img" aria-label={title}>
+    <path
+      class="about-illustration__grid"
+      d="M40 80h680M40 160h680M40 240h680M40 320h680M40 400h680M120 40v480M220 40v480M320 40v480M420 40v480M520 40v480M620 40v480"
+    ></path>
+    <path
+      class="about-illustration__structure"
+      d="M116 470V190l168-94 168 94v280m-336 0h432M220 470V250l64-38 64 38v220m0-220v220M452 190v280M116 190l168 92 168-92"
+    ></path>
+    <path
+      class="about-illustration__accent"
+      d="M284 96v186m0 68v120M220 250h128M452 190v110m0 62v108M116 340h104m128 0h104"
+    ></path>
+    <circle cx="284" cy="282" r="8"></circle><circle cx="452" cy="190" r="8"
+    ></circle>
+  </svg>
+  <figcaption class="eyebrow">MJ — 02 · {title}</figcaption>
+</figure>

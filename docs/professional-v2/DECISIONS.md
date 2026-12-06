@@ -1,39 +1,93 @@
 # Decisiones, alternativas y asuntos pendientes
 
+## Fase 4.7.1 — integración
+
+- **Continuar el `noindex` y no poblar el sitemap con URLs públicas** hasta que haya dominio, contenido, traducciones y revisión legal aprobados. Comprobado: robots permite el rastreo, pero las páginas llevan `noindex, nofollow`; sitemap genera un `urlset` vacío porque no hay rutas indexables habilitadas ni dominio.
+- **Degradación móvil sin JavaScript:** exponer navegación principal y enlaces locales de idioma como HTML; mostrar que el tema sigue la preferencia del sistema; ocultar selectores que dependen de JavaScript. Portfolio permanece completo sin filtrar y el configurador explica su requisito de JavaScript.
+- **Servidor E2E:** utilizar preview local con puerto estricto 4397 y `reuseExistingServer: false`; no reutilizar procesos anteriores cuya propiedad/commandline no pudo comprobarse.
+- **Imágenes:** `IMAGE_PRODUCTION_MANIFEST.md` es el inventario consolidado y deduplicado para la Fase 4.7.2. Las solicitudes de imagen de servicio reutilizan conceptualmente portadas del portfolio; no se producen assets en 4.7.1.
+- **Sin consolidar historia:** los cambios acumulados siguen sin commit. `GIT_CONSOLIDATION_PLAN.md` propone grupos y excluye `debug.log` y el archivo anómalo; no hubo staging ni cambio de historial.
+
+## Decisiones añadidas — Fase 4.3
+
+- Nosotros y Servicios son páginas editoriales de demostración. No afirman actividad, experiencia, instalaciones, certificaciones, garantías ni capacidad productiva reales.
+- Las cuatro familias de servicios se gestionan como doce entradas traducidas en Astro Content Collections. Los IDs estables no dependen de idioma; una ficha solo se genera si `published: true` y supera el schema.
+- Se utilizan las ilustraciones SVG de servicio existentes como placeholders originales; no se incorporan fotografías sin derechos aprobados.
+- Los enlaces contextuales de presupuesto aceptan únicamente `serviceId` publicado. El asistente sigue pendiente y no se envía ni persiste información personal.
+- Fichas y metadatos de demostración permanecen `noindex, nofollow`; no se asigna dominio público ni datos estructurados de empresa operativa.
+- El selector de idioma en una ficha enlaza la entrada con el mismo `serviceId` en las otras dos lenguas.
+
+Gallego e inglés requieren revisión humana. Derechos/origen de imágenes, dominio, legal y aprobación final del copy continúan pendientes.
+
+## Decisiones añadidas — Fase 4.2
+
+- La portada ya no expone el muestrario de tokens: `FoundationPage.astro` se conserva como componente de referencia interno sin ruta ni enlace de navegación.
+- El lockup es un isotipo SVG MJ original y nombre en HTML. La identidad puede usar monocromo; no se usan marcas de terceros.
+- Las cuatro categorías se leen de Content Collections traducidas por locale e identificadas con IDs estables. Su texto es conceptual, heredado como categorías y no equivale a actividad real.
+- El portfolio mantiene un estado vacío de primera clase; no se crean proyectos de muestra ni fichas dinámicas no autorizadas.
+- El portfolio y demás contenido incompleto continúan no indexables. Sin dominio aprobado no se emiten canonical ni hreflang absolutos.
+- Se conserva la ilustración conceptual SVG mientras derechos de fotografía/recursos académicos no estén confirmados. No se conectan fuentes remotas ni se añaden librerías de imagen/animación.
+- La escala tipográfica en móviles permite quiebres de palabras extensas y el bloque de valores refluye para evitar desbordamiento al ampliar texto.
+- Las traducciones gallegas e inglesas y el contenido legal requieren revisión humana antes de considerar publicación.
+
+## Pendientes tras Fase 4.2
+
+Derechos y origen de futuras imágenes, revisión humana GL/EN, contenido final del negocio ficticio y revisión legal siguen sin aprobación. Lighthouse no se midió en esta fase. La ruta de Servicios continúa como placeholder; los enlaces de categoría llevan allí hasta que una fase posterior defina destinos por servicio. Fase 4.3 no iniciada.
+
 ## 1. Decisiones técnicas recomendadas
 
-| ID | Recomendación | Alternativa | Motivo / estado |
-|---|---|---|---|
-| D-01 | Astro 7 prerenderizado | HTML plano; Next.js SSR | Sitio de contenido y portfolio; el wizard aislado es la única interacción compleja. Pendiente aprobación. |
-| D-02 | Node 26.13.1 LTS local/CI; 26.x en Vercel | Node 24 LTS | Node 26 es LTS y Vercel anunció soporte el 29-10-2026; Astro 7.4 requiere Node ≥22.23.4. Revalidar parches/Node en Fase 3. |
-| D-03 | TypeScript 6.0.3 mientras toolchain dependa API clásica | TypeScript 7.0.2 estable | TypeScript 7.0 está publicado pero la API de herramientas embebidas y typescript-eslint hacen recomendable 6.0 por ahora. Revaluar TS 7.1 estable. |
-| D-04 | Tailwind CSS 4.3.5 mediante `@tailwindcss/vite` | CSS Modules/nativo; Tailwind 3 | Plugin oficial y tokens, con caveat de navegadores modernos. Confirmar target browser. |
-| D-05 | Zod 4.6.7 para payload/contenido | Validaciones artesanales | Schema compartido cliente/build, confirmar integración con Astro Zod en scaffold. |
-| D-06 | React solo en quote island | Wizard JavaScript nativo | Interacción multi-paso con estado complejo justifica isla delimitada; evitar SPA para todo el site. |
-| D-07 | Content Collections desde Git | CMS/DB | Contenido pequeño, cambios revisados en Git y sin autoría editorial independiente aprobada. |
-| D-08 | Demo transport sin red | API/proveedor real | No se ha aprobado destinatario, retención, política ni proveedor. |
-| D-09 | Vercel candidato con salida estática | GitHub Pages/Cloudflare Pages | Buen encaje con Astro y PR previews, pero hosting/dominio/cuenta no aprobados. |
-| D-10 | Inter + Space Grotesk en local | Google Fonts remoto/sistema | Licencia OFL consultada, descarga local evita terceros y reduce dependencia externa; derechos de activos sí siguen pendientes. |
+| ID   | Recomendación                                           | Alternativa                    | Motivo / estado                                                                                                                                    |
+| ---- | ------------------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D-01 | Astro 7 prerenderizado                                  | HTML plano; Next.js SSR        | Aprobado e implementado en salida estática; V2 sigue sin runtime servidor.                                                                         |
+| D-02 | Node 24.12.0 local/CI en Fase 3                         | Node 26.13.1 LTS               | Versión local comprobada; cumple Node ≥22.23.4 de Astro 7. Node 26 queda pospuesto hasta verificarlo en entorno local y CI.                        |
+| D-03 | TypeScript 6.0.3 mientras toolchain dependa API clásica | TypeScript 7.0.2 estable       | TypeScript 7.0 está publicado pero la API de herramientas embebidas y typescript-eslint hacen recomendable 6.0 por ahora. Revaluar TS 7.1 estable. |
+| D-04 | Tailwind CSS 4.3.5 mediante `@tailwindcss/vite`         | CSS Modules/nativo; Tailwind 3 | Integrado con tokens; target propuesto son navegadores modernos.                                                                                   |
+| D-05 | Zod 4.6.7 para payload/contenido                        | Validaciones artesanales       | Instalado; content schema usa `astro/zod` y payload de presupuesto usa Zod directamente.                                                           |
+| D-06 | React 19.3 / integración Astro disponible               | Wizard JavaScript nativo       | Integración instalada para una futura isla; no se ha construido el wizard en Fase 3.                                                               |
+| D-07 | Content Collections desde Git                           | CMS/DB                         | Colecciones locales tipadas para servicio, categoría y proyecto; sin CMS/DB.                                                                       |
+| D-08 | Demo transport sin red                                  | API/proveedor real             | Contrato y adaptador simulados instalados; no existe envío real.                                                                                   |
+| D-09 | Vercel candidato con salida estática                    | GitHub Pages/Cloudflare Pages  | Alojamiento previsto; cuenta, dominio, configuración y deploy siguen pendientes y fuera de esta fase.                                              |
+| D-10 | Inter + Space Grotesk local                             | Google Fonts remoto/sistema    | Paquetes locales con licencia SIL OFL 1.1 comprobada; derechos de imágenes siguen pendientes.                                                      |
 
 ## 2. Decisiones de producto pendientes
 
-1. ¿La V2 representa una empresa real o sigue siendo un proyecto de portfolio demostrativo? Hasta respuesta, usar contenido conceptual rotulado como demo.
-2. ¿Nombre de marca y logo actuales están autorizados para evolución profesional? ¿Qué créditos de proyecto deben seguir visibles?
-3. ¿Quién aprueba las traducciones gallegas e inglesas y el texto legal?
-4. ¿Qué imágenes originales tienen derechos reutilizables? ¿Quién puede autorizar otras fotos/renders?
-5. ¿Portfolio inicial: solo demos conceptuales, obras verificadas o mezcla con etiquetas distintas?
-6. ¿El wizard finalizará en simulación para la V2 o se autoriza envío real más adelante? Si se habilita real: proveedor, destinatario, retención, privacidad, anti-spam y responsable.
-7. ¿Qué datos de contacto, teléfono, dirección, ubicación o dominio son reales y publicables? No reutilizar los datos potencialmente genéricos de V1.
-8. ¿Prefijo español `/es/...` uniforme o rutas españolas sin prefijo (`/servicios`, `/trabajos`)? Propuesta actual: español sin prefijo; otros locales prefijados.
-9. ¿Vercel es el host deseado, en qué cuenta/plan y qué dominio? No se necesita una respuesta para planificar localmente, sí para deploy.
-10. ¿Se aprueba Space Grotesk + Inter y la paleta afinada por contraste, manteniendo el cobre original solo como relleno con texto carbón?
+### Aprobadas para la Fase 3 (2026-12-05)
+
+- METÁLICAS JOBIE es una empresa ficticia de demostración; se conserva el nombre sin atribuirle actividad real.
+- Locales `es`, `gl`, `en`; español sin prefijo y gallego/inglés con `/gl/` y `/en/`.
+- Sitio estático por defecto, sin backend, base de datos, CMS ni autenticación inicial.
+- Presupuestos con adaptador simulado, sin tráfico externo, envíos reales ni endpoint académico de Formspree.
+- No publicar teléfonos, direcciones ni datos empresariales sin verificar.
+- No reutilizar imágenes originales hasta confirmar derechos de uso; los activos de V1 permanecen fuera del nuevo sitio.
+- Vercel es alojamiento previsto, no autorizado para despliegue en esta fase.
+- Dirección Industrial Editorial Premium, con modo claro, oscuro y preferencia del sistema.
+- Node local/CI se fija en `24.12.0` durante esta fase porque es la versión disponible en el entorno y satisface el mínimo de Astro 7. La recomendación anterior de Node `26.13.1` queda pospuesta hasta disponer de esa versión en local y volver a verificar la cadena de herramientas; no se cambia el runtime global del equipo.
+
+### Continúan pendientes
+
+- Evidencia/licencia y autorización específica para cualquier fotografía, render o imagen que se pretenda publicar. No se incluyen imágenes empresariales de V1 por defecto.
+- Revisión lingüística humana de los textos gallegos e ingleses antes de presentarlos como traducciones finales.
+- Dominio público y URL oficial para canonical, hreflang absoluto y sitemap de producción.
+- Cualquier dato de contacto, teléfono, dirección, correo u otra afirmación empresarial verificable.
+- Cualquier permiso para presentar trabajos como proyectos reales, junto con créditos y pruebas de autoría.
+- Cualquier conexión futura para recepción real de solicitudes y sus condiciones de privacidad, seguridad y retención.
+- Revisión final de compatibilidad de las dependencias y políticas de actualización en cada fase; las versiones no deben actualizarse automáticamente sin validar peer dependencies y build.
+
+- Confirmar derechos/licencia/autoría de cada imagen que se desee incorporar; ninguna imagen académica se carga en la V2.
+- Designar revisores humanos competentes para gallego e inglés, y revisión del contenido legal demostrativo.
+- Facilitar dominio/origen público aprobado para canonical, hreflang, sitemap y configuración de Vercel.
+- Confirmar si el logo/activo de marca original puede evolucionar y qué créditos colaborativos deben acompañarlo; el nombre METÁLICAS JOBIE sí se conserva.
+- Aprobar texto legal y cualquier dato de contacto antes de publicarlos. No usar teléfono/dirección/datos no verificados.
+- Cualquier transporte real de solicitudes exige una decisión futura explícita sobre proveedor, destinatario, consentimiento, privacidad, retención, anti-spam y responsable.
+- Confirmar cuenta/plan de Vercel y autorizar despliegue en una fase separada; el plan de alojamiento no implica autorización para publicar.
+- Aprobar un proyecto conceptual gráfico propio o adquirir/autorizar activos visuales para los primeros casos demo.
 
 ## 3. Riesgos y dependencias
 
 - **Derechos de imágenes:** no reutilizar hasta confirmación; es el principal bloqueo visual.
 - **Veracidad:** sin respuestas, portfolio/empresa deben seguir marcados demo y evitar claims que puedan confundir.
 - **Traducciones:** tres idiomas multiplican la carga de revisión y pueden bloquear hreflang/sitemap.
-- **Versiones recientes:** Astro 7.4, Tailwind 4 y Node 26 están vigentes; fijar versiones exactas y testear matriz real antes de iniciar contenido.
+- **Versiones recientes:** Astro 7.4, Tailwind 4 y TypeScript 6 están fijados exactos y build/check han pasado; actualizar únicamente con nueva validación de peer dependencies.
 - **TypeScript 7:** latest stable no equivale a mejor integración; mantener 6 hasta soporte confirmado de Astro y lint.
 - **Accesibilidad de wizard/gallery:** necesita E2E y prueba manual, especialmente foco, regiones live y móvil.
 - **Presupuesto/PII:** cualquier conexión futura cambia superficie técnica, privacidad y seguridad; queda bloqueada sin autorización independiente.
@@ -54,3 +108,48 @@ No se declara empresa real, se elige dominio, se aprueba imagen concreta, se con
 - [React versions](https://react.dev/versions), [Zod npm package](https://www.npmjs.com/package/zod), [Vitest npm package](https://www.npmjs.com/package/vitest), [Playwright Test npm package](https://www.npmjs.com/package/@playwright/test).
 - [ESLint npm package](https://www.npmjs.com/package/eslint), [typescript-eslint npm package](https://www.npmjs.com/package/typescript-eslint), [Prettier install docs](https://prettier.io/docs/install/).
 - [Space Grotesk OFL](https://github.com/google/fonts/blob/main/ofl/spacegrotesk/OFL.txt), [Inter license](https://github.com/rsms/inter/blob/master/LICENSE.txt).
+
+## Decisiones añadidas — Fase 4.1 (2026-12-05)
+
+- El mapa de rutas por `PageId` y locale vive en `src/i18n/routes.ts`. La navegación de idioma usa equivalencias explícitas; una ruta no reconocida conduce a la home del idioma elegido con aviso.
+- Toda página nueva mantiene `noindex, nofollow` hasta aprobar el contenido y traducciones. Solo páginas explícitamente aprobadas se podrán incluir en el sitemap; ahora la lista es vacía.
+- Canonical, hreflang, x-default y `og:url` solo se producen con `PUBLIC_SITE_URL` aprobada y válida. No se asigna un dominio predeterminado.
+- 404 es un único archivo estático en español. En un 404 desconocido, el selector informa que el cambio conduce a la home del idioma. La respuesta/localización de cada hosting queda pendiente de verificación.
+- El menú móvil se implementa como disclosure no modal, sin focus trap, con cierre por Escape, retorno del foco al botón y cierre al activar enlaces.
+- Se desactiva la barra de desarrollo de Astro en la configuración compartida para no superponer herramientas sobre vistas locales ni evidencias visuales.
+- Las traducciones añadidas de gallego e inglés son provisionales. La revisión humana continúa pendiente; el texto legal no es asesoramiento ni aviso legal final.
+
+### Pendientes de producto y publicación
+
+Siguen sin aprobarse dominio, textos empresariales definitivos, datos de contacto, derechos de imágenes, presentación de proyectos como trabajos reales, revisión legal y revisión lingüística humana. No se ha habilitado recepción real de solicitudes ni despliegue.
+
+## Decisiones de Fase 4.4 — Portfolio conceptual
+
+- Se autoriza una colección de seis conceptos de diseño, con texto visible en cada ficha que aclara que no representa una obra realizada. No se admiten clientes, localizaciones, fechas, resultados, certificaciones, garantías ni claims de ingeniería no verificados.
+- Las entradas se definen en Astro Content Collections, con ID estable compartido, slugs traducidos únicos y relación validada con categoría/servicio en ES/GL/EN. No se publican borradores.
+- classification conceptual exige status demo, ilustraciones locales marcadas como demostrativas y SEO noindex. classification verificado exige estado, evidencia y derechos aprobados; no se usa en la colección inicial.
+- Los filtros se implementan con HTML estático y mejora progresiva, IDs estables y URL compartible; no se añade React. La ampliación de imagen usa dialog nativo, sin dependencia nueva.
+- Los CTA de concepto pasan solo IDs de servicio/proyecto validados en query string; no se incluyen datos personales ni se inicia envío.
+- Los 18 gráficos son SVG originales del repositorio. Prompts de generación futuros están documentados; no se descargan imágenes ni se reutiliza V1.
+- Se conservan noindex, nofollow, sitemap indexable vacío y ausencia de dominio público hasta aprobación.
+
+Continúan pendientes la revisión humana de traducciones gallega e inglesa, la aprobación de cualquier imagen de sustitución, el dominio y cualquier decisión de publicar proyectos como trabajos verificados. La fase no autoriza el asistente de presupuestos completo.
+
+## Decisiones añadidas — Fase 4.5
+
+- El configurador es una isla React limitada a las páginas estáticas de presupuesto; no se introduce una biblioteca de formularios o estado.
+- Zod es la fuente de verdad para normalización y validación por paso y del payload completo. El estado se centraliza con reducer y no se persiste.
+- Los identificadores de entrada admitidos son `serviceId` y `projectId`, verificados contra colecciones publicadas y relaciones de contenido. Los parámetros inválidos se ignoran con fallback seguro.
+- Cambiar idioma con respuestas en curso muestra confirmación; aceptar descarta el borrador por navegación, cancelar lo conserva. No se usa almacenamiento del navegador para evitar pérdida silenciosa o persistencia de datos personales.
+- Solo existe transporte simulado local, incluyendo salida de error determinista para validación. Ningún endpoint, proveedor de correo o Formspree se utiliza; no se calculan precios.
+- Se autoriza solicitar datos ficticios únicamente para demostrar el flujo. La UI aclara repetidamente el carácter simulado y requiere aceptar que la solicitud no será enviada.
+
+Pendiente: revisión humana de traducciones GL/EN, accesibilidad con tecnologías de asistencia y cualquier futuro cambio que conecte un proveedor real, almacene solicitudes o recoja datos reales exige aprobación independiente.
+
+## Decisiones añadidas — Fase 4.6
+
+- Contacto es una página informativa que dirige al configurador como única interacción; no se crea formulario/contacto separado ni canales ficticios.
+- FAQ se implementan con `<details>/<summary>` nativos y teclado del navegador.
+- Las páginas Legal son un borrador técnico, no certificación normativa. Explican solo el comportamiento confirmado del build local y distinguen datos en memoria, preferencia de tema en `localStorage`, actividad del navegador y posibles registros del hosting futuro.
+- No se afirma que la aplicación esté exenta de obligaciones; la publicación queda condicionada a revisar responsable, hosting, dominio, tratamientos, propiedad intelectual, legalidad y traducciones humanas.
+- No se añaden consentimiento decorativo, cookies, rastreadores, analítica, mapas, WhatsApp ni proveedor de formularios.

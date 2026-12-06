@@ -8,27 +8,28 @@ Astro Content Collections proporcionará validación de contenido y tipos genera
 
 ## 2. Versiones estables recomendadas
 
-Versiones observadas en fuentes oficiales/registro del paquete el **2026-12-05**. Son una propuesta inicial, no instalaciones ni una garantía de que todas las combinaciones hayan sido integradas. Fase 3 deberá resolver peer dependencies, probar build/type-check y congelar versiones exactas en un lockfile antes de considerarlas aprobadas.
+Versiones exactas instaladas y verificadas el **2026-12-05**. `package-lock.json` fija el árbol reproducible. Astro Check, lint, Vitest y build pasaron; la matriz completa de versiones está en [DEPENDENCIES.md](DEPENDENCIES.md).
 
-| Componente | Versión propuesta | Uso / condición |
-|---|---:|---|
-| Node.js | **26.13.1 LTS** | Entorno local y CI. En Vercel fijar `26.x` porque la plataforma elige parches dentro del major. |
-| Astro | **7.4.14** | Sitio prerenderizado. |
-| `@astrojs/check` | **0.9.12** | Diagnósticos y chequeo de tipos Astro. |
-| `@astrojs/react` | **7.1.9** | Integración solo para la isla del wizard. |
-| React / React DOM | **19.3.0** | Runtime de esa isla, si queda aprobada. |
-| TypeScript | **6.0.3** | Compilador compatible con herramientas actuales del ecosistema Astro/ESLint. |
-| Tailwind CSS / `@tailwindcss/vite` | **4.3.5 / 4.3.5** | CSS de utilidad y plugin Vite oficial. |
-| Zod | **4.6.7** | Formularios y schemas de contenido, sujeto a validar compatibilidad de tipos con `astro/zod`. |
-| Vitest | **5.1.2** | Pruebas unitarias/componentes; requiere Vite ≥6.4 y Node ≥22.12. |
-| Playwright Test | **1.65.2** | Pruebas E2E Chromium/Firefox/WebKit. |
-| ESLint | **10.16.0** | Lint de TS/JS. |
-| `typescript-eslint` | **8.74.0** | Reglas/parser TypeScript; su matriz publicada admite TS <6.1. |
-| `eslint-plugin-astro` | **3.2.3** | Lint de `.astro`; complemento comunitario. Revisar madurez/compatibilidad antes de bloquear CI. |
-| Prettier | **3.10.2** | Formato; versión exacta fijada para consistencia. |
-| Lighthouse CI (`@lhci/cli`) | **0.16.1** | Auditorías repetibles de laboratorio en CI, si la configuración no añade fragilidad. |
+| Componente                         |           Versión | Uso / condición                                                                                                       |
+| ---------------------------------- | ----------------: | --------------------------------------------------------------------------------------------------------------------- |
+| Node.js                            |       **24.12.0** | Entorno disponible local/CI (`.nvmrc`, `package.json`, workflow); cumple el mínimo de Astro. Node 26 queda pospuesto. |
+| Astro                              |        **7.4.14** | Sitio prerenderizado.                                                                                                 |
+| `@astrojs/check`                   |        **0.9.12** | Diagnósticos y chequeo de tipos Astro.                                                                                |
+| `@astrojs/react`                   |         **7.1.9** | Integración solo para la isla del wizard.                                                                             |
+| React / React DOM                  |        **19.3.0** | Runtime disponible para la futura isla del wizard; no se hidrata en Fase 3.                                           |
+| TypeScript                         |         **6.0.3** | Compilador compatible con herramientas actuales del ecosistema Astro/ESLint.                                          |
+| Tailwind CSS / `@tailwindcss/vite` | **4.3.5 / 4.3.5** | CSS de utilidad y plugin Vite oficial.                                                                                |
+| Zod                                |         **4.6.7** | Formularios y schemas de contenido; integración comprobada con `astro/zod`.                                           |
+| Vitest                             |         **5.1.2** | Pruebas unitarias/componentes; requiere Vite ≥6.4 y Node ≥22.12.                                                      |
+| Playwright Test                    |        **1.65.2** | Pruebas E2E Chromium; otros navegadores se pueden añadir más adelante.                                                |
+| ESLint                             |       **10.16.0** | Lint de TS/JS.                                                                                                        |
+| `typescript-eslint`                |        **8.74.0** | Reglas/parser TypeScript; su matriz publicada admite TS <6.1.                                                         |
+| Prettier                           |        **3.10.2** | Formato; versión exacta fijada para consistencia.                                                                     |
+| `prettier-plugin-astro`            |        **0.14.1** | Formato de componentes Astro; versiones exactas instaladas.                                                           |
 
 React 19.3 es estable según el blog oficial de React. Las versiones de paquetes fueron comprobadas en sus publicaciones oficiales o páginas npm enlazadas; ejemplos: [Astro](https://www.npmjs.com/package/astro), [React versions](https://react.dev/versions), [Zod](https://www.npmjs.com/package/zod), [Vitest](https://www.npmjs.com/package/vitest), [Playwright](https://www.npmjs.com/package/@playwright/test), [ESLint](https://www.npmjs.com/package/eslint), [Prettier](https://prettier.io/docs/install/).
+
+Astro Check cubre diagnósticos de `.astro`; ESLint cubre TS/JS. Se deja fuera `eslint-plugin-astro` por la cautela de madurez anotada en Fase 2. Lighthouse CI y sitemap quedan fuera hasta que exista contenido y un dominio aprobado. El Node seleccionado para Fase 3 es el runtime local `24.12.0`; la recomendación anterior de Node 26 se reevalúa en una fase posterior.
 
 ### Por qué TypeScript 6.0.3 y no el último major 7.0.2
 
@@ -77,7 +78,7 @@ La app Astro vivirá en la raíz del repo, donde están los documentos de proyec
 └── .github/workflows/                                               # CI
 ```
 
-Los nombres son una propuesta de planificación y se pueden ajustar al scaffold vigente de Astro durante Fase 3. Los ficheros académicos se excluyen del build y no se cambian.
+La estructura base ya está creada. `src/content.config.ts` usa loaders de Astro y `astro/zod`; los directorios de colecciones están vacíos deliberadamente, sin clientes ni proyectos inventados. `.gitignore` y `.prettierignore` excluyen artefactos generados y protegen los archivos V1/evidencias académicas de formateos.
 
 ## 5. Contenido, diseño y límites de datos
 
@@ -87,18 +88,26 @@ El proyecto no tiene base de datos ni fuente externa de contenido. El modo demo 
 
 ## 6. CI y hosting
 
-- GitHub Actions: checkout, configurar Node 26, `npm ci`, Astro check, lint, formato en modo check, Vitest, Playwright, build y auditorías. Los navegadores de Playwright se instalarían en CI, no en esta fase.
+- GitHub Actions: checkout, configurar Node 24.12.0, `npm ci`, Astro check, lint, Vitest, build y Playwright Chromium. El workflow no contiene pasos de deploy ni secretos.
 - Fijar action majors/SHA revisando compatibilidad oficial al crear el workflow; habilitar actualizaciones automatizadas de acciones y dependencias.
 - Vercel es candidato para servir el directorio estático `dist`; sin adapter/server functions. Astro y Vercel autodetectan builds estáticos, pero alojamiento, cuenta, dominio, configuración y publicación necesitan aprobación separada.
 - No se define DNS, dominio, credenciales, variables de entorno ni proveedor de envío en este diseño.
 
 ## 7. Alternativas evaluadas
 
-| Alternativa | Evaluación |
-|---|---|
-| HTML/CSS/JS estático como V1 | Mínimo overhead pero el sitio ya necesita colecciones, rutas traducidas, validación y componentes compartidos; repetir la estructura elevaría el coste de mantenimiento. Sigue siendo válida para una versión reducida sin wizard ni portfolio de contenido. |
-| Astro + Tailwind + isla React | Recomendación. Sostiene HTML estático y content-first; React queda acotado a la interacción compleja. Riesgo: más dependencias y coordinación de versiones. |
-| Next.js/SSR | Descartada por ahora: no se aprobó contenido dinámico, cuentas, personalización por request ni persistencia. Aumenta runtime y superficie de despliegue sin necesidad demostrada. |
-| React SPA/Vite | Descartada: manda JavaScript cliente y reduce la ventaja de prerenderizado SEO para páginas de contenido. |
-| Base de datos/CMS | No se justifica con catálogo editorial pequeño y repositorio como fuente de verdad; añadiría operación, permisos y coste. Reevaluar si personal no técnico necesita publicar con frecuencia. |
-| Servicio de formularios o backend | No introducir hasta aprobar proveedor, privacidad, seguridad y destinatario. El contrato permite integrar uno más adelante sin acoplar la UI. |
+| Alternativa                       | Evaluación                                                                                                                                                                                                                                                   |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| HTML/CSS/JS estático como V1      | Mínimo overhead pero el sitio ya necesita colecciones, rutas traducidas, validación y componentes compartidos; repetir la estructura elevaría el coste de mantenimiento. Sigue siendo válida para una versión reducida sin wizard ni portfolio de contenido. |
+| Astro + Tailwind + isla React     | Recomendación. Sostiene HTML estático y content-first; React queda acotado a la interacción compleja. Riesgo: más dependencias y coordinación de versiones.                                                                                                  |
+| Next.js/SSR                       | Descartada por ahora: no se aprobó contenido dinámico, cuentas, personalización por request ni persistencia. Aumenta runtime y superficie de despliegue sin necesidad demostrada.                                                                            |
+| React SPA/Vite                    | Descartada: manda JavaScript cliente y reduce la ventaja de prerenderizado SEO para páginas de contenido.                                                                                                                                                    |
+| Base de datos/CMS                 | No se justifica con catálogo editorial pequeño y repositorio como fuente de verdad; añadiría operación, permisos y coste. Reevaluar si personal no técnico necesita publicar con frecuencia.                                                                 |
+| Servicio de formularios o backend | No introducir hasta aprobar proveedor, privacidad, seguridad y destinatario. El contrato permite integrar uno más adelante sin acoplar la UI.                                                                                                                |
+
+## Estado tras Fase 4.5 — Configurador de presupuesto
+
+La aplicación conserva generación estática Astro. Solo las páginas ES/GL/EN de presupuesto hidratan una isla React (`client:load`); el resto del sitio no importa el wizard interactivo. El formulario se separa entre diccionarios (`src/i18n/quote-dictionaries.ts`), schema/normalización Zod (`src/lib/quote/schema.ts`), reducer (`src/lib/quote/state.ts`), resolución del contexto URL (`src/lib/quote/context.ts`), componentes React y transporte (`src/lib/quote/demo-transport.ts`). El conjunto no incorpora dependencias nuevas.
+
+El adaptador no usa red. Los datos del formulario permanecen solo en memoria; al cambiar idioma se confirma explícitamente la pérdida del borrador antes de la navegación. No se crea backend, API, almacenamiento ni precio. Los controles estáticos conservan explicación útil y no exponen un formulario inoperante si JavaScript no carga.
+
+El build sigue produciendo 52 páginas estáticas. En el artefacto medido, `QuoteWizard` ocupa 121.997 bytes, el chunk compartido React 7.909 bytes y el JS total bajo `dist/_astro/` 342.223 bytes sin compresión. El baseline de bytes JS de Fase 4.4 no estaba registrado, así que no se afirma un delta. El detalle está en `PHASE_4_5_REPORT.md`.

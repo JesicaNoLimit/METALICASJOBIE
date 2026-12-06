@@ -1,18 +1,22 @@
 # Asistente de presupuesto — diseño y contrato
 
+## Integración y fallback sin JavaScript — Fase 4.7.1
+
+El contenido introductorio estático del wizard permanece visible; sin JavaScript se oculta la isla y se muestra el aviso de limitación. Para móvil, la navegación principal se muestra como HTML normal y los selectores JavaScript de tema/idioma se sustituyen por enlaces equivalentes y una indicación de preferencia del sistema. Esto no añade persistencia ni cambia el adaptador simulado.
+
 ## 1. Límite del flujo
 
 El usuario prepara una **solicitud**; el sistema no da una cotización, no estima precios ni confirma capacidad/fecha de un negocio. La versión inicial opera con adaptador simulado y no transmite datos. El resumen aclara las respuestas y permite editar antes de la simulación.
 
 ## 2. Pasos y datos
 
-| Paso | Campos propuestos | Validación |
-|---|---|---|
-| 1. Servicio | `serviceId` | Selección válida de catálogo; el CTA puede preseleccionar servicio, nunca precio. |
-| 2. Material y características | `materialId`, `features[]`, opción “No lo sé” | Opciones permitidas para servicio; límites de selección; “otro” limitado y texto claro. |
-| 3. Dimensiones, ubicación, descripción | medidas con unidad, tipo/cantidad si aplica; localidad/CP aproximado; descripción | Números finitos y rangos de entrada definidos con negocio más tarde; longitud máxima; no exigir dirección exacta en modo demo. |
-| 4. Contacto | nombre y un canal de respuesta mínimo acordado; email/teléfono opcionales o requeridos según decisión | HTML `autocomplete`, formato, límites y errores localizados; privacidad junto al control si existe envío real. |
-| 5. Resumen | Todos los campos previos con Editar por sección | Render seguro de texto, normalización, confirmación sin cálculo. |
+| Paso                                   | Campos propuestos                                                                                     | Validación                                                                                                                     |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| 1. Servicio                            | `serviceId`                                                                                           | Selección válida de catálogo; el CTA puede preseleccionar servicio, nunca precio.                                              |
+| 2. Material y características          | `materialId`, `features[]`, opción “No lo sé”                                                         | Opciones permitidas para servicio; límites de selección; “otro” limitado y texto claro.                                        |
+| 3. Dimensiones, ubicación, descripción | medidas con unidad, tipo/cantidad si aplica; localidad/CP aproximado; descripción                     | Números finitos y rangos de entrada definidos con negocio más tarde; longitud máxima; no exigir dirección exacta en modo demo. |
+| 4. Contacto                            | nombre y un canal de respuesta mínimo acordado; email/teléfono opcionales o requeridos según decisión | HTML `autocomplete`, formato, límites y errores localizados; privacidad junto al control si existe envío real.                 |
+| 5. Resumen                             | Todos los campos previos con Editar por sección                                                       | Render seguro de texto, normalización, confirmación sin cálculo.                                                               |
 
 La política de campos de contacto está pendiente: solo recoger lo imprescindible. No añadir dirección completa, archivos adjuntos, DNI, cuentas ni campos sensibles sin necesidad aprobada.
 
@@ -35,16 +39,15 @@ Contrato conceptual:
 
 ```ts
 type QuoteResult =
-  | { kind: "simulated"; reference: string }
-  | { kind: "accepted"; reference: string }
-  | { kind: "rejected"; code: "validation" | "rate-limit" | "unavailable" };
+  | { status: 'simulated-success'; reference: string }
+  | { status: 'simulated-error'; message: string };
 
 interface QuoteTransport {
-  submit(input: QuoteSubmission, idempotencyKey: string): Promise<QuoteResult>;
+  submit(input: QuoteRequest, idempotencyKey: string): Promise<QuoteResult>;
 }
 ```
 
-`DemoQuoteTransport` devuelve `kind: "simulated"`, no hace `fetch`, no guarda payload y no incluye datos de contacto en logs. Su reference será sintética y de vida solo UI; no se anuncia como número de caso real. Un futuro `HttpQuoteTransport` requeriría aprobación, ruta server-side, revalidación Zod, rate limit/anti-spam, protección de datos, idempotencia servidor y secretos solo del lado servidor.
+Fase 3 implementa `QuoteRequest`, `QuoteResult` y `QuoteTransport` en `src/lib/quote/`. `DemoQuoteTransport` valida Zod y acepta un idempotency key temporal, puede devolver éxito/error sintético para tests y no hace `fetch`, no guarda payload ni imprime datos de contacto. Su referencia es constante de demo y no es número de caso. El futuro `HttpQuoteTransport` requeriría aprobación, ruta server-side, revalidación Zod, rate limit/anti-spam, protección de datos, idempotencia servidor y secretos solo del lado servidor. El wizard no está implementado.
 
 ## 5. Duplicados y seguridad
 
@@ -77,3 +80,19 @@ MVP: simulador local claramente rotulado, configurable para devolver éxito/erro
 5. Error simulado conserva respuestas y permite reintento sin borrar campos.
 6. Todos los mensajes existen en los tres idiomas antes de publicar locale.
 7. El resumen no calcula importe, plazos ni certeza de proyecto.
+
+## Implementación — Fase 4.5
+
+El flujo está implementado como isla React en `QuoteWizard.tsx`, hidratada con `client:load` únicamente en las tres rutas de presupuesto. Astro mantiene contenido introductorio estático y una explicación alternativa visible sin JavaScript. El estado se centraliza en `src/lib/quote/state.ts` mediante reducer; el schema Zod de `src/lib/quote/schema.ts` es la fuente única para validar cada paso y el payload final.
+
+El estado de negocio incluye `serviceId`, `projectId?`, material, acabado, campos condicionales, descripción, contacto mínimo, aceptación explícita del modo demo, paso activo, errores y estado de transporte. La secuencia válida es `service → materials → details → contact → review → submitting → success|error`. Back/edit conserva respuestas en memoria; cambiar servicio invalida campos específicos y referencia de proyecto. Reset y éxito limpian todo el borrador. Una guarda síncrona impide envíos duplicados.
+
+Los servicios se pasan desde Astro Content Collections. Los parámetros `serviceId` y `projectId` se contrastan con elementos publicados y con su relación real; los identificadores antiguos son aceptados solo mediante alias de compatibilidad. Entradas inválidas o relaciones inconsistentes se ignoran con fallback a un flujo normal. No se incluyen datos personales en URL.
+
+`DemoQuoteTransport` solo devuelve el resultado del simulador: no hace solicitudes HTTP, no guarda el payload ni registra datos personales. `?demoOutcome=error` activa un fallo recuperable determinista para comprobación manual; la suite inyecta el resultado en sus casos. El éxito comunica literalmente que no se enviaron datos a ninguna empresa. No se genera precio ni correo.
+
+El contenido del borrador solo vive en memoria de la isla. No se usa localStorage, sessionStorage, cookies ni persistencia análoga para datos del formulario. Como el cambio de idioma navega a una página estática y desmonta React, al detectar un borrador activo se solicita confirmación antes de abandonarlo. Cancelar mantiene ruta y estado; confirmar acepta abandonar el borrador. Los navegadores pueden restaurar documentos anteriores desde su caché de navegación; la aplicación no controla esa retención temporal del navegador. La preferencia de tema permanece bajo el mecanismo preexistente y separada del formulario.
+
+Resultados al cierre de Fase 4.5: 37 pruebas unitarias aprobadas; 12 E2E del wizard y 34 E2E de regresión sin capturas históricas sobrescritas, más la prueba de capturas, todas aprobadas. Revisar `PHASE_4_5_REPORT.md` para límites y resultados exactos.
+
+La página de Contacto enlaza a este configurador como única interacción de solicitud. La página Legal describe el flujo como un borrador informativo basado en el código local: valores de contacto solo en memoria, resultado simulado, sin solicitudes externas, y limpieza al completar/reiniciar o desmontar la isla. No convierte el adaptador en un canal real ni cambia el contrato.
