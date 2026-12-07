@@ -16,3 +16,9 @@ dist/**
 coverage/**
 playwright-report/**
 test-results/**
+
+# Raw Lighthouse reports are generated evidence and should remain byte-identical.
+docs/professional-v2/reports/performance/**/*.html
+docs/professional-v2/reports/performance/**/*.json
+docs/professional-v2/reports/accessibility/**/*.html
+docs/professional-v2/reports/accessibility/**/*.json

@@ -65,6 +65,12 @@ test('all localized portfolio listings and 18 conceptual detail routes render wi
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     await expect(page.locator('[data-project-card]')).toHaveCount(6);
     await expect(
+      page.locator('[data-project-card] img').first(),
+    ).toHaveAttribute('loading', 'eager');
+    await expect(
+      page.locator('[data-project-card] img').nth(1),
+    ).toHaveAttribute('loading', 'lazy');
+    await expect(
       page.locator('[data-project-card] .project-card__visual').first(),
     ).toHaveAttribute('href', projects[0][locale]);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(

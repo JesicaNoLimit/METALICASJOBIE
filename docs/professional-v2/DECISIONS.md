@@ -169,3 +169,22 @@ Pendiente: revisión humana de traducciones GL/EN, accesibilidad con tecnología
 - Separar el eyebrow de recomendaciones de proyectos del H2, y separar la pregunta de primer paso del legend del conjunto de opciones. Los tres idiomas mantienen la distinción.
 - Validar E2E contra preview estático aislado. No correr la suite y la generación de capturas simultáneamente porque comparten directorios temporales de Playwright.
 - La zona vertical generosa entre el hero y el listado de Servicios queda observada, no modificada, pendiente de evaluación en QA visual.
+
+## Decisiones añadidas — Fase 5.1 (2026-12-07)
+
+- Lighthouse se ejecuta localmente contra el build estático; no usar el servidor de desarrollo para afirmar métricas de producción.
+- Se reporta Lighthouse 13.7.0/Chrome 158 con mediana de tres ejecuciones, guardando HTML/JSON crudo. La comparación con la V1 aún no se considera equivalente.
+- Se precargan solo los dos WOFF2 latinos locales ya usados por la app para evitar el layout shift de texto confirmado por traza; no hay proveedor tipográfico externo.
+- El hero de ficha de servicio usa eager + `fetchpriority=high`; tarjetas secundarias lazy y solo la primera tarjeta del catálogo eager.
+- Se acepta SEO Lighthouse 66 durante prepublicación porque todas las rutas conservan `noindex, nofollow`; no se alteró indexación para elevar la métrica.
+- TBT es laboratorio, no INP. Sin datos reales representativos no se declaran Core Web Vitals de campo.
+- El preview local informa `Cache-Control: no-cache` y no comprime. Caché immutable/Brotli/Gzip quedan para el alojamiento, sin atribuirlos a Vercel.
+
+## Decisiones anadidas - Fase 5.2 (2026-12-07)
+
+- Anadir `@axe-core/playwright` 4.14.1 como dependencia de desarrollo exacta; no se incluye en el bundle publico.
+- Ejecutar axe en las 52 paginas del build y cuatro estados de tema, manteniendo `noindex`.
+- Mantener Lighthouse 5.1 intacto; guardar 18 ejecuciones de accesibilidad como JSON y documentar por separado los 255,5 MB existentes.
+- Corregir nombres y contraste en su origen sin suprimir reglas axe ni cambiar estrategia de negocio.
+- No instalar ni lanzar lector de pantalla a nivel de sistema; dejar protocolo manual para Narrator o NVDA.
+- No declarar conformidad WCAG ni readiness legal a partir de Lighthouse/axe.

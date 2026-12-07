@@ -110,3 +110,11 @@ CSS define variables semánticas, no colores de componente por literal. Tema ini
 ## Revisión visual Fase 4.7.3
 
 El hero superior de Servicios reutiliza el recurso local `about-material-study` por su correspondencia con muestras y acabados metálicos. Se mantienen `aspect-ratio`, `srcset`, `sizes`, texto alternativo traducido y prioridad del recurso principal. Las fichas de proyecto y el configurador distinguen sus eyebrows de los títulos/leyendas para evitar duplicaciones visuales y semánticas. La evidencia está en `screenshots/phase-4-7-3/`; esto no representa una auditoría formal de accesibilidad.
+
+## Accesibilidad de tokens y componentes - Fase 5.2
+
+- El eyebrow de `.about-cta` usa `--color-on-accent` sobre `--color-accent-fill`; #101214/#D97732 alcanza 5,93:1. El ajuste es local a la superficie CTA.
+- Se evitan `aria-label` redundantes cuando el texto visible ya nombra el control.
+- `ProjectCard` permite nivel de titulo contextual: catalogo usa H2; tarjetas subordinadas mantienen H3.
+- Nombre, email y telefono declaran `autocomplete` semantico.
+- Las pruebas de teclado y movimiento reducido se registran en `ACCESSIBILITY_AUDIT.md`; no constituyen certificacion WCAG.

@@ -77,6 +77,7 @@ function Field({
   onChange,
   error,
   type = 'text',
+  autoComplete,
   hint,
   maxLength,
   required = false,
@@ -87,6 +88,7 @@ function Field({
   onChange: (value: string) => void;
   error?: string | undefined;
   type?: string;
+  autoComplete?: 'name' | 'email' | 'tel';
   hint?: string;
   maxLength?: number;
   required?: boolean;
@@ -108,6 +110,7 @@ function Field({
         id={id}
         name={id}
         type={type}
+        autoComplete={autoComplete}
         value={value}
         maxLength={maxLength}
         required={required}
@@ -740,6 +743,7 @@ export default function QuoteWizard({
             <Field
               id="name"
               label={messages.name}
+              autoComplete="name"
               value={state.draft.name}
               onChange={(name) => update({ name })}
               error={errorFor('name')}
@@ -750,6 +754,7 @@ export default function QuoteWizard({
               id="email"
               label={messages.email}
               type="email"
+              autoComplete="email"
               value={state.draft.email}
               onChange={(email) => update({ email })}
               error={errorFor('email')}
@@ -760,6 +765,7 @@ export default function QuoteWizard({
               id="phone"
               label={messages.phone}
               type="tel"
+              autoComplete="tel"
               value={state.draft.phone}
               onChange={(phone) => update({ phone })}
               error={errorFor('phone')}

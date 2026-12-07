@@ -145,6 +145,14 @@ test('all twelve service details expose translated fields, metadata, breadcrumbs
         }),
       ).toBeVisible();
       await expect(page.locator('.service-attribute')).toHaveCount(3);
+      await expect(page.locator('.service-detail-hero img')).toHaveAttribute(
+        'loading',
+        'eager',
+      );
+      await expect(page.locator('.service-detail-hero img')).toHaveAttribute(
+        'fetchpriority',
+        'high',
+      );
       await expect(page.locator('.service-related__links a')).toHaveCount(3);
       await expect(
         page.locator('a[href*="?serviceId="]').first(),

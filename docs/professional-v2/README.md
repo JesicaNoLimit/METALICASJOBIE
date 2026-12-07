@@ -102,3 +102,13 @@ Se integraron recursos optimizados AVIF/WebP desde 20 masters disponibles; `04.p
 ## Estado tras Fase 4.7.3
 
 Pulido visual completado sin commit: la cabecera visual de Servicios usa una imagen optimizada de muestras metálicas y se quitaron dos duplicaciones de texto en proyecto/configurador. Astro Check, ESLint, Prettier, 40 pruebas unitarias, build de 52 páginas y 44 pruebas funcionales Playwright aprobaron. Hay 14 capturas nuevas en `screenshots/phase-4-7-3/`. Informe: [PHASE_4_7_3_REPORT.md](PHASE_4_7_3_REPORT.md). Continúan pendientes la imagen 04, revisión humana de traducciones, derechos de recursos, auditoría formal de accesibilidad/rendimiento y demás gates de publicación.
+
+## Estado actual — cierre de Fase 5.1
+
+Checkpoint de las fases 4.7.2–4.7.3 confirmado en `f86de5b49210f3cdc0483c5586b17e30df50dbb1`. Fase 5.1 midió ocho rutas en móvil/escritorio (tres repeticiones por combinación) antes y después y comprobó GL/EN en rutas representativas. Se corrigieron prioridad de hero, carga diferida de tarjetas secundarias y CLS de fuentes. Consulte [informe](PHASE_5_1_REPORT.md), [baseline](PERFORMANCE_BASELINE.md), [metodología](PERFORMANCE_METHODOLOGY.md), [optimizaciones](PERFORMANCE_OPTIMIZATION_REPORT.md) y [presupuestos](PERFORMANCE_BUDGETS.md). No hay commit posterior, push, merge ni despliegue.
+
+Documentos de rendimiento disponibles: `PHASE_5_1_REPORT.md`, `PERFORMANCE_BASELINE.md`, `PERFORMANCE_OPTIMIZATION_REPORT.md`, `PERFORMANCE_METHODOLOGY.md` y `PERFORMANCE_BUDGETS.md`.
+
+## Estado tras Fase 5.2
+
+Accesibilidad automatizada revisada en 52 paginas estaticas, tres idiomas y cuatro estados de tema; se corrigieron seis problemas de contraste, semantica, nombres y proposito de campo. Las tres rutas con Lighthouse 96/98 puntuaron 100 en tres mediciones movil y escritorio. Esto no es una certificacion WCAG: la prueba real con lector de pantalla y el zoom nativo quedan pendientes. Consulte `PHASE_5_2_REPORT.md`, `ACCESSIBILITY_AUDIT.md`, `ACCESSIBILITY_FINDINGS.md`, `WCAG_TRACEABILITY_MATRIX.md` y `ASSISTIVE_TECHNOLOGY_TEST_PLAN.md`.

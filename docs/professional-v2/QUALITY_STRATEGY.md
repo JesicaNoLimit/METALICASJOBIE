@@ -159,3 +159,15 @@ La suite E2E cubre las 21 rutas localizadas, navegación activa, selector equiva
 - Responsive verificado por la suite en 320/390/768/1024/1440/1920 px y zoom 200 % en pruebas pertinentes.
 - La ejecución de captura y la suite funcional no deben ejecutarse simultáneamente: comparten `test-results` y pueden colisionar con los artefactos. En Windows, se recomienda el preview estático aislado; CI inicia y finaliza el proceso que crea en su propio paso.
 - No se ejecutó Lighthouse ni se declara conformidad WCAG. La revisión manual realizada es preliminar y no cubre tecnologías de asistencia ni cross-browser.
+
+## Rendimiento — Fase 5.1
+
+Se generó una matriz Lighthouse reproducible para ocho rutas ES, perfiles móvil/escritorio y tres ejecuciones, antes y después. Se midieron 12 variantes GL/EN adicionales en rutas representativas. Lighthouse 13.7.0/Chrome 158, Astro preview estático local, sin compresión. HTML/JSON originales, configuración, variabilidad y límites están en [PHASE_5_1_REPORT.md](PHASE_5_1_REPORT.md), [PERFORMANCE_BASELINE.md](PERFORMANCE_BASELINE.md) y [PERFORMANCE_METHODOLOGY.md](PERFORMANCE_METHODOLOGY.md).
+
+Astro Check (110 archivos), ESLint, Prettier, 40 unit tests, build de 52 páginas y 44 E2E funcionales aprobaron. En la matriz final, Performance fue 99–100, Best Practices 100, SEO 66 por `noindex, nofollow`, y Accessibility 96–100. LCP móvil máximo de la muestra: 2,031 s; CLS mediano final 0; TBT mediano 0. No hay datos de campo/INP ni se declara conformidad WCAG completa.
+
+## Accesibilidad - Fase 5.2
+
+Referencia WCAG 2.2 AA. Se anadio `@axe-core/playwright`/axe-core 4.14.1 solo a desarrollo y una matriz Playwright para 52 paginas estaticas por cuatro estados de tema (208 escaneos), ademas de pruebas de menu movil, galeria, los cinco pasos del wizard, espaciado de texto y `forced-colors`. Se corrigieron contraste, orden de encabezados y nombres visibles/accesibles; Lighthouse de las tres rutas inicialmente inferiores a 100 dio 100 en tres repeticiones por dispositivo. Veanse `ACCESSIBILITY_AUDIT.md`, `ACCESSIBILITY_FINDINGS.md` y `WCAG_TRACEABILITY_MATRIX.md`.
+
+La suite automatizada no equivale a conformidad. No se verifico locucion con Narrador/NVDA; el arbol Chromium es evidencia complementaria. Quedan pendientes lector real, zoom nativo al 200/400 %, revision manual completa y traduccion profesional. El protocolo esta en `ASSISTIVE_TECHNOLOGY_TEST_PLAN.md`.

@@ -91,6 +91,8 @@ const projectPaths = buildProjectPathMap(allProjects);
           categoryId={data.categoryId ?? 'metal-structures'}
           alt={data.image?.alt ?? data.title}
           image={data.image}
+          loading="eager"
+          fetchPriority="high"
         />
       </div>
     </section>

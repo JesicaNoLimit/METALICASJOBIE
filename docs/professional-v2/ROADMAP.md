@@ -103,3 +103,13 @@ Se preservaron e inspeccionaron 20 masters disponibles, se integraron derivados 
 # Estado de Fase 4.7.3
 
 Pulido visual y cierre funcional completados: se seleccionó una imagen existente adecuada para el hero de Servicios, se corrigieron dos duplicaciones visibles, se verificó la suite de integración y se generó evidencia visual representativa. Siguiente paso propuesto: Fase 5 (QA formal y optimización basada en mediciones), previa autorización expresa.
+
+## Estado actual — Fase 5.1 (2026-12-07)
+
+Fase 5.1 completada localmente. Checkpoint de Fases 4.7.2–4.7.3 confirmado como `f86de5b`; medición Lighthouse before/after de ocho rutas en desktop/móvil (tres repeticiones), idiomas GL/EN en rutas representativas y optimización guiada por prioridad de imagen, carga diferida y CLS por fuentes. 40 unitarias y 44 E2E pasan; build de 52 páginas. Ver `PHASE_5_1_REPORT.md`.
+
+**Siguiente propuesta: Fase 5.2**, auditoría formal de accesibilidad y experiencia asistiva, seguida de ajuste dirigido de imágenes responsive que se confirme visual y técnicamente. La comparación V1/V2 sigue reservada a Fase 5.4. No quitar `noindex` antes de aprobación.
+
+## Estado tras Fase 5.2
+
+Barrido axe de 52 paginas HTML en tema claro, oscuro y sistema con ambas preferencias del sistema; teclado y estados interactivos muestreados; correccion de contraste, encabezados, etiquetas accesibles y autocompletado semantico. Las tres rutas con Lighthouse 96/98 alcanzan 100 en las tres repeticiones de movil/escritorio. Siguen pendientes lector de pantalla real, zoom nativo, revision manual exhaustiva y auditoria de publicacion. Ver `PHASE_5_2_REPORT.md` y `WCAG_TRACEABILITY_MATRIX.md`. Proxima propuesta: Fase 5.3, solo con autorizacion expresa.

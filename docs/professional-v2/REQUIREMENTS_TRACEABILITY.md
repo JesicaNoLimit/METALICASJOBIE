@@ -79,3 +79,24 @@ Las pruebas usan Chromium y datos ficticios. La revisión con lector de pantalla
 | Responsive de recorridos integrados                    | 320, 390, 768, 1024, 1440 y 1920 px; zoom 200 %                | Implementado según pruebas existentes | Automatización Chromium; sin certificación WCAG                                          |
 | Revisión formal de accesibilidad y rendimiento         | Lector de pantalla, auditoría formal, Lighthouse               | Pendiente                             | Reservado para Fase 5                                                                    |
 | Recurso original 04                                    | No localizado                                                  | Pendiente                             | No se generó sustituto                                                                   |
+
+## Trazabilidad de rendimiento — Fase 5.1
+
+| Requisito                                  | Evidencia                                                                                              | Estado / límite                                                          |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| Medir build estático de producción         | Lighthouse 13.7.0, ocho rutas, desktop/móvil, tres ejecuciones antes/después                           | Implementado; los resultados no representan producción ni datos de campo |
+| Descubrir/priorizar imagen LCP             | Lighthouse baseline detecta hero de servicio lazy sin prioridad; la matriz final confirma eager + high | Corregido y comprobado                                                   |
+| Diferir imágenes bajo el pliegue           | Inicio móvil 13→11 solicitudes y 659.220→462.142 bytes                                                 | Implementado y medido sobre HTTP local                                   |
+| Evitar salto al cargar fuentes             | CLS de Portfolio desktop 0,123 en trazas exploratorias; tres diagnósticos con preload dieron 0         | Implementado; matriz final CLS mediano 0 en 16 perfiles                  |
+| Aislar JS del configurador                 | Bundle React se solicita desde Presupuesto; no desde Inicio en las rutas auditadas                     | Comprobado en informes de red representativos                            |
+| Core Web Vitals y objetivos de laboratorio | Perf 99–100, LCP ≤2,5 s, TBT 0 y CLS mediano 0 en la muestra                                           | Lab solamente; no hay CrUX/INP ni conformidad WCAG completa              |
+
+## Trazabilidad de accesibilidad - Fase 5.2
+
+| Requisito                             | Evidencia                                                                                                              | Estado / limite                                                                                        |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| WCAG 2.2 AA, estructura y nombres     | Axe 4.14.1: 52 paginas estaticas por claro, oscuro y sistema con OS claro/oscuro; 208 escaneos y pruebas interactivas. | Hallazgos corregidos y matriz sin violaciones axe; no certifica conformidad.                           |
+| Contraste y etiquetas visibles        | Lighthouse antes/despues, axe y ratio dirigido para CTA.                                                               | Lighthouse 96/98 a 100 en tres ejecuciones, dos perfiles; revision manual pendiente.                   |
+| Teclado, galeria y wizard             | Playwright: skip link, menu/Escape/foco, dialogo nativo, cinco pasos y resultado.                                      | Recorridos automatizados aprobados; lector real no ejecutado.                                          |
+| Reflow, texto ampliado y preferencias | Anchuras 320/390/768/1024/1440/1920 representativas, espaciado custom y forced-colors.                                 | Sin overflow detectado en muestra; zoom real 200/400 % pendiente.                                      |
+| Tecnologias de asistencia             | Arbol de accesibilidad Chromium e instrucciones manuales preparadas.                                                   | Narrator no pudo verificarse por voz; NVDA no esta instalado. Ver `ASSISTIVE_TECHNOLOGY_TEST_PLAN.md`. |

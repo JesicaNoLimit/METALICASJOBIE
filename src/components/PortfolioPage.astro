@@ -94,6 +94,8 @@ const targets = Object.fromEntries(
                   categories={localCategories}
                   paths={paths}
                   index={index}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  headingLevel={2}
                 />
               ))}
             </div>

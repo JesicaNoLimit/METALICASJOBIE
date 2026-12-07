@@ -10,12 +10,16 @@ const {
   categories,
   paths,
   index = 0,
+  loading = 'lazy',
+  headingLevel = 3,
 } = Astro.props as {
   project: CollectionEntry<'projects'>;
   locale: Locale;
   categories: CollectionEntry<'categories'>[];
   paths: ProjectPathMap;
   index?: number;
+  loading?: 'eager' | 'lazy';
+  headingLevel?: 2 | 3;
 };
 const copy = getDictionary(locale);
 const data = project.data;
@@ -25,6 +29,7 @@ const category = categories.find(
 const hero =
   data.images.find((image) => image.role === 'hero') ?? data.images[0];
 const href = getProjectPath(paths, locale, data.projectId) ?? '#';
+const HeadingTag = headingLevel === 2 ? 'h2' : 'h3';
 ---
 
 <article
@@ -35,13 +40,13 @@ const href = getProjectPath(paths, locale, data.projectId) ?? '#';
   <a
     class="project-card__visual"
     href={href}
-    aria-label={`${copy.portfolioPage.openProject}: ${data.title}`}
+    aria-label={`${String(index + 1).padStart(2, '0')}. ${copy.portfolioPage.openProject}: ${data.title}`}
   >
     <ResponsivePicture
       className="project-card__picture"
       image={hero}
       sizes="(min-width: 70rem) 33vw, (min-width: 48rem) 50vw, 100vw"
-      loading={index < 2 ? 'eager' : 'lazy'}
+      loading={loading}
     />
     <span class="project-card__number"
       >{String(index + 1).padStart(2, '0')}</span
@@ -53,7 +58,7 @@ const href = getProjectPath(paths, locale, data.projectId) ?? '#';
         >{copy.portfolioPage.concept}</span
       >
     </div>
-    <h3><a href={href}>{data.title}</a></h3>
+    <HeadingTag><a href={href}>{data.title}</a></HeadingTag>
     <p>{data.summary}</p>
     <p class="project-card__materials">
       <span>{copy.portfolioPage.materials}:</span>

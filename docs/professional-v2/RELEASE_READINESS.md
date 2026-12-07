@@ -48,3 +48,18 @@ No solicitar autorización de publicación hasta resolver las condiciones críti
 - El hero de Servicios utiliza una imagen optimizada local; no se añadió recurso externo.
 - Aún no autoriza publicación: derechos de imágenes, traducción humana, revisión legal, responsable/dominio/alojamiento y auditorías formales siguen pendientes.
 - La rama conserva cambios sin consolidar de Fase 4.7.2. No hubo commit, staging, push, merge ni despliegue durante Fase 4.7.3.
+
+## Evidencia de rendimiento — Fase 5.1
+
+- 8 rutas × 2 perfiles × 3 repeticiones, antes y después; GL/EN en Inicio y una ficha de servicio (móvil, 3 repeticiones).
+- Performance 99–100, Best Practices 100, SEO 66 por noindex, Accessibility 96–100. LCP móvil máximo mediano 2,031 s; CLS final mediano 0; TBT 0.
+- Inicio móvil: bytes transferidos localmente 659.220→462.142, −29,9 % en la muestra; no extrapolar a producción.
+- Sin medición de campo, compresión/CDN/caché de alojamiento o INP. No se ha desplegado.
+- Los gates de derechos, traducción humana, privacidad/legal, dominio y publicación permanecen pendientes.
+
+## Accesibilidad - Fase 5.2
+
+- Axe se ejecuto sobre las 52 salidas HTML en cuatro estados; 214 pruebas Playwright de accesibilidad aprobadas, incluidas rutas y estados interactivos.
+- Lighthouse: rutas anteriores en 96/98 puntuaron 100 en tres repeticiones movil y escritorio.
+- No se declara conformidad WCAG; lector de pantalla real y zoom nativo siguen pendientes.
+- Evidencia seleccionada: 18 JSON Lighthouse en `reports/accessibility/lighthouse/after/`; los 255,5 MB anteriores no se movieron ni borraron. Ver `AUDIT_ARTIFACTS_STRATEGY.md`.

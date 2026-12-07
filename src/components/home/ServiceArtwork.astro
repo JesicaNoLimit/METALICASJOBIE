@@ -2,7 +2,17 @@
 import ResponsivePicture from '../ResponsivePicture.astro';
 import type { GalleryImage } from '../../schemas/content';
 
-const { categoryId, alt } = Astro.props as { categoryId: string; alt: string };
+const {
+  categoryId,
+  alt,
+  loading = 'lazy',
+  fetchPriority,
+} = Astro.props as {
+  categoryId: string;
+  alt: string;
+  loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
+};
 const { image } = Astro.props as { image?: GalleryImage };
 ---
 
@@ -17,6 +27,8 @@ const { image } = Astro.props as { image?: GalleryImage };
         className="service-art__picture"
         image={{ ...image, alt }}
         sizes="(min-width: 64rem) 25vw, (min-width: 48rem) 50vw, 100vw"
+        loading={loading}
+        fetchPriority={fetchPriority}
       />
     ) : (
       <svg viewBox="0 0 420 250" aria-hidden="true" focusable="false">

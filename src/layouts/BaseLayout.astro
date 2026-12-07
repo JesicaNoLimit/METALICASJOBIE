@@ -1,6 +1,8 @@
 ---
 import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
+import interLatinFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import spaceGroteskLatinFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -59,6 +61,20 @@ const alternates = buildHreflangAlternates(siteUrl, routePaths);
     <meta name="color-scheme" content="light dark" />
     <meta name="robots" content={robots} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href={interLatinFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href={spaceGroteskLatinFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
     <meta name="description" content={pageDescription} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={copy.name} />

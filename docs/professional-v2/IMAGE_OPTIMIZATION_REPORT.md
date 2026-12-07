@@ -25,3 +25,9 @@ La inspección de capturas a escritorio, tablet y móvil confirmó carga de imá
 ## Reproducibilidad y límites
 
 Ejecutar `npm run images:optimize`, después `node scripts/image-inventory.mjs` y `npm run build`. El inventario informa SHA-256, dimensiones, tamaños y el agregado de derivados. El conjunto real solo contiene 20 masters; `04.png` queda pendiente. Los settings son una configuración de compresión, no una garantía perceptual universal; cualquier cambio posterior requiere nueva inspección y medición.
+
+## Verificación de entrega — Fase 5.1
+
+Se volvió a ejecutar el inventario: checksums/dimensiones y tamaños coinciden con el inventario documentado; 20 masters suman 52.415.468 bytes, 16 masters usados suman 41.223.798 bytes y 136 variantes suman 11.629.900 bytes. `dist` contiene los 136 derivados y ningún master PNG.
+
+Lighthouse confirma que el hero de ficha de servicio se descubre eager con prioridad alta. El diferimiento de tarjetas bajo el pliegue redujo la transferencia observada en Inicio móvil 29,9 %. Persisten sugerencias de servir una variante menor en algunas tarjetas; no se alteraron los candidatos porque requieren verificación con DPR, `sizes`, recorte y calidad. Consulte `PERFORMANCE_OPTIMIZATION_REPORT.md`.
