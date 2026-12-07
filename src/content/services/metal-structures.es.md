@@ -18,6 +18,16 @@ customizations:
   - Modulación y ritmo de los perfiles.
   - Geometría conceptual de apoyos y diagonales.
   - Lectura visual de uniones y acabados.
+image:
+  src: /images/optimized/project-modular-structure/project-modular-structure-1200.webp
+  alt: 'Entramado de perfiles y diagonales en una estructura metálica modular, visualización conceptual.'
+  role: hero
+  width: 1200
+  height: 900
+  rightsStatus: pending
+  demonstration: true
+  credit: ChatGPT Image Generation
+  provenanceRef: chatgpt-image-generation-2026-12-06-image-06
 seo:
   title: Estructuras metálicas | Área conceptual
   description: Exploración visual de estructuras metálicas, apoyos, geometría y composición.

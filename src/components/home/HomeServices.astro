@@ -5,9 +5,10 @@ import { getDictionary, type Locale } from '../../i18n/dictionaries';
 import { getPagePath } from '../../i18n/routes';
 import { getServicePath, type ServicePathMap } from '../../i18n/services';
 import type { CollectionEntry } from 'astro:content';
-const { locale, categories, servicePaths } = Astro.props as {
+const { locale, categories, services, servicePaths } = Astro.props as {
   locale: Locale;
   categories: CollectionEntry<'categories'>[];
+  services: CollectionEntry<'services'>[];
   servicePaths: ServicePathMap;
 };
 const copy = getDictionary(locale);
@@ -35,37 +36,43 @@ const copy = getDictionary(locale);
     </div>
     <div class="service-grid">
       {
-        categories.map((category, index) => (
-          <article
-            class="service-card"
-            id={'service-' + category.data.categoryId}
-          >
-            <a
-              class="service-card__link"
-              href={
-                getServicePath(
-                  servicePaths,
-                  locale,
-                  category.data.categoryId,
-                ) ?? getPagePath(locale, 'services')
-              }
-              aria-label={copy.home.serviceLink + ': ' + category.data.label}
+        categories.map((category, index) => {
+          const service = services.find(
+            (entry) => entry.data.categoryId === category.data.categoryId,
+          );
+          return (
+            <article
+              class="service-card"
+              id={'service-' + category.data.categoryId}
             >
-              <ServiceArtwork
-                categoryId={category.data.categoryId}
-                alt={copy.home.serviceVisualAlt + ' ' + category.data.label}
-              />
-              <div class="service-card__copy">
-                <span class="service-card__number">0{index + 1}</span>
-                <h3>{category.data.label}</h3>
-                <p>{category.data.description}</p>
-                <span class="service-card__arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </div>
-            </a>
-          </article>
-        ))
+              <a
+                class="service-card__link"
+                href={
+                  getServicePath(
+                    servicePaths,
+                    locale,
+                    category.data.categoryId,
+                  ) ?? getPagePath(locale, 'services')
+                }
+                aria-label={copy.home.serviceLink + ': ' + category.data.label}
+              >
+                <ServiceArtwork
+                  categoryId={category.data.categoryId}
+                  alt={service?.data.image?.alt ?? category.data.label}
+                  image={service?.data.image}
+                />
+                <div class="service-card__copy">
+                  <span class="service-card__number">0{index + 1}</span>
+                  <h3>{category.data.label}</h3>
+                  <p>{category.data.description}</p>
+                  <span class="service-card__arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </div>
+              </a>
+            </article>
+          );
+        })
       }
     </div>
   </div>

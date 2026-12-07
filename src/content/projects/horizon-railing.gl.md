@@ -21,30 +21,24 @@ applications:
 materials: [Aceiro como material conceptual, Acabado escuro con acento cobrizo]
 featured: false
 images:
-  - src: /images/projects/horizon-railing/hero.svg
-    alt: Ilustración conceptual dunha varanda arquitectónica de liñas horizontais.
+  - src: /images/optimized/project-horizon-railing/project-horizon-railing-1200.webp
+    alt: 'Varanda metálica de liñas horizontais fronte a un horizonte costeiro, imaxe conceptual.'
     role: hero
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-horizon-railing-hero
-  - src: /images/projects/horizon-railing/gallery-01.svg
-    alt: Elevación esquemática dunha varanda conceptual con montantes regulares.
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-17
+  - src: /images/optimized/project-horizon-detail/project-horizon-detail-1200.webp
+    alt: 'Detalle de pasamáns e montantes metálicos nun interior conceptual.'
     role: gallery
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-horizon-railing-gallery
-  - src: /images/projects/horizon-railing/detail-01.svg
-    alt: Detalle conceptual do encontro entre pasamáns e montantes metálicos.
-    role: detail
-    width: 1200
-    height: 900
-    rightsStatus: approved
-    demonstration: true
-    licenseEvidenceRef: authored-svg-horizon-railing-detail
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-08
 seo:
   title: Horizonte | Varanda conceptual
   description: Estudo visual dunha varanda arquitectónica contemporánea non executada.

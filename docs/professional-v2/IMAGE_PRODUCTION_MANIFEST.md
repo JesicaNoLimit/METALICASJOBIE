@@ -63,3 +63,9 @@ Se proponen **20 masters únicos**: una imagen principal, una imagen editorial d
 - Antes de integrar: registrar herramienta/proveedor, fecha, prompt, archivo original, política/licencia vigente, autorización, créditos exigidos, transformación realizada y checksum; confirmar que no se imitan marcas/personas/obras. Una ilustración generada no es prueba de obra real.
 - Revisar visualmente artefactos, tema claro/oscuro, crop en 320–1920 px, alt según contexto y si la imagen aporta información o debe ser decorativa (`alt=""`). Someter traducciones de alt a revisión humana.
 - No se afirma titularidad exclusiva de recursos académicos compartidos. La integración depende de derechos documentados y aprobación.
+
+## Resolución con la colección recibida — Fase 4.7.2
+
+El manifiesto de generación anterior era una especificación futura y no describe necesariamente los archivos recibidos. Se reclasificaron los masters 01–03 y 05–21 por inspección; 04 no fue localizado. La distribución real, IDs de assets, tamaños, hashes, encuadres, usos y exclusiones están en [IMAGE_ASSET_INVENTORY.md](IMAGE_ASSET_INVENTORY.md). Las correspondencias de prompts iniciales que no coinciden con la colección se consideran sustituidas por esa tabla. No se generaron imágenes adicionales ni se utilizaron las propuestas no necesarias.
+
+Los masters se conservan fuera de `public/`; el sitio publica solo los derivados optimizados. Procedencia y estado de derechos pendientes: [IMAGE_PROVENANCE.md](IMAGE_PROVENANCE.md). Métricas comprobadas: [IMAGE_OPTIMIZATION_REPORT.md](IMAGE_OPTIMIZATION_REPORT.md).

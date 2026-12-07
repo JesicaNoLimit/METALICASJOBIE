@@ -2,8 +2,8 @@
 locale: es
 slug: precision
 title: Precisión
-summary: Una pieza metálica personalizada imaginada desde el detalle y la geometría.
-description: Esta propuesta presenta el diseño conceptual de una pieza metálica a medida mediante vistas geométricas y líneas de referencia. El objetivo es mostrar un proceso de exploración formal; no define tolerancias, planos de fabricación, compatibilidad, uso final ni una pieza producida.
+summary: 'Una pieza decorativa de metal calado como ejercicio de diseño.'
+description: 'Esta propuesta conceptual explora una pieza metálica decorativa con panel calado y contraste de luz. La imagen muestra un brasero exterior imaginado como objeto visual; no especifica uso, resistencia térmica, instalación ni condiciones de seguridad. No representa una pieza fabricada ni una obra ejecutada.'
 published: true
 projectId: precision-part
 translationGroupId: precision-part
@@ -29,30 +29,24 @@ materials:
   ]
 featured: false
 images:
-  - src: /images/projects/precision-part/hero.svg
-    alt: Ilustración geométrica conceptual de una pieza metálica personalizada.
+  - src: /images/optimized/project-precision-part/project-precision-part-1200.webp
+    alt: 'Brasero exterior conceptual con panel metálico calado de siluetas geométricas.'
     role: hero
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-precision-part-hero
-  - src: /images/projects/precision-part/gallery-01.svg
-    alt: Esquema conceptual de los contornos y planos de una pieza metálica.
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-21
+  - src: /images/optimized/service-repair-fabrication/service-repair-fabrication-1200.webp
+    alt: 'Escena de soldadura conceptual con pantalla y equipo de protección; no documenta un trabajo real.'
     role: gallery
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-precision-part-gallery
-  - src: /images/projects/precision-part/detail-01.svg
-    alt: Detalle gráfico conceptual de un encuentro y perforación de la pieza.
-    role: detail
-    width: 1200
-    height: 900
-    rightsStatus: approved
-    demonstration: true
-    licenseEvidenceRef: authored-svg-precision-part-detail
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-09
 seo:
   title: Precisión | Pieza metálica conceptual
   description: Diseño conceptual de una pieza metálica personalizada, sin planos de fabricación.

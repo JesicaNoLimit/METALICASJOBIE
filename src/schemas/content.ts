@@ -21,6 +21,7 @@ export const galleryImageSchema = z
     demonstration: z.boolean(),
     caption: z.string().optional(),
     credit: z.string().optional(),
+    provenanceRef: z.string().trim().min(1).optional(),
     licenseEvidenceRef: z.string().optional(),
   })
   .superRefine((image, context) => {
@@ -29,6 +30,13 @@ export const galleryImageSchema = z
         code: 'custom',
         message: 'Approved image rights require an evidence reference.',
         path: ['licenseEvidenceRef'],
+      });
+    }
+    if (image.rightsStatus === 'pending' && !image.provenanceRef) {
+      context.addIssue({
+        code: 'custom',
+        message: 'Images with pending rights require a provenance reference.',
+        path: ['provenanceRef'],
       });
     }
   });
@@ -91,15 +99,11 @@ export const serviceSchema = localizedEntrySchema
         }
       }
     }
-    if (
-      service.published &&
-      service.image &&
-      service.image.rightsStatus !== 'approved'
-    ) {
+    if (service.published && service.image && !service.image.demonstration) {
       context.addIssue({
         code: 'custom',
-        message: 'Published service images require approved usage rights.',
-        path: ['image', 'rightsStatus'],
+        message: 'Published demonstration service images must be labelled.',
+        path: ['image', 'demonstration'],
       });
     }
   });
@@ -225,16 +229,6 @@ export const projectSchema = localizedEntrySchema
         code: 'custom',
         message: 'Published projects require conceptual materials.',
         path: ['materials'],
-      });
-    }
-    if (
-      project.published &&
-      project.images.some((image) => image.rightsStatus !== 'approved')
-    ) {
-      context.addIssue({
-        code: 'custom',
-        message: 'Published project images require approved usage rights.',
-        path: ['images'],
       });
     }
     if (

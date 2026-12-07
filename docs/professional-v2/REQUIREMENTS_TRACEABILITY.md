@@ -68,3 +68,14 @@ Revisión de integración de Fase 4.7.1. La matriz contrasta los requisitos de `
 - Privacidad: sin solicitudes externas en recorridos observados; PII de prueba no persiste.
 
 Las pruebas usan Chromium y datos ficticios. La revisión con lector de pantalla, Safari/Firefox y el tratamiento del hosting no quedan cubiertos.
+
+# Revisión de pulido visual — Fase 4.7.3
+
+| Requisito                                              | Comprobación                                                   | Estado                                | Evidencia / límite                                                                       |
+| ------------------------------------------------------ | -------------------------------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Imagen adecuada en hero de Servicios                   | Recurso local optimizado 02, alt localizado y carga verificada | Implementado                          | `e2e/services.spec.ts`, capturas de Servicios; derechos pendientes como en el inventario |
+| Evitar texto duplicado en recomendaciones de proyectos | Eyebrow y H2 distintos en ES/GL/EN                             | Implementado                          | Playwright valida la diferencia en rutas con recomendaciones                             |
+| Diferenciar prompt y grupo de opciones en configurador | Pregunta y `legend` distintos por idioma                       | Implementado                          | Prueba de renderizado de los tres locales                                                |
+| Responsive de recorridos integrados                    | 320, 390, 768, 1024, 1440 y 1920 px; zoom 200 %                | Implementado según pruebas existentes | Automatización Chromium; sin certificación WCAG                                          |
+| Revisión formal de accesibilidad y rendimiento         | Lector de pantalla, auditoría formal, Lighthouse               | Pendiente                             | Reservado para Fase 5                                                                    |
+| Recurso original 04                                    | No localizado                                                  | Pendiente                             | No se generó sustituto                                                                   |

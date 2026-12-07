@@ -12,6 +12,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Heading from './Heading.astro';
 import ProjectCard from './projects/ProjectCard.astro';
 import ProjectGallery from './projects/ProjectGallery.astro';
+import ResponsivePicture from './ResponsivePicture.astro';
 const { locale, project, projects, categories, services } = Astro.props as {
   locale: Locale;
   project: CollectionEntry<'projects'>;
@@ -83,12 +84,12 @@ const hero =
         hero && (
           <figure class="project-detail__visual">
             <>
-              <img
-                src={hero.src}
-                alt={hero.alt}
-                width={hero.width}
-                height={hero.height}
-                fetchpriority="high"
+              <ResponsivePicture
+                className="project-detail__picture"
+                image={hero}
+                sizes="(min-width: 64rem) 50vw, 100vw"
+                loading="eager"
+                fetchPriority="high"
               />
               <figcaption>{copy.portfolioPage.concept}</figcaption>
             </>
@@ -156,7 +157,7 @@ const hero =
           aria-labelledby="related-projects-heading"
         >
           <>
-            <p class="eyebrow">{text.relatedProjects}</p>
+            <p class="eyebrow">{text.relatedEyebrow}</p>
             <Heading id="related-projects-heading" level={2}>
               {text.relatedProjects}
             </Heading>

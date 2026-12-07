@@ -18,30 +18,24 @@ applications:
 materials: [Steel profiles as a visual reference, Schematic shade planes]
 featured: true
 images:
-  - src: /images/projects/modular-pergola/hero.svg
-    alt: Conceptual illustration of an open modular pergola.
+  - src: /images/optimized/project-modular-pergola/project-modular-pergola-1200.webp
+    alt: 'Conceptual modular metal pergola in an outdoor setting at sunset.'
     role: hero
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-modular-pergola-hero
-  - src: /images/projects/modular-pergola/gallery-01.svg
-    alt: Schematic view of repeated modules in a conceptual outdoor structure.
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-05
+  - src: /images/optimized/project-pergola-detail/project-pergola-detail-1200.webp
+    alt: 'Metal pergola with slats and side screens in a conceptual courtyard.'
     role: gallery
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-modular-pergola-gallery
-  - src: /images/projects/modular-pergola/detail-01.svg
-    alt: Geometric junction diagram for the conceptual pergola.
-    role: detail
-    width: 1200
-    height: 900
-    rightsStatus: approved
-    demonstration: true
-    licenseEvidenceRef: authored-svg-modular-pergola-detail
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-14
 seo:
   title: Modular pergola | Concept project
   description: Graphic concept for a modular outdoor structure without construction specifications.

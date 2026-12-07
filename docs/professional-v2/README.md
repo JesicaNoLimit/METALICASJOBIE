@@ -43,6 +43,11 @@ Esta carpeta define la propuesta de producto, arquitectura, contenido, identidad
 | [RELEASE_READINESS.md](RELEASE_READINESS.md) | Condiciones pendientes antes de publicar |
 | [GIT_CONSOLIDATION_PLAN.md](GIT_CONSOLIDATION_PLAN.md) | Inventario seguro de cambios y propuesta de commits |
 
+| [PHASE_4_7_2_REPORT.md](PHASE_4_7_2_REPORT.md) | Integración y validación de recursos visuales generados |
+| [IMAGE_ASSET_INVENTORY.md](IMAGE_ASSET_INVENTORY.md) | Clasificación real, destinos, tamaños y checksums |
+| [IMAGE_PROVENANCE.md](IMAGE_PROVENANCE.md) | Procedencia, transformaciones y derechos pendientes |
+| [IMAGE_OPTIMIZATION_REPORT.md](IMAGE_OPTIMIZATION_REPORT.md) | Método y tamaños de variantes/build |
+
 ## Resumen de propuesta
 
 - Sitio de contenido estático con Astro; TypeScript en modo estricto.
@@ -89,3 +94,11 @@ Validación final: 37 unitarias y 35 E2E aprobadas; typecheck, lint, formato y b
 Contacto ahora guía al configurador sin un segundo formulario; Legal resume el comportamiento de privacidad confirmado y mantiene visibles los límites y revisiones pendientes. Ambas páginas funcionan en ES/GL/EN, permanecen `noindex` y no incluyen contactos ficticios. La auditoría técnica y el informe de validación están en [PRIVACY_TECHNICAL_AUDIT.md](PRIVACY_TECHNICAL_AUDIT.md) y [PHASE_4_6_REPORT.md](PHASE_4_6_REPORT.md); capturas en `screenshots/phase-4-6/`.
 
 Resultado: 39 pruebas unitarias; 39 pruebas E2E distintas aprobadas (38 funcionales/regresión más captura), typecheck, lint, formato y build correctos. Los textos legales son provisionales y requieren revisión profesional y lingüística antes de publicar. Fase 4.7 queda pendiente de autorización.
+
+## Estado tras Fase 4.7.2
+
+Se integraron recursos optimizados AVIF/WebP desde 20 masters disponibles; `04.png` no se encontró. Las imágenes generadas se presentan como conceptos y sus condiciones de uso están pendientes de revisión. Véase `PHASE_4_7_2_REPORT.md`. Las modificaciones de Fase 4.7.2 no se han confirmado en un segundo commit; no se han realizado push, merge ni despliegue.
+
+## Estado tras Fase 4.7.3
+
+Pulido visual completado sin commit: la cabecera visual de Servicios usa una imagen optimizada de muestras metálicas y se quitaron dos duplicaciones de texto en proyecto/configurador. Astro Check, ESLint, Prettier, 40 pruebas unitarias, build de 52 páginas y 44 pruebas funcionales Playwright aprobaron. Hay 14 capturas nuevas en `screenshots/phase-4-7-3/`. Informe: [PHASE_4_7_3_REPORT.md](PHASE_4_7_3_REPORT.md). Continúan pendientes la imagen 04, revisión humana de traducciones, derechos de recursos, auditoría formal de accesibilidad/rendimiento y demás gates de publicación.

@@ -18,6 +18,16 @@ customizations:
   - Forma e escala do elemento.
   - Encontros, bordos e tratamento visual.
   - Relación entre peza, uso e contexto.
+image:
+  src: /images/optimized/service-repair-fabrication/service-repair-fabrication-1200.webp
+  alt: 'Persoa soldando unha peza metálica con máscara e equipo de protección, imaxe conceptual.'
+  role: hero
+  width: 1200
+  height: 900
+  rightsStatus: pending
+  demonstration: true
+  credit: ChatGPT Image Generation
+  provenanceRef: chatgpt-image-generation-2026-12-06-image-09
 seo:
   title: Reparacións e fabricación metálica | Área conceptual
   description: Ideas conceptuais sobre adaptación, reparación e fabricación de elementos metálicos.

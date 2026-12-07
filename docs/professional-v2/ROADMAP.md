@@ -95,3 +95,11 @@ Contacto y Legal se implementaron en tres idiomas. Contacto prioriza el wizard e
 Validación local: 39 unit tests; 38 pruebas E2E funcionales/regresión y una prueba E2E de capturas aprobadas; typecheck limpio, lint, formato y build de 52 páginas correctos. Capturas: 4. Lighthouse y revisión legal profesional no ejecutados. Ver `PHASE_4_6_REPORT.md` y `PRIVACY_TECHNICAL_AUDIT.md`.
 
 **Siguiente propuesta: Fase 4.7**, pendiente de autorización expresa y del alcance que se apruebe.
+
+## Estado de Fase 4.7.2 — Recursos visuales (implementación completada; sin commit)
+
+Se preservaron e inspeccionaron 20 masters disponibles, se integraron derivados AVIF/WebP responsive en Inicio, Nosotros, Servicios y Portfolio, y se documentaron procedencia, checksums y optimización. `04.png` no estaba presente y queda pendiente de recepción. Ver `PHASE_4_7_2_REPORT.md`, `IMAGE_ASSET_INVENTORY.md`, `IMAGE_PROVENANCE.md` e `IMAGE_OPTIMIZATION_REPORT.md`. Derechos/licencias y revisión humana de traducciones siguen pendientes. No se creó un segundo commit. La Fase 4.7.3 y la Fase 5 no comienzan con este cambio.
+
+# Estado de Fase 4.7.3
+
+Pulido visual y cierre funcional completados: se seleccionó una imagen existente adecuada para el hero de Servicios, se corrigieron dos duplicaciones visibles, se verificó la suite de integración y se generó evidencia visual representativa. Siguiente paso propuesto: Fase 5 (QA formal y optimización basada en mediciones), previa autorización expresa.

@@ -22,30 +22,24 @@ materials:
   [Steel as a conceptual material, Dark finish with copper-toned accent]
 featured: false
 images:
-  - src: /images/projects/horizon-railing/hero.svg
-    alt: Conceptual illustration of a horizontal-line architectural railing.
+  - src: /images/optimized/project-horizon-railing/project-horizon-railing-1200.webp
+    alt: 'Conceptual horizontal metal railing facing a coastal horizon.'
     role: hero
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-horizon-railing-hero
-  - src: /images/projects/horizon-railing/gallery-01.svg
-    alt: Schematic elevation of a conceptual railing with evenly spaced posts.
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-17
+  - src: /images/optimized/project-horizon-detail/project-horizon-detail-1200.webp
+    alt: 'Conceptual interior detail of a metal handrail and vertical supports.'
     role: gallery
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-horizon-railing-gallery
-  - src: /images/projects/horizon-railing/detail-01.svg
-    alt: Conceptual detail of the junction between handrail and metal posts.
-    role: detail
-    width: 1200
-    height: 900
-    rightsStatus: approved
-    demonstration: true
-    licenseEvidenceRef: authored-svg-horizon-railing-detail
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-08
 seo:
   title: Horizon | Concept railing
   description: Visual study of a contemporary architectural railing that has not been built.

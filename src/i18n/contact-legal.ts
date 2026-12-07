@@ -113,6 +113,7 @@ const content = {
           body: 'La versión académica original fue desarrollada de forma colaborativa; esta evolución profesional posterior se documenta por separado y conserva su historial. La existencia de esta versión no atribuye derechos exclusivos sobre aportaciones académicas compartidas. Las ilustraciones de portfolio son conceptos creados para la demostración, no fotografías ni evidencia de trabajos ejecutados. Las licencias de fuentes locales se incluyen en el repositorio.',
           points: [
             'No se deben reutilizar recursos académicos en la V2 sin confirmar sus permisos.',
+            'Las imágenes nuevas se generaron con ChatGPT Image Generation el 6 de diciembre de 2026 y se presentan como visualizaciones conceptuales. Sus condiciones de uso y derechos deben verificarse antes de publicar.',
             'La titularidad y los permisos de cualquier material de terceros deben verificarse antes de publicar.',
           ],
         },
@@ -253,6 +254,7 @@ const content = {
           body: 'A versión académica orixinal desenvolveuse de forma colaborativa; esta evolución profesional posterior documéntase por separado e conserva o seu historial. Esta versión non atribúe dereitos exclusivos sobre achegas académicas compartidas. As ilustracións do portfolio son conceptos creados para a demostración, non fotografías nin probas de traballos executados. As licenzas das fontes locais inclúense no repositorio.',
           points: [
             'Non se deben reutilizar recursos académicos na V2 sen confirmar os seus permisos.',
+            'As novas imaxes xeráronse con ChatGPT Image Generation o 6 de decembro de 2026 e preséntanse como visualizacións conceptuais. As súas condicións de uso e dereitos deben verificarse antes da publicación.',
             'A titularidade e os permisos de calquera material de terceiros deben verificarse antes de publicar.',
           ],
         },
@@ -393,6 +395,7 @@ const content = {
           body: 'The original academic version was developed collaboratively; this later professional evolution is documented separately and preserves its history. This version does not claim exclusive rights over shared academic contributions. Portfolio illustrations are concepts made for the demonstration, not photographs or evidence of completed work. License files for local fonts are included in the repository.',
           points: [
             'Academic resources must not be reused in V2 without confirming permissions.',
+            'New images were generated with ChatGPT Image Generation on December 6, 2026 and are presented as conceptual visualizations. Their usage terms and rights must be verified before publication.',
             'Ownership and permissions for any third-party material must be verified before publication.',
           ],
         },

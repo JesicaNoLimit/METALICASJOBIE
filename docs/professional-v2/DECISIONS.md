@@ -146,6 +146,15 @@ Continúan pendientes la revisión humana de traducciones gallega e inglesa, la 
 
 Pendiente: revisión humana de traducciones GL/EN, accesibilidad con tecnologías de asistencia y cualquier futuro cambio que conecte un proveedor real, almacene solicitudes o recoja datos reales exige aprobación independiente.
 
+## Decisiones añadidas — Fase 4.7.2
+
+- La fuente original se mantiene en `image-sources/originals/`, excluida del árbol público. Solo AVIF/WebP derivados se publican desde `public/images/optimized/`.
+- Las imágenes se asignan por contenido visual inspeccionado, no por el número previsto en un manifiesto de generación. La ausencia de `04.png` queda explícita; no se crea reemplazo ni se inventa una clasificación.
+- Se utiliza Sharp ya presente en el árbol instalado, sin añadir dependencia directa. El proceso de reescritura es reproducible mediante un script local y un script de inventario.
+- Los derechos de salida generada por IA siguen pendientes de comprobación. `provenanceRef` identifica el archivo/fecha, pero no representa concesión de derechos.
+- Se aceptan como conceptos las imágenes etiquetadas; las imágenes 11, 15, 19 y 20 se conservan sin uso para evitar redundancia o ruptura de coherencia.
+- El detalle de arquitectura responsive, outputs y pesos se fija en `IMAGE_OPTIMIZATION_REPORT.md`; los resultados no se expresan como transferencia Lighthouse.
+
 ## Decisiones añadidas — Fase 4.6
 
 - Contacto es una página informativa que dirige al configurador como única interacción; no se crea formulario/contacto separado ni canales ficticios.
@@ -153,3 +162,10 @@ Pendiente: revisión humana de traducciones GL/EN, accesibilidad con tecnología
 - Las páginas Legal son un borrador técnico, no certificación normativa. Explican solo el comportamiento confirmado del build local y distinguen datos en memoria, preferencia de tema en `localStorage`, actividad del navegador y posibles registros del hosting futuro.
 - No se afirma que la aplicación esté exenta de obligaciones; la publicación queda condicionada a revisar responsable, hosting, dominio, tratamientos, propiedad intelectual, legalidad y traducciones humanas.
 - No se añaden consentimiento decorativo, cookies, rastreadores, analítica, mapas, WhatsApp ni proveedor de formularios.
+
+# Decisiones de Fase 4.7.3
+
+- Reutilizar `about-material-study` (original 02) en el hero de la página general de Servicios: los perfiles, placas y acabados visibles guardan relación directa con el contenido. No duplicar el archivo ni añadir una fotografía.
+- Separar el eyebrow de recomendaciones de proyectos del H2, y separar la pregunta de primer paso del legend del conjunto de opciones. Los tres idiomas mantienen la distinción.
+- Validar E2E contra preview estático aislado. No correr la suite y la generación de capturas simultáneamente porque comparten directorios temporales de Playwright.
+- La zona vertical generosa entre el hero y el listado de Servicios queda observada, no modificada, pendiente de evaluación en QA visual.

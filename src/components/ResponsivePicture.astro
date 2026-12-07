@@ -1,0 +1,37 @@
+---
+import {
+  getResponsiveSources,
+  type ResponsiveImageData,
+} from '../lib/image-assets';
+
+const {
+  image,
+  sizes = '100vw',
+  loading = 'lazy',
+  fetchPriority,
+  className,
+} = Astro.props as {
+  image: ResponsiveImageData;
+  sizes?: string;
+  loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
+  className?: string;
+};
+const sources = getResponsiveSources(image.src, image.width);
+---
+
+<picture class:list={['responsive-picture', className]}>
+  <source type="image/avif" srcset={sources.avifSrcSet} sizes={sizes} />
+  <source type="image/webp" srcset={sources.webpSrcSet} sizes={sizes} />
+  <img
+    src={sources.fallbackSrc}
+    srcset={sources.webpSrcSet}
+    sizes={sizes}
+    alt={image.alt}
+    width={image.width}
+    height={image.height}
+    loading={loading}
+    decoding="async"
+    fetchpriority={fetchPriority}
+  />
+</picture>

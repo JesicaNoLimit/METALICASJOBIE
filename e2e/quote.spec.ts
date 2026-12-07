@@ -49,6 +49,9 @@ test('all locales render the five-step interactive request with localized labels
     ).toBeVisible();
     await expect(page.locator('[data-quote-wizard]')).toBeVisible();
     await expect(page.locator('.quote-progress li')).toHaveCount(5);
+    await expect(page.locator('fieldset legend')).not.toHaveText(
+      await page.locator('.quote-wizard__heading p').last().innerText(),
+    );
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       'content',
       'noindex, nofollow',

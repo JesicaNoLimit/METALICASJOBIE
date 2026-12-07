@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import type { Locale } from '../../i18n/dictionaries';
 import { getDictionary } from '../../i18n/dictionaries';
 import { getProjectPath, type ProjectPathMap } from '../../i18n/projects';
+import ResponsivePicture from '../ResponsivePicture.astro';
 const {
   project,
   locale,
@@ -36,13 +37,11 @@ const href = getProjectPath(paths, locale, data.projectId) ?? '#';
     href={href}
     aria-label={`${copy.portfolioPage.openProject}: ${data.title}`}
   >
-    <img
-      src={hero.src}
-      alt={hero.alt}
-      width={hero.width}
-      height={hero.height}
+    <ResponsivePicture
+      className="project-card__picture"
+      image={hero}
+      sizes="(min-width: 70rem) 33vw, (min-width: 48rem) 50vw, 100vw"
       loading={index < 2 ? 'eager' : 'lazy'}
-      decoding="async"
     />
     <span class="project-card__number"
       >{String(index + 1).padStart(2, '0')}</span

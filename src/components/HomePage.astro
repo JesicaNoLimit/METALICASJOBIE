@@ -103,6 +103,7 @@ const homeTitle = copy.home.headline + ' ' + copy.home.headlineAccent;
   <HomeServices
     locale={locale}
     categories={categories}
+    services={allServices.filter((service) => service.data.locale === locale)}
     servicePaths={servicePaths}
   />
   <HomePortfolio locale={locale} />

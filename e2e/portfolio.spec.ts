@@ -7,6 +7,7 @@ const projects = [
     gl: '/gl/traballos/escaleira-suspendida/',
     en: '/en/work/suspended-staircase/',
     category: 'railings-stairs',
+    galleryImages: 2,
   },
   {
     id: 'industrial-loft',
@@ -14,6 +15,7 @@ const projects = [
     gl: '/gl/traballos/loft-metalico/',
     en: '/en/work/industrial-loft/',
     category: 'doors-windows',
+    galleryImages: 3,
   },
   {
     id: 'modular-pergola',
@@ -21,6 +23,7 @@ const projects = [
     gl: '/gl/traballos/pergola-de-sombra/',
     en: '/en/work/modular-pergola/',
     category: 'metal-structures',
+    galleryImages: 2,
   },
   {
     id: 'modular-structure',
@@ -28,6 +31,7 @@ const projects = [
     gl: '/gl/traballos/estrutura-modular/',
     en: '/en/work/modular-structure/',
     category: 'metal-structures',
+    galleryImages: 2,
   },
   {
     id: 'horizon-railing',
@@ -35,6 +39,7 @@ const projects = [
     gl: '/gl/traballos/varanda-horizonte/',
     en: '/en/work/horizon-railing/',
     category: 'railings-stairs',
+    galleryImages: 2,
   },
   {
     id: 'precision-part',
@@ -42,6 +47,7 @@ const projects = [
     gl: '/gl/traballos/peza-metalica-personalizada/',
     en: '/en/work/custom-metal-part/',
     category: 'repair-fabrication',
+    galleryImages: 2,
   },
 ] as const;
 const listing = {
@@ -81,7 +87,15 @@ test('all localized portfolio listings and 18 conceptual detail routes render wi
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
       await expect(page.locator('h1')).toBeVisible();
       await expect(page.locator('.project-detail__notice')).toBeVisible();
-      await expect(page.locator('.project-gallery__item')).toHaveCount(3);
+      const relatedSection = page.locator('.project-detail__recommendations');
+      if (await relatedSection.count()) {
+        await expect(relatedSection.locator('.eyebrow')).not.toHaveText(
+          await relatedSection.locator('h2').innerText(),
+        );
+      }
+      await expect(page.locator('.project-gallery__item')).toHaveCount(
+        project.galleryImages,
+      );
       await expect
         .poll(() =>
           page
@@ -163,7 +177,10 @@ test('native gallery opens by keyboard, closes with Escape, and restores focus',
   await page.keyboard.press('Enter');
   const dialog = page.locator('[data-gallery-dialog]');
   await expect(dialog).toBeVisible();
-  await expect(dialog.locator('img')).toHaveAttribute('src', /gallery-01\.svg/);
+  await expect(dialog.locator('img')).toHaveAttribute(
+    'src',
+    /images\/optimized\/project-staircase-detail\/project-staircase-detail-1200\.webp/,
+  );
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
   await expect(opener).toBeFocused();

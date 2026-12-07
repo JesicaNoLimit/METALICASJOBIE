@@ -2,6 +2,7 @@
 import type { Locale } from '../../i18n/dictionaries';
 import { getDictionary } from '../../i18n/dictionaries';
 import type { GalleryImage } from '../../schemas/content';
+import ResponsivePicture from '../ResponsivePicture.astro';
 const { images, locale, title } = Astro.props as {
   images: GalleryImage[];
   locale: Locale;
@@ -23,13 +24,10 @@ const copy = getDictionary(locale).projectPage;
           data-alt={image.alt}
           aria-label={`${copy.openImage}: ${image.alt}`}
         >
-          <img
-            src={image.src}
-            alt={image.alt}
-            width={image.width}
-            height={image.height}
-            loading="lazy"
-            decoding="async"
+          <ResponsivePicture
+            className="project-gallery__picture"
+            image={image}
+            sizes="(min-width: 64rem) 30vw, (min-width: 48rem) 50vw, 100vw"
           />
           <span>{String(index + 1).padStart(2, '0')}</span>
         </button>

@@ -21,30 +21,24 @@ applications:
 materials: [Acero en acabado oscuro, Detalles de contraste cobrizo]
 featured: true
 images:
-  - src: /images/projects/suspended-staircase/hero.svg
-    alt: Ilustración conceptual de una escalera metálica suspendida en diagonal.
+  - src: /images/optimized/project-suspended-staircase/project-suspended-staircase-1200.webp
+    alt: 'Escalera metálica interior de peldaños abiertos y barandilla lineal, visualización conceptual.'
     role: hero
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-suspended-staircase-hero
-  - src: /images/projects/suspended-staircase/gallery-01.svg
-    alt: Estudio geométrico de los peldaños y apoyos de la escalera conceptual.
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-03
+  - src: /images/optimized/project-staircase-detail/project-staircase-detail-1200.webp
+    alt: 'Perspectiva ascendente de una escalera metálica interior con iluminación cálida.'
     role: gallery
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-suspended-staircase-gallery
-  - src: /images/projects/suspended-staircase/detail-01.svg
-    alt: Detalle gráfico conceptual del encuentro entre peldaño y perfil.
-    role: detail
-    width: 1200
-    height: 900
-    rightsStatus: approved
-    demonstration: true
-    licenseEvidenceRef: authored-svg-suspended-staircase-detail
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-10
 seo:
   title: Escalera suspendida | Proyecto conceptual
   description: Ilustración de una escalera metálica contemporánea concebida como ejercicio de diseño.

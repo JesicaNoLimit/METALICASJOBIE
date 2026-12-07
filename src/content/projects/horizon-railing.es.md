@@ -21,30 +21,24 @@ applications:
 materials: [Acero como material conceptual, Acabado oscuro con acento cobrizo]
 featured: false
 images:
-  - src: /images/projects/horizon-railing/hero.svg
-    alt: Ilustración conceptual de una barandilla arquitectónica de líneas horizontales.
+  - src: /images/optimized/project-horizon-railing/project-horizon-railing-1200.webp
+    alt: 'Barandilla metálica de líneas horizontales frente a un horizonte costero, imagen conceptual.'
     role: hero
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-horizon-railing-hero
-  - src: /images/projects/horizon-railing/gallery-01.svg
-    alt: Elevación esquemática de una barandilla conceptual con montantes regulares.
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-17
+  - src: /images/optimized/project-horizon-detail/project-horizon-detail-1200.webp
+    alt: 'Detalle de pasamanos y montantes metálicos en un interior conceptual.'
     role: gallery
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-horizon-railing-gallery
-  - src: /images/projects/horizon-railing/detail-01.svg
-    alt: Detalle conceptual del encuentro entre pasamanos y montantes metálicos.
-    role: detail
-    width: 1200
-    height: 900
-    rightsStatus: approved
-    demonstration: true
-    licenseEvidenceRef: authored-svg-horizon-railing-detail
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-08
 seo:
   title: Horizonte | Barandilla conceptual
   description: Estudio visual de una barandilla arquitectónica contemporánea, no ejecutada.

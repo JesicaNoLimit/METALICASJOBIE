@@ -2,8 +2,8 @@
 locale: en
 slug: custom-metal-part
 title: Precision
-summary: A custom metal part imagined through detail and geometry.
-description: This proposal presents the conceptual design of a made-to-measure metal part through geometric views and reference lines. It demonstrates a process of formal exploration; it does not specify tolerances, fabrication drawings, compatibility, end use or a produced part.
+summary: 'A cut-metal decorative object explored as a design concept.'
+description: 'This concept explores a decorative metal object with a cut-out panel and contrasting light. The image depicts an imagined outdoor fire bowl as a visual study; it does not specify use, heat resistance, installation, or safety conditions. It is not a fabricated piece or completed work.'
 published: true
 projectId: precision-part
 translationGroupId: precision-part
@@ -20,30 +20,24 @@ applications:
 materials: [Steel as a design reference, Abstract metal surface representation]
 featured: false
 images:
-  - src: /images/projects/precision-part/hero.svg
-    alt: Conceptual geometric illustration of a custom metal part.
+  - src: /images/optimized/project-precision-part/project-precision-part-1200.webp
+    alt: 'Conceptual outdoor fire bowl with a cut-metal panel of geometric silhouettes.'
     role: hero
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-precision-part-hero
-  - src: /images/projects/precision-part/gallery-01.svg
-    alt: Conceptual outline and plane diagram for a metal part.
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-21
+  - src: /images/optimized/service-repair-fabrication/service-repair-fabrication-1200.webp
+    alt: 'Conceptual welding scene with protective equipment; it does not document real work.'
     role: gallery
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-precision-part-gallery
-  - src: /images/projects/precision-part/detail-01.svg
-    alt: Graphic conceptual detail of a junction and opening in the part.
-    role: detail
-    width: 1200
-    height: 900
-    rightsStatus: approved
-    demonstration: true
-    licenseEvidenceRef: authored-svg-precision-part-detail
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-09
 seo:
   title: Precision | Concept metal part
   description: Conceptual design of a custom metal part without fabrication drawings.

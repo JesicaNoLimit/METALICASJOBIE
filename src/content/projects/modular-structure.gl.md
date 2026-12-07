@@ -18,30 +18,24 @@ applications:
 materials: [Aceiro como referencia conceptual, Acentos de acabado cobrizo]
 featured: false
 images:
-  - src: /images/projects/modular-structure/hero.svg
-    alt: Diagrama conceptual dunha estrutura de perfís repetidos e diagonais.
+  - src: /images/optimized/project-modular-structure/project-modular-structure-1200.webp
+    alt: 'Ensamblaxe de perfís e diagonais nunha estrutura metálica modular, visualización conceptual.'
     role: hero
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-modular-structure-hero
-  - src: /images/projects/modular-structure/gallery-01.svg
-    alt: Vista conceptual dunha retícula modular de perfís metálicos.
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-06
+  - src: /images/optimized/project-structure-detail/project-structure-detail-1200.webp
+    alt: 'Intersección conceptual de perfís metálicos con placas de conexión en ton cobrizo.'
     role: gallery
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-modular-structure-gallery
-  - src: /images/projects/modular-structure/detail-01.svg
-    alt: Detalle gráfico de diagonais e nodos dunha estrutura conceptual.
-    role: detail
-    width: 1200
-    height: 900
-    rightsStatus: approved
-    demonstration: true
-    licenseEvidenceRef: authored-svg-modular-structure-detail
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-01
 seo:
   title: Estrutura modular | Proxecto conceptual
   description: Exploración gráfica de perfís metálicos modulares; non é un deseño estrutural calculado.

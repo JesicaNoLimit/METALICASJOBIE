@@ -21,30 +21,33 @@ applications:
 materials: [Dark metal profiles, Glass represented schematically]
 featured: true
 images:
-  - src: /images/projects/industrial-loft/hero.svg
-    alt: Conceptual illustration of an interior partition with metal profiles and glass.
+  - src: /images/optimized/project-industrial-loft/project-industrial-loft-1200.webp
+    alt: 'Conceptual loft interior with metal-framed windows and an exposed upper structure.'
     role: hero
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-industrial-loft-hero
-  - src: /images/projects/industrial-loft/gallery-01.svg
-    alt: Conceptual layout study of the panels in an interior partition.
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-13
+  - src: /images/optimized/project-loft-detail/project-loft-detail-1200.webp
+    alt: 'Metal staircase inside a conceptual industrial-style interior.'
     role: gallery
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-industrial-loft-gallery
-  - src: /images/projects/industrial-loft/detail-01.svg
-    alt: Graphic detail of profiles and junctions in a conceptual grid.
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-12
+  - src: /images/optimized/project-loft-secondary/project-loft-secondary-1200.webp
+    alt: 'Conceptual interior with large windows and exposed metal structure.'
     role: detail
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-industrial-loft-detail
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-16
 seo:
   title: Industrial loft | Concept project
   description: Visual study of a conceptual interior partition using metal profiles and glass.

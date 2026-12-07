@@ -528,7 +528,7 @@ export default function QuoteWizard({
 
         {step === 1 && (
           <QuoteChoices
-            legend={messages.chooseService}
+            legend={messages.serviceOptions}
             name="serviceId"
             value={state.draft.serviceId}
             onChange={(serviceId) =>

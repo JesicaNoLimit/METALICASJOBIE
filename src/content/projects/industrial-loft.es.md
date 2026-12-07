@@ -22,30 +22,33 @@ materials:
   [Perfiles metálicos oscuros, Vidrio representado de forma esquemática]
 featured: true
 images:
-  - src: /images/projects/industrial-loft/hero.svg
-    alt: Ilustración conceptual de una división interior con perfiles metálicos y vidrio.
+  - src: /images/optimized/project-industrial-loft/project-industrial-loft-1200.webp
+    alt: 'Interior conceptual tipo loft con ventanales de perfilería metálica y estructura superior.'
     role: hero
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-industrial-loft-hero
-  - src: /images/projects/industrial-loft/gallery-01.svg
-    alt: Esquema conceptual de la modulación de los paños de una división interior.
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-13
+  - src: /images/optimized/project-loft-detail/project-loft-detail-1200.webp
+    alt: 'Escalera metálica en un espacio interior conceptual de estilo industrial.'
     role: gallery
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-industrial-loft-gallery
-  - src: /images/projects/industrial-loft/detail-01.svg
-    alt: Detalle gráfico de perfiles y encuentros representados en una retícula.
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-12
+  - src: /images/optimized/project-loft-secondary/project-loft-secondary-1200.webp
+    alt: 'Espacio interior conceptual con ventanales y estructura metálica expuesta.'
     role: detail
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-industrial-loft-detail
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-16
 seo:
   title: Loft industrial | Proyecto conceptual
   description: Estudio visual de una división interior conceptual con perfilería metálica y vidrio.

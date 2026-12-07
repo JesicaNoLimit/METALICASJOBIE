@@ -108,6 +108,10 @@ El contacto recoge nombre y correo, con teléfono y preferencia de contacto opci
 
 El transporte demo recibe el payload tipado, pero no lo serializa, conserva, imprime ni envía fuera del proceso. No hay carga de archivos ni cálculo de precio. Ver `QUOTE_FLOW.md` y `PHASE_4_5_REPORT.md`.
 
+### Procedencia de imágenes — Fase 4.7.2
+
+Los masters generados se almacenan en `image-sources/originals/`, fuera de los assets publicados. Las imágenes de `GalleryImage` usadas en contenido conservan `demonstration`, `credit`, `provenanceRef` y `rightsStatus`. En esta colección los derechos permanecen `pending`; la referencia de procedencia es trazabilidad interna, no una licencia. Un concepto puede publicarse solo con identificación demostrativa y no puede representar una obra verificada. Las variantes web están en `public/images/optimized/` y se sirven mediante el componente `ResponsivePicture.astro`. Véanse `IMAGE_ASSET_INVENTORY.md` e `IMAGE_PROVENANCE.md`.
+
 ## 9. Estrategia inicial de contenido
 
 Crear 3–5 fichas conceptuales mínimas solo después de autorización de copy/imagen. Deben decir “demostrativo”, no llevar cliente/fecha/localización inventados y no simular testimonios/certificaciones. Se puede usar una representación geométrica propia o imagen con derechos confirmados; si no hay imágenes aprobadas, reservar la galería vacía con placeholder claramente conceptual.

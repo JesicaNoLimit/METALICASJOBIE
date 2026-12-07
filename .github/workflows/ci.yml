@@ -25,4 +25,15 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - name: E2E against isolated static preview
+        run: |
+          node node_modules/astro/bin/astro.mjs preview --host 127.0.0.1 --port 4397 --strictPort &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4397/ >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          npm run test:e2e:preview

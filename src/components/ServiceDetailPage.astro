@@ -89,7 +89,8 @@ const projectPaths = buildProjectPathMap(allProjects);
         </div>
         <ServiceArtwork
           categoryId={data.categoryId ?? 'metal-structures'}
-          alt={`${copy.home.serviceVisualAlt} ${data.title}`}
+          alt={data.image?.alt ?? data.title}
+          image={data.image}
         />
       </div>
     </section>

@@ -56,6 +56,11 @@ const services = [
 ] as const;
 
 const locales = ['es', 'gl', 'en'] as const;
+const servicesHeroAlt = {
+  es: 'Muestras conceptuales de perfiles, placas y acabados metálicos.',
+  gl: 'Mostras conceptuais de perfís, placas e acabados metálicos.',
+  en: 'Conceptual samples of metal profiles, plates, and finishes.',
+} as const;
 
 test('about and services index pages render editorial content and localized links', async ({
   page,
@@ -85,6 +90,19 @@ test('about and services index pages render editorial content and localized link
     await page.goto(route.services);
     await expect(page.locator('html')).toHaveAttribute('lang', route.locale);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    const heroImage = page.locator('.services-index-visual img');
+    await expect(heroImage).toHaveAttribute(
+      'src',
+      /about-material-study\/about-material-study-1200\.webp$/,
+    );
+    await expect(heroImage).toHaveAttribute(
+      'alt',
+      servicesHeroAlt[route.locale],
+    );
+    await expect(heroImage).toHaveJSProperty('complete', true);
+    expect(
+      await heroImage.evaluate((image: HTMLImageElement) => image.naturalWidth),
+    ).toBeGreaterThan(0);
     await expect(page.locator('.service-editorial')).toHaveCount(4);
     for (const service of services)
       await expect(

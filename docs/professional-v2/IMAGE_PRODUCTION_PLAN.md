@@ -112,3 +112,9 @@ No se han descargado ni generado fotografías en esta fase. Los SVG de la marca,
 ## Flujo de aprobación
 
 Antes de incorporar cualquier recurso, registrar proveedor/origen, licencia o autorización, crédito exigido, carácter generado/conceptual y decisión de uso. Revisar visualmente sesgos y artefactos, aprobar alt según contexto, generar derivados con Astro Image y comparar inventario equivalente con V1. Los objetivos de reducción de peso son objetivos, no resultados. No añadir metadatos de autoría empresarial no verificables.
+
+## Resultado de producción — Fase 4.7.2
+
+La producción se realizó desde los masters generados entregados localmente, no desde fotografías descargadas. El inventario original contenía 20 archivos numerados (faltaba `04.png`); las correspondencias reales y las imágenes que no se utilizaron se detallan en [IMAGE_ASSET_INVENTORY.md](IMAGE_ASSET_INVENTORY.md). La colección inicial de 20 masters propuestos queda reemplazada por las asignaciones según el contenido observado. No solicitar los cuatro masters adicionales previstos para categorías: las imágenes de categorías reutilizan coherentemente recursos ya asignados a proyectos/servicios.
+
+Las asignaciones efectivas, resoluciones, formatos, reducción y procedencia se documentan en [IMAGE_OPTIMIZATION_REPORT.md](IMAGE_OPTIMIZATION_REPORT.md) y [IMAGE_PROVENANCE.md](IMAGE_PROVENANCE.md). La fecha registrada por la desarrolladora es 2026-12-06. Los derechos y términos de uso continúan pendientes, aunque los recursos se marquen como demostrativos.

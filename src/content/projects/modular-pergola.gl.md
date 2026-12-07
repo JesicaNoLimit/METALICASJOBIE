@@ -19,30 +19,24 @@ materials:
   [Perfís de aceiro como referencia visual, Planos de sombra esquemáticos]
 featured: true
 images:
-  - src: /images/projects/modular-pergola/hero.svg
-    alt: Ilustración conceptual dunha pérgola modular aberta.
+  - src: /images/optimized/project-modular-pergola/project-modular-pergola-1200.webp
+    alt: 'Pérgola metálica modular nun espazo exterior ao solpor, visualización conceptual.'
     role: hero
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-modular-pergola-hero
-  - src: /images/projects/modular-pergola/gallery-01.svg
-    alt: Vista esquemática de módulos repetidos nunha estrutura exterior conceptual.
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-05
+  - src: /images/optimized/project-pergola-detail/project-pergola-detail-1200.webp
+    alt: 'Pérgola metálica con lamas e paneis laterais nun patio conceptual.'
     role: gallery
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-modular-pergola-gallery
-  - src: /images/projects/modular-pergola/detail-01.svg
-    alt: Diagrama dun encontro xeométrico da pérgola conceptual.
-    role: detail
-    width: 1200
-    height: 900
-    rightsStatus: approved
-    demonstration: true
-    licenseEvidenceRef: authored-svg-modular-pergola-detail
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-14
 seo:
   title: Pérgola modular | Proxecto conceptual
   description: Concepto gráfico dunha estrutura exterior modular sen especificacións construtivas.

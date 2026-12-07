@@ -38,3 +38,11 @@
 Antes de cada grupo: confirmar rama y diff por ruta; usar listas de archivos explícitas en `git add`; inspeccionar staged diff y secretos. Nunca usar `git add -A` para esta consolidación. Mantener commits pequeños si la historia de trabajo permite separar cambios sin reescribir ni descartar modificaciones.
 
 Este documento no stagea archivos ni autoriza a eliminar `debug.log`, el archivo anómalo, generar commits, modificar historial, hacer merge o push.
+
+## Estrategia confirmada para el checkpoint de Fases 4.7.2–4.7.3
+
+Los masters de producción se conservan en `image-sources/originals/`, separados de los derivados públicos `public/images/optimized/`. Se localizaron 20 PNG (01–03 y 05–21; falta 04), con un total de 52,415,468 bytes. Los SHA-256 se volvieron a calcular con `scripts/image-inventory.mjs` y `Get-FileHash`; coinciden con `IMAGE_ASSET_INVENTORY.md`. Se incorporan intencionalmente en un directorio dedicado para preservar su reproducibilidad y trazabilidad, no mediante staging indiscriminado. Ningún master se copia a `dist`; la comprobación de build encontró cero PNG.
+
+Las 136 variantes AVIF/WebP (11,629,900 bytes) se versionan por separado y son los únicos derivados raster publicados por Astro. El inventario confirma 16 masters integrados y cuatro conservados sin uso. Los masters y derivados son generación conceptual mediante ChatGPT Image Generation; las condiciones de uso y la revisión de posible similitud con material de terceros siguen pendientes antes de publicar. No se realizará push en este checkpoint.
+
+Para el commit se preparan únicamente `.github/workflows/ci.yml`, `package.json`, `package-lock.json`, configuraciones Playwright, `docs/professional-v2/`, `e2e/`, `scripts/`, `src/`, `image-sources/originals/` y `public/images/optimized/`. Se excluyen `debug.log`, el archivo raíz anómalo, V1 raíz, `docs/academic-v1/`, dependencias, build, cachés y resultados temporales. Antes de commit se inspeccionarán índice, secretos, PII y resumen binario. La orden de commit queda limitada al checkpoint único autorizado en Fase 5.1; no autoriza push ni merge.

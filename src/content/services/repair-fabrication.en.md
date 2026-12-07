@@ -18,6 +18,16 @@ customizations:
   - Element form and scale.
   - Joints, edges, and visual treatment.
   - Relationship between object, use, and context.
+image:
+  src: /images/optimized/service-repair-fabrication/service-repair-fabrication-1200.webp
+  alt: 'Conceptual scene of a person welding a metal piece with protective equipment.'
+  role: hero
+  width: 1200
+  height: 900
+  rightsStatus: pending
+  demonstration: true
+  credit: ChatGPT Image Generation
+  provenanceRef: chatgpt-image-generation-2026-12-06-image-09
 seo:
   title: Metal repair and fabrication | Concept area
   description: Conceptual ideas about adapting, repairing, and fabricating metal elements.

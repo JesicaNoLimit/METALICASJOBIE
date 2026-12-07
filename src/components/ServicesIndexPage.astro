@@ -6,6 +6,8 @@ import { getPagePath } from '../i18n/routes';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Heading from './Heading.astro';
 import ServiceArtwork from './home/ServiceArtwork.astro';
+import ResponsivePicture from './ResponsivePicture.astro';
+import { editorialImages } from '../lib/image-assets';
 
 const { locale, services, allServices } = Astro.props as {
   locale: Locale;
@@ -38,16 +40,21 @@ const pathMap = buildServicePathMap(allServices);
           >{content.aboutLink}<span aria-hidden="true"> ↗</span></a
         >
       </div>
-      <div
-        class="services-index-visual"
-        role="img"
-        aria-label={copy.home.heroAlt}
-      >
-        <ServiceArtwork categoryId="metal-structures" alt={copy.home.heroAlt} />
-        <span class="services-index-visual__caption"
-          >MJ — 03 · {content.eyebrow}</span
-        >
-      </div>
+      <figure class="services-index-visual">
+        <ResponsivePicture
+          className="services-index-visual__picture"
+          image={{
+            ...editorialImages.aboutMaterials,
+            alt: content.indexHeroAlt,
+          }}
+          sizes="(min-width: 64rem) 42vw, 100vw"
+          loading="eager"
+          fetchPriority="high"
+        />
+        <figcaption class="services-index-visual__caption">
+          MJ — 02 · {content.eyebrow}
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -80,7 +87,8 @@ const pathMap = buildServicePathMap(allServices);
                 >
                   <ServiceArtwork
                     categoryId={category ?? 'metal-structures'}
-                    alt={`${copy.home.serviceVisualAlt} ${service.data.title}`}
+                    alt={service.data.image?.alt ?? service.data.title}
+                    image={service.data.image}
                   />
                   <span class="service-editorial__visual-caption">
                     0{index + 1} / {category}

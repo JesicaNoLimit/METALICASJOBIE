@@ -21,30 +21,33 @@ applications:
 materials: [Perfís metálicos escuros, Vidro representado de forma esquemática]
 featured: true
 images:
-  - src: /images/projects/industrial-loft/hero.svg
-    alt: Ilustración conceptual dunha división interior con perfís metálicos e vidro.
+  - src: /images/optimized/project-industrial-loft/project-industrial-loft-1200.webp
+    alt: 'Interior conceptual tipo loft con ventás de perfís metálicos e estrutura superior.'
     role: hero
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-industrial-loft-hero
-  - src: /images/projects/industrial-loft/gallery-01.svg
-    alt: Esquema conceptual da modulación dos panos dunha división interior.
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-13
+  - src: /images/optimized/project-loft-detail/project-loft-detail-1200.webp
+    alt: 'Escaleira metálica nun espazo interior conceptual de estilo industrial.'
     role: gallery
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-industrial-loft-gallery
-  - src: /images/projects/industrial-loft/detail-01.svg
-    alt: Detalle gráfico de perfís e encontros representados nunha retícula.
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-12
+  - src: /images/optimized/project-loft-secondary/project-loft-secondary-1200.webp
+    alt: 'Espazo interior conceptual con ventás e estrutura metálica á vista.'
     role: detail
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-industrial-loft-detail
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-16
 seo:
   title: Loft industrial | Proxecto conceptual
   description: Estudo visual dunha división interior conceptual con perfilaría metálica e vidro.

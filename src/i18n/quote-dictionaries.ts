@@ -20,6 +20,7 @@ const messages = {
     previous: 'Anterior',
     reset: 'Empezar de nuevo',
     chooseService: '¿Qué tipo de proyecto quieres explorar?',
+    serviceOptions: 'Selecciona un área de servicio',
     chooseMaterial: 'Materiales y acabados orientativos',
     chooseMaterialHelp:
       'Las opciones son conceptuales y no confirman disponibilidad ni idoneidad técnica.',
@@ -153,6 +154,7 @@ const messages = {
     previous: 'Anterior',
     reset: 'Comezar de novo',
     chooseService: 'Que tipo de proxecto queres explorar?',
+    serviceOptions: 'Escolle unha área de servizo',
     chooseMaterial: 'Materiais e acabados orientativos',
     chooseMaterialHelp:
       'As opcións son conceptuais e non confirman dispoñibilidade nin idoneidade técnica.',
@@ -280,6 +282,7 @@ const messages = {
     previous: 'Previous',
     reset: 'Start over',
     chooseService: 'What kind of project would you like to explore?',
+    serviceOptions: 'Select a service area',
     chooseMaterial: 'Indicative materials and finishes',
     chooseMaterialHelp:
       'These options are conceptual and do not confirm availability or technical suitability.',

@@ -68,6 +68,25 @@ describe('content models', () => {
     ).toBe(false);
   });
 
+  it('requires provenance for generated images whose usage terms remain pending', () => {
+    expect(
+      galleryImageSchema.safeParse({
+        ...image,
+        rightsStatus: 'pending',
+        licenseEvidenceRef: undefined,
+        provenanceRef: 'chatgpt-image-generation-2026-12-06-image-03',
+      }).success,
+    ).toBe(true);
+    expect(
+      galleryImageSchema.safeParse({
+        ...image,
+        rightsStatus: 'pending',
+        licenseEvidenceRef: undefined,
+        provenanceRef: undefined,
+      }).success,
+    ).toBe(false);
+  });
+
   it('distinguishes unpublished drafts from published conceptual projects', () => {
     expect(projectSchema.safeParse(project).success).toBe(true);
     const conceptual = {
@@ -86,10 +105,15 @@ describe('content models', () => {
       projectSchema.safeParse({
         ...conceptual,
         images: [
-          { ...image, rightsStatus: 'pending', licenseEvidenceRef: undefined },
+          {
+            ...image,
+            rightsStatus: 'pending',
+            licenseEvidenceRef: undefined,
+            provenanceRef: 'chatgpt-image-generation-2026-12-06-image-03',
+          },
         ],
       }).success,
-    ).toBe(false);
+    ).toBe(true);
   });
 
   it('requires evidence before publishing a verified project', () => {
@@ -115,7 +139,7 @@ describe('content models', () => {
     ).toBe(true);
   });
 
-  it('validates service image rights before publication', () => {
+  it('allows a labelled conceptual service image with pending terms only when provenance is recorded', () => {
     const service = {
       locale: 'es' as const,
       slug: 'carpinteria-metalica',
@@ -124,12 +148,28 @@ describe('content models', () => {
       description: 'Servicio en modo demostrativo.',
       published: true,
       serviceId: 'metalwork',
+      categoryId: 'metalwork',
+      applications: ['Aplicación conceptual'],
+      possibleMaterials: ['Acero'],
+      customizations: ['Acabado'],
+      seo: {
+        title: 'Metalwork',
+        description: 'Conceptual service.',
+        robots: 'noindex' as const,
+      },
       image: {
         ...image,
         rightsStatus: 'pending' as const,
         licenseEvidenceRef: undefined,
+        provenanceRef: 'chatgpt-image-generation-2026-12-06-image-03',
       },
     };
-    expect(serviceSchema.safeParse(service).success).toBe(false);
+    expect(serviceSchema.safeParse(service).success).toBe(true);
+    expect(
+      serviceSchema.safeParse({
+        ...service,
+        image: { ...service.image, provenanceRef: undefined },
+      }).success,
+    ).toBe(false);
   });
 });

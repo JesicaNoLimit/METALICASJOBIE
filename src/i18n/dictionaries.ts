@@ -73,7 +73,7 @@ export const dictionaries = {
       heroBody:
         'Soluciones metálicas que unen funcionalidad, resistencia y diseño.',
       heroAlt:
-        'Ilustración vectorial conceptual de una estructura arquitectónica de perfiles metálicos.',
+        'Visualización conceptual de una unión geométrica de perfiles metálicos.',
       conceptLabel: 'Visualización conceptual',
       scrollLabel: 'Desplazarse para explorar',
       introEyebrow: 'Una idea en cada línea',
@@ -92,11 +92,11 @@ export const dictionaries = {
       servicesBody:
         'Categorías conceptuales inspiradas en las áreas del proyecto académico. Su presencia no implica actividad empresarial real.',
       serviceLink: 'Explorar servicios',
-      serviceVisualAlt: 'Ilustración geométrica conceptual para',
+      serviceVisualAlt: 'Visualización conceptual para',
       portfolioEyebrow: 'Portfolio',
       portfolioTitle: 'Cada proyecto empieza con una posibilidad.',
       portfolioBody:
-        'El espacio está preparado para incorporar visualizaciones conceptuales autorizadas. No hay obras ni proyectos reales publicados.',
+        'Una colección de visualizaciones conceptuales para explorar forma, material y espacio. No representa obras ni proyectos ejecutados.',
       portfolioEmptyTitle: 'Un espacio para lo que viene.',
       portfolioEmptyBody: 'No hay proyectos autorizados para publicar todavía.',
       portfolioStatus: 'Portfolio en preparación',
@@ -125,7 +125,7 @@ export const dictionaries = {
       title: 'Materia, forma y propósito.',
       lead: 'METÁLICAS JOBIE es un proyecto ficticio que explora una manera contemporánea de contar el diseño y la fabricación metálica.',
       heroAlt:
-        'Ilustración conceptual de perfiles metálicos que forman un espacio arquitectónico.',
+        'Composición conceptual de muestras de perfiles y acabados metálicos.',
       philosophyLabel: 'Nuestra filosofía',
       philosophyTitle: 'La precisión también se diseña.',
       philosophyBody:
@@ -218,6 +218,8 @@ export const dictionaries = {
       indexLead:
         'Cuatro categorías conceptuales describen el alcance editorial de este proyecto. No representan un catálogo de servicios operativos.',
       indexCta: 'Explorar esta área',
+      indexHeroAlt:
+        'Muestras conceptuales de perfiles, placas y acabados metálicos.',
     },
     portfolioPage: {
       eyebrow: 'Colección conceptual',
@@ -254,6 +256,7 @@ export const dictionaries = {
       imagePosition: 'Ilustración {current} de {total}',
       relatedService: 'Área relacionada',
       relatedProjects: 'Otros conceptos',
+      relatedEyebrow: 'Más ideas',
       back: 'Volver a proyectos',
       quote: 'Usar como referencia para una solicitud demostrativa',
     },
@@ -336,7 +339,7 @@ export const dictionaries = {
       heroBody:
         'Solucións metálicas que unen funcionalidade, resistencia e deseño.',
       heroAlt:
-        'Ilustración vectorial conceptual dunha estrutura arquitectónica de perfís metálicos.',
+        'Visualización conceptual dunha unión xeométrica de perfís metálicos.',
       conceptLabel: 'Visualización conceptual',
       scrollLabel: 'Desprazarse para explorar',
       introEyebrow: 'Unha idea en cada liña',
@@ -355,11 +358,11 @@ export const dictionaries = {
       servicesBody:
         'Categorías conceptuais inspiradas nas áreas do proxecto académico. A súa presenza non implica actividade empresarial real.',
       serviceLink: 'Explorar servizos',
-      serviceVisualAlt: 'Ilustración xeométrica conceptual para',
+      serviceVisualAlt: 'Visualización conceptual para',
       portfolioEyebrow: 'Portfolio',
       portfolioTitle: 'Cada proxecto comeza cunha posibilidade.',
       portfolioBody:
-        'O espazo está preparado para incorporar visualizacións conceptuais autorizadas. Non hai obras nin proxectos reais publicados.',
+        'Unha colección de visualizacións conceptuais para explorar forma, material e espazo. Non representa obras nin proxectos executados.',
       portfolioEmptyTitle: 'Un espazo para o que virá.',
       portfolioEmptyBody: 'Aínda non hai proxectos autorizados para publicar.',
       portfolioStatus: 'Portfolio en preparación',
@@ -388,7 +391,7 @@ export const dictionaries = {
       title: 'Materia, forma e propósito.',
       lead: 'METÁLICAS JOBIE é un proxecto ficticio que explora unha maneira contemporánea de contar o deseño e a fabricación metálica.',
       heroAlt:
-        'Ilustración conceptual de perfís metálicos que forman un espazo arquitectónico.',
+        'Composición conceptual de mostras de perfís e acabados metálicos.',
       philosophyLabel: 'A nosa filosofía',
       philosophyTitle: 'A precisión tamén se deseña.',
       philosophyBody:
@@ -481,6 +484,8 @@ export const dictionaries = {
       indexLead:
         'Catro categorías conceptuais describen o alcance editorial deste proxecto. Non representan un catálogo de servizos operativos.',
       indexCta: 'Explorar esta área',
+      indexHeroAlt:
+        'Mostras conceptuais de perfís, placas e acabados metálicos.',
     },
     portfolioPage: {
       eyebrow: 'Colección conceptual',
@@ -518,6 +523,7 @@ export const dictionaries = {
       imagePosition: 'Ilustración {current} de {total}',
       relatedService: 'Área relacionada',
       relatedProjects: 'Outros conceptos',
+      relatedEyebrow: 'Máis ideas',
       back: 'Volver aos proxectos',
       quote: 'Usar como referencia para unha solicitude demostrativa',
     },
@@ -597,7 +603,7 @@ export const dictionaries = {
       heroBody:
         'Metal solutions that bring together function, strength, and design.',
       heroAlt:
-        'Conceptual vector illustration of an architectural structure made from metal profiles.',
+        'Conceptual visualization of an architectural intersection of metal profiles.',
       conceptLabel: 'Conceptual visualization',
       scrollLabel: 'Scroll to explore',
       introEyebrow: 'An idea in every line',
@@ -616,11 +622,11 @@ export const dictionaries = {
       servicesBody:
         'Concept categories inspired by the academic project. Their presence does not imply real business activity.',
       serviceLink: 'Explore services',
-      serviceVisualAlt: 'Conceptual geometric illustration for',
+      serviceVisualAlt: 'Conceptual visualization for',
       portfolioEyebrow: 'Portfolio',
       portfolioTitle: 'Every project begins with a possibility.',
       portfolioBody:
-        'This space is prepared for approved conceptual visualizations. No real works or projects are published.',
+        'A collection of conceptual visualizations exploring form, material, and space. None depict completed work or executed projects.',
       portfolioEmptyTitle: 'Space for what comes next.',
       portfolioEmptyBody: 'There are no projects approved for publication yet.',
       portfolioStatus: 'Portfolio in preparation',
@@ -648,8 +654,7 @@ export const dictionaries = {
       eyebrow: 'An identity in progress',
       title: 'Material, form, and purpose.',
       lead: 'METÁLICAS JOBIE is a fictional project exploring a contemporary way to present metal design and fabrication.',
-      heroAlt:
-        'Conceptual illustration of metal profiles forming an architectural space.',
+      heroAlt: 'Conceptual arrangement of metal-profile and finish samples.',
       philosophyLabel: 'Our philosophy',
       philosophyTitle: 'Precision is designed, too.',
       philosophyBody:
@@ -742,6 +747,8 @@ export const dictionaries = {
       indexLead:
         'Four conceptual categories describe this project’s editorial scope. They are not an operational service catalogue.',
       indexCta: 'Explore this area',
+      indexHeroAlt:
+        'Conceptual samples of metal profiles, plates, and finishes.',
     },
     portfolioPage: {
       eyebrow: 'Concept collection',
@@ -778,6 +785,7 @@ export const dictionaries = {
       imagePosition: 'Illustration {current} of {total}',
       relatedService: 'Related area',
       relatedProjects: 'Other concepts',
+      relatedEyebrow: 'More ideas',
       back: 'Back to projects',
       quote: 'Use as a reference for a demonstration request',
     },

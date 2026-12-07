@@ -18,6 +18,16 @@ customizations:
   - Proporciones y modulación de perfiles.
   - Acabado y lectura visual de la superficie.
   - Configuración conceptual de apertura.
+image:
+  src: /images/optimized/service-doors-windows/service-doors-windows-1200.webp
+  alt: 'Portón metálico decorativo con panel calado y motivos vegetales, visualización conceptual.'
+  role: hero
+  width: 1200
+  height: 900
+  rightsStatus: pending
+  demonstration: true
+  credit: ChatGPT Image Generation
+  provenanceRef: chatgpt-image-generation-2026-12-06-image-18
 seo:
   title: Puertas y ventanas metálicas | Área conceptual
   description: Exploración conceptual de puertas y ventanas metálicas desde la proporción, la luz y el diseño.

@@ -18,6 +18,16 @@ customizations:
   - Rhythm and orientation of the elements.
   - Relationship between supports, treads, and handrails.
   - Visual finish of profiles and surfaces.
+image:
+  src: /images/optimized/service-railings-stairs/service-railings-stairs-1200.webp
+  alt: 'Conceptual exterior metal railing with horizontal lines in evening light.'
+  role: hero
+  width: 1200
+  height: 900
+  rightsStatus: pending
+  demonstration: true
+  credit: ChatGPT Image Generation
+  provenanceRef: chatgpt-image-generation-2026-12-06-image-07
 seo:
   title: Metal railings and stairs | Concept area
   description: A conceptual study of metal railings and stairs through circulation, protection, and geometry.

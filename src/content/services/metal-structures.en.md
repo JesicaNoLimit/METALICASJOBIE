@@ -18,6 +18,16 @@ customizations:
   - Profile rhythm and modularity.
   - Conceptual geometry of supports and diagonals.
   - Visual treatment of joints and finishes.
+image:
+  src: /images/optimized/project-modular-structure/project-modular-structure-1200.webp
+  alt: 'Conceptual grid of profiles and diagonals in a modular metal structure.'
+  role: hero
+  width: 1200
+  height: 900
+  rightsStatus: pending
+  demonstration: true
+  credit: ChatGPT Image Generation
+  provenanceRef: chatgpt-image-generation-2026-12-06-image-06
 seo:
   title: Metal structures | Concept area
   description: A visual exploration of metal structures, supports, geometry, and composition.

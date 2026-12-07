@@ -1,5 +1,9 @@
 # Estrategia de calidad y medición
 
+## Evidencia de Fase 4.7.2
+
+El build comprobó las variantes en 52 páginas estáticas; un test E2E añadido recorre rutas representativas y valida que las imágenes locales se decodifican con dimensiones y alt y que los `<picture>` ofrecen fuentes responsive. La suite funcional de Playwright registró 44/44 aprobadas sobre preview estático; se excluyeron los tests de captura que escriben sobre carpetas históricas. El inventario del build mide 13,349,077 bytes en total, con 136 derivados de imagen que suman 11,629,900 bytes; no es una medición de descarga por visita. No se ejecutó Lighthouse. Los originales PNG no forman parte del `dist`.
+
 ## Revisión integrada Fase 4.7.1
 
 Se amplió Playwright con recorridos A/B/C de Inicio→Servicio→presupuesto, Portfolio→filtro→ficha→galería→presupuesto contextual y Contacto→FAQ→presupuesto. Se añadieron controles de reflow en ocho rutas a 320, 390, 768, 1024, 1440 y 1920 px, y navegación/idioma móvil sin JavaScript. El inventario completo y estados se encuentran en [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md).
@@ -143,3 +147,15 @@ Archivar logs de CI, reportes Lighthouse por URL/perfil, screenshots, versión d
 ## Evidencia de Fase 4.1
 
 La suite E2E cubre las 21 rutas localizadas, navegación activa, selector equivalente, menú/teclado/Escape, tema y persistencia, estado de 404, metadatos/robots/sitemap/favicon, enlaces internos, solicitudes externas y overflow en viewport de referencia. Se hicieron comprobaciones manuales de teclado y reflow a tamaño de texto 200 %. Esto no equivale a conformidad WCAG completa; quedan lector de pantalla, auditoría con contenido definitivo y Lighthouse para una fase posterior.
+
+# Resultados de Fase 4.7.3
+
+- Astro Check: 110 archivos, sin diagnósticos.
+- ESLint y Prettier check: aprobados.
+- Vitest: 40/40 en 13 archivos.
+- Build estático: 52 páginas.
+- Playwright funcional sobre preview estático local: 44/44 con cuatro workers.
+- Prueba independiente de captura: aprobada; 14 screenshots.
+- Responsive verificado por la suite en 320/390/768/1024/1440/1920 px y zoom 200 % en pruebas pertinentes.
+- La ejecución de captura y la suite funcional no deben ejecutarse simultáneamente: comparten `test-results` y pueden colisionar con los artefactos. En Windows, se recomienda el preview estático aislado; CI inicia y finaliza el proceso que crea en su propio paso.
+- No se ejecutó Lighthouse ni se declara conformidad WCAG. La revisión manual realizada es preliminar y no cubre tecnologías de asistencia ni cross-browser.

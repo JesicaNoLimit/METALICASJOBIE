@@ -18,6 +18,16 @@ customizations:
   - Modulación e ritmo dos perfís.
   - Xeometría conceptual de apoios e diagonais.
   - Lectura visual de unións e acabados.
+image:
+  src: /images/optimized/project-modular-structure/project-modular-structure-1200.webp
+  alt: 'Ensamblaxe de perfís e diagonais nunha estrutura metálica modular, visualización conceptual.'
+  role: hero
+  width: 1200
+  height: 900
+  rightsStatus: pending
+  demonstration: true
+  credit: ChatGPT Image Generation
+  provenanceRef: chatgpt-image-generation-2026-12-06-image-06
 seo:
   title: Estruturas metálicas | Área conceptual
   description: Exploración visual de estruturas metálicas, apoios, xeometría e composición.

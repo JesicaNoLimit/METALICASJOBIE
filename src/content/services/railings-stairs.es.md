@@ -18,6 +18,16 @@ customizations:
   - Ritmo y orientación de los elementos.
   - Relación entre apoyos, peldaños y pasamanos.
   - Acabado visual de perfiles y superficies.
+image:
+  src: /images/optimized/service-railings-stairs/service-railings-stairs-1200.webp
+  alt: 'Barandilla metálica exterior de líneas horizontales bajo la luz del atardecer, imagen conceptual.'
+  role: hero
+  width: 1200
+  height: 900
+  rightsStatus: pending
+  demonstration: true
+  credit: ChatGPT Image Generation
+  provenanceRef: chatgpt-image-generation-2026-12-06-image-07
 seo:
   title: Barandillas y escaleras metálicas | Área conceptual
   description: Concepto de barandillas y escaleras metálicas desde el recorrido, la protección y la geometría.

@@ -18,6 +18,16 @@ customizations:
   - Proporcións e modulación dos perfís.
   - Acabado e lectura visual da superficie.
   - Configuración conceptual da apertura.
+image:
+  src: /images/optimized/service-doors-windows/service-doors-windows-1200.webp
+  alt: 'Portón metálico decorativo con panel calado e motivos vexetais, visualización conceptual.'
+  role: hero
+  width: 1200
+  height: 900
+  rightsStatus: pending
+  demonstration: true
+  credit: ChatGPT Image Generation
+  provenanceRef: chatgpt-image-generation-2026-12-06-image-18
 seo:
   title: Portas e fiestras metálicas | Área conceptual
   description: Exploración conceptual de portas e fiestras metálicas desde a proporción, a luz e o deseño.

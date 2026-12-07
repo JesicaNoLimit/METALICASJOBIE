@@ -24,6 +24,10 @@ Estado de cierre de Fase 4.7.1: **no preparado para publicación pública**. La 
 | Decisión de indexación    | Pendiente                           | Autorizar rutas concretas y quitar noindex únicamente tras revisión de contenido y legal                                                       |
 | Alojamiento Vercel        | Candidato, no desplegado            | Aprobar proveedor y configuración; no asumir sus tratamientos ni activar despliegue automático ahora                                           |
 
+### Actualización de imágenes — Fase 4.7.2
+
+Los assets actuales son visualizaciones generadas mediante IA y siguen con derechos/condiciones de uso pendientes de revisión. Antes de publicación debe confirmarse su uso y crédito, completar o descartar formalmente el recurso 04 pendiente, revisar alternativas de texto y disclosure, y confirmar que las páginas mantienen la etiqueta conceptual. El build local excluye masters y conserva derivados locales. Ningún resultado de optimización equivale a aprobación de publicación.
+
 ## Configuración observada
 
 - Astro genera 52 páginas estáticas, incluyendo 51 rutas HTML y una 404.
@@ -36,3 +40,11 @@ Estado de cierre de Fase 4.7.1: **no preparado para publicación pública**. La 
 ## Gate sugerido
 
 No solicitar autorización de publicación hasta resolver las condiciones críticas de dominio, alojamiento, contenido, idioma, derechos, privacidad y revisión legal. Las decisiones de merge final, publicación y tag `v2.0.0` siguen requiriendo aprobación expresa.
+
+# Cierre de Fase 4.7.3
+
+- Revisión funcional estática: Astro Check, lint, formato, unitarias, build y 44 E2E aprobados.
+- Evidencia visual de siete páginas en escritorio y móvil con temas alternos: `screenshots/phase-4-7-3/`.
+- El hero de Servicios utiliza una imagen optimizada local; no se añadió recurso externo.
+- Aún no autoriza publicación: derechos de imágenes, traducción humana, revisión legal, responsable/dominio/alojamiento y auditorías formales siguen pendientes.
+- La rama conserva cambios sin consolidar de Fase 4.7.2. No hubo commit, staging, push, merge ni despliegue durante Fase 4.7.3.

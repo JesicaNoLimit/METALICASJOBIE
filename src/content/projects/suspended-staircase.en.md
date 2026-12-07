@@ -21,30 +21,24 @@ applications:
 materials: [Dark-finished steel, Copper-toned contrast details]
 featured: true
 images:
-  - src: /images/projects/suspended-staircase/hero.svg
-    alt: Conceptual illustration of a suspended metal staircase in diagonal perspective.
+  - src: /images/optimized/project-suspended-staircase/project-suspended-staircase-1200.webp
+    alt: 'Conceptual interior metal staircase with open treads and a linear railing.'
     role: hero
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-suspended-staircase-hero
-  - src: /images/projects/suspended-staircase/gallery-01.svg
-    alt: Geometric study of the treads and supports of the conceptual staircase.
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-03
+  - src: /images/optimized/project-staircase-detail/project-staircase-detail-1200.webp
+    alt: 'Upward view of a conceptual indoor metal staircase with warm lighting.'
     role: gallery
     width: 1200
     height: 900
-    rightsStatus: approved
+    rightsStatus: pending
     demonstration: true
-    licenseEvidenceRef: authored-svg-suspended-staircase-gallery
-  - src: /images/projects/suspended-staircase/detail-01.svg
-    alt: Conceptual graphic detail of the junction between a tread and profile.
-    role: detail
-    width: 1200
-    height: 900
-    rightsStatus: approved
-    demonstration: true
-    licenseEvidenceRef: authored-svg-suspended-staircase-detail
+    credit: ChatGPT Image Generation
+    provenanceRef: chatgpt-image-generation-2026-12-06-image-10
 seo:
   title: Suspended staircase | Concept project
   description: Illustration of a contemporary metal staircase developed as a design exercise.
