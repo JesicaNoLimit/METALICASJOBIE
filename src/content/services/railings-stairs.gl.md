@@ -1,26 +1,26 @@
 ---
 locale: gl
 slug: varandas-escaleiras
-title: Varandas e escaleiras
-summary: Percorridos e límites arquitectónicos expresados mediante liñas metálicas.
-description: Esta área estuda a relación entre circulación, protección e estrutura desde unha perspectiva visual. Os trazados, apoios e ritmos preséntanse como decisións de deseño que axudan a comprender un percorrido. As referencias son conceptuais e non describen sistemas certificados, cálculos, medidas regulamentarias nin unha capacidade real de instalación.
+title: 'Varandas e escaleiras'
+summary: 'Elementos que ordenan percorridos e conectan niveis cunha presenza arquitectónica definida.'
+description: 'A continuidade do pasamáns, o ritmo dos montantes e a relación entre chanzos e estrutura dan forma a escaleiras e varandas. A composición pode integrarse en espazos interiores ou exteriores atendendo ao uso e á contorna.'
 published: true
 serviceId: railings-stairs
 categoryId: railings-stairs
 categoryIds: [railings-stairs]
 demonstration: true
 applications:
-  - Percorridos verticais e escaleiras arquitectónicas.
-  - Límites e transicións entre niveis.
-  - Varandas como elemento visual e espacial.
+  - 'Escaleiras e tramos de conexión entre niveis.'
+  - 'Varandas para percorridos e cambios de altura.'
+  - 'Pasamáns e elementos de apoio integrados no conxunto.'
 possibleMaterials: [Aceiro, Ferro, Aceiro inoxidable]
 customizations:
-  - Ritmo e orientación dos elementos.
-  - Relación entre apoios, chanzos e pasamáns.
-  - Acabado visual de perfís e superficies.
+  - 'Ritmo e separación visual dos elementos.'
+  - 'Xeometría dos chanzos, perfís e pasamáns.'
+  - 'Contraste entre materiais e acabados.'
 image:
   src: /images/optimized/service-railings-stairs/service-railings-stairs-1200.webp
-  alt: 'Varanda metálica exterior de liñas horizontais coa luz do solpor, imaxe conceptual.'
+  alt: 'Varanda metálica exterior de liñas horizontais con luz cálida.'
   role: hero
   width: 1200
   height: 900
@@ -29,7 +29,7 @@ image:
   credit: ChatGPT Image Generation
   provenanceRef: chatgpt-image-generation-2026-12-06-image-07
 seo:
-  title: Varandas e escaleiras metálicas | Área conceptual
-  description: Concepto de varandas e escaleiras metálicas desde o percorrido, a protección e a xeometría.
+  title: 'Varandas e escaleiras metálicas | Deseño á medida'
+  description: 'Ideas de deseño para escaleiras, varandas e pasamáns con atención ao percorrido, á proporción e á contorna.'
   robots: noindex
 ---

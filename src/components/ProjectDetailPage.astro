@@ -73,7 +73,7 @@ const hero =
     <header class="project-detail__hero container">
       <div class="project-detail__copy">
         <p class="eyebrow">
-          {category?.data.label} · {copy.portfolioPage.concept}
+          {category?.data.label}
         </p><Heading id="project-title" level={1}>{data.title}</Heading><p
           class="editorial-lead"
         >
@@ -91,7 +91,6 @@ const hero =
                 loading="eager"
                 fetchPriority="high"
               />
-              <figcaption>{copy.portfolioPage.concept}</figcaption>
             </>
           </figure>
         )
@@ -181,7 +180,7 @@ const hero =
     <section class="portfolio-cta">
       <div class="container portfolio-cta__inner">
         <div>
-          <p class="eyebrow">{copy.portfolioPage.concept}</p><h2>
+          <p class="eyebrow">{copy.home.ctaEyebrow}</p><h2>
             {text.quote}
           </h2><p>{copy.portfolioPage.quoteBody}</p>
         </div><a class="button" href={quoteHref}

@@ -62,7 +62,11 @@ const HeadingTag = headingLevel === 2 ? 'h2' : 'h3';
     <p>{data.summary}</p>
     <p class="project-card__materials">
       <span>{copy.portfolioPage.materials}:</span>
-      {data.materials.join(' · ')}
+      {
+        data.materials
+          .map((material) => material.replace(/[.!?]\s*$/, ''))
+          .join(' · ')
+      }
     </p>
     <a class="text-link" href={href}
       >{copy.portfolioPage.openProject}<span aria-hidden="true"> ↗</span></a

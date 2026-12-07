@@ -1,5 +1,9 @@
 # Hoja de ruta V2
 
+## Estado tras Fase 5.3
+
+Auditoria de seguridad frontend, privacidad, dependencias, CI y compatibilidad funcional completada localmente. `npm ci` limpio en carpeta temporal, `npm audit` sin avisos, 40 unitarias, 46 E2E por cada motor Chromium/Firefox/WebKit, 214 axe, Astro Check de 114 archivos y build de 52 paginas aprobados. Se unifico el preview a `4397` y se cambio la imagen hero de Servicios por un recurso local distinto al de Nosotros. CI remota, hosting, lector real, zoom nativo y cabeceras de produccion siguen pendientes. Ver `PHASE_5_3_REPORT.md`. Siguiente propuesta: Fase 5.4, previa autorizacion y consolidacion explicita de estos cambios.
+
 ## Estado vigente — cierre de Fase 4.7.1
 
 La integración funcional y revisión global se completó localmente. Se verificaron 52 páginas generadas, recorridos generales, de portfolio y contacto, privacidad, rutas localizadas y responsive representativo. Se corrigió la navegación/selección de idioma en móvil sin JavaScript. Resultados y limitaciones están en [PHASE_4_7_1_REPORT.md](PHASE_4_7_1_REPORT.md), con requisitos en [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md). No se hizo commit ni se desplegó. La siguiente fase autorizable es 4.7.2 (producción e integración de recursos), no iniciada. Fase 5 tampoco iniciada.
@@ -113,3 +117,9 @@ Fase 5.1 completada localmente. Checkpoint de Fases 4.7.2–4.7.3 confirmado com
 ## Estado tras Fase 5.2
 
 Barrido axe de 52 paginas HTML en tema claro, oscuro y sistema con ambas preferencias del sistema; teclado y estados interactivos muestreados; correccion de contraste, encabezados, etiquetas accesibles y autocompletado semantico. Las tres rutas con Lighthouse 96/98 alcanzan 100 en las tres repeticiones de movil/escritorio. Siguen pendientes lector de pantalla real, zoom nativo, revision manual exhaustiva y auditoria de publicacion. Ver `PHASE_5_2_REPORT.md` y `WCAG_TRACEABILITY_MATRIX.md`. Proxima propuesta: Fase 5.3, solo con autorizacion expresa.
+
+## Fase 5.3.1 — Revisión editorial (completada localmente)
+
+Se revisó el copy de Inicio, Nosotros, Servicios, Portfolio, fichas y configurador en ES/GL/EN. El lenguaje repetitivo de demostración se redujo a avisos contextuales suficientes; Contacto y el contenido legal se preservaron. Se mantuvieron el transporte simulado, privacidad y `noindex`. Validaciones: 40 unitarias, 47 casos funcionales por cada motor Chromium/Firefox/WebKit, 214 axe, Astro Check de 114 archivos y build de 52 páginas. Revisión humana profesional de idiomas/legal y tareas de publicación continúan pendientes. Ver `PHASE_5_3_1_REPORT.md` y `COPY_AUDIT.md`.
+
+Fase 5.4 (comparativa V1/V2) sigue pendiente de autorización expresa.

@@ -43,3 +43,7 @@ El archivo de auditoría externo deberá ser de solo lectura y conservar la estr
 No se eliminó, movió, comprimió ni reescribió ningún informe de Fase 5.1. Los 255.506.749 bytes permanecen en la ruta original. Esta fase no prepara Git ni incluye automáticamente el directorio completo en staging. Antes de un futuro checkpoint, revisar rutas de informe y tamaño una a una; excluir `debug.log`, el archivo anómalo, builds, caches y dependencias.
 
 Para el checkpoint de Fases 5.1 y 5.2, se versionan los 18 JSON pequeños de accesibilidad (5.186.141 bytes), los resúmenes y el manifiesto completo. Los 321 informes de rendimiento (255.506.749 bytes) permanecen fuera del historial ordinario de Git; conservarlos en almacenamiento local o institucional aprobado, de solo lectura, junto con su manifiesto de SHA-256. No se realizó una copia externa en esta fase.
+
+## Checkpoint and Phase 5.3 status
+
+Checkpoint `8c07e8b6696e42ecb1b61afa0dd7a7094a14227a` contains the authorized selection: 18 accessibility JSON files, summaries and checksum manifest. The 321 performance HTML/JSON/traces remain in their original location and outside that commit because they total 255,506,749 bytes. Phase 5.3 did not regenerate or overwrite historical reports. `debug.log`, ignored Playwright output and the anomalous root file were not part of the checkpoint. No external copy was made; select an approved institutional archive before doing so.

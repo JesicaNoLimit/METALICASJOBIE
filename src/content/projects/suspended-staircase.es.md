@@ -1,9 +1,9 @@
 ---
 locale: es
 slug: escalera-suspendida
-title: Escalera suspendida
-summary: Una composición ascendente que explora ligereza visual y continuidad.
-description: Esta propuesta conceptual imagina una escalera metálica como una línea que conecta niveles sin perder presencia arquitectónica. Los peldaños, el perfil lateral y el pasamanos se estudian como piezas de una misma composición. Es una visualización de diseño, no una obra realizada ni una solución calculada para construcción.
+title: 'Escalera suspendida'
+summary: 'Una composición ascendente de peldaños abiertos, perfiles definidos y continuidad visual.'
+description: 'La escalera se plantea como una línea que conecta niveles y mantiene una presencia ligera en el espacio. Peldaños, perfil lateral y pasamanos se leen como partes de una misma composición, con un contraste sobrio entre superficies oscuras y detalles cálidos.'
 published: true
 projectId: suspended-staircase
 translationGroupId: suspended-staircase
@@ -12,17 +12,17 @@ classification: conceptual
 serviceId: railings-stairs
 categoryIds: [railings-stairs]
 designGoals:
-  [Continuidad visual, Ligereza compositiva, Encuentros geométricos legibles]
+  - 'Mantener una lectura visual continua entre niveles.'
+  - 'Combinar ligereza compositiva y perfiles definidos.'
+  - 'Dar claridad a los encuentros entre peldaños y pasamanos.'
 applications:
-  [
-    Comunicación de una idea de escalera interior,
-    Estudio visual de perfiles y pasamanos,
-  ]
-materials: [Acero en acabado oscuro, Detalles de contraste cobrizo]
+  - 'Escaleras interiores de lenguaje contemporáneo.'
+  - 'Espacios donde la circulación forma parte de la arquitectura.'
+materials: ['Acero con acabado oscuro.', 'Detalles metálicos en tono cálido.']
 featured: true
 images:
   - src: /images/optimized/project-suspended-staircase/project-suspended-staircase-1200.webp
-    alt: 'Escalera metálica interior de peldaños abiertos y barandilla lineal, visualización conceptual.'
+    alt: 'Escalera metálica interior con peldaños abiertos y barandilla lineal.'
     role: hero
     width: 1200
     height: 900
@@ -31,7 +31,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-03
   - src: /images/optimized/project-staircase-detail/project-staircase-detail-1200.webp
-    alt: 'Perspectiva ascendente de una escalera metálica interior con iluminación cálida.'
+    alt: 'Vista ascendente de una escalera metálica con iluminación cálida.'
     role: gallery
     width: 1200
     height: 900
@@ -40,7 +40,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-10
 seo:
-  title: Escalera suspendida | Proyecto conceptual
-  description: Ilustración de una escalera metálica contemporánea concebida como ejercicio de diseño.
+  title: 'Escalera suspendida | Diseño de escalera metálica'
+  description: 'Una propuesta de diseño para una escalera metálica interior, con peldaños abiertos, perfiles definidos y continuidad visual.'
   robots: noindex
 ---

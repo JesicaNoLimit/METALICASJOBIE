@@ -5,7 +5,7 @@ const services = [
     id: 'doors-windows',
     title: {
       es: 'Puertas y ventanas',
-      gl: 'Portas e fiestras',
+      gl: 'Portas e xanelas',
       en: 'Doors and windows',
     },
     paths: {
@@ -19,7 +19,7 @@ const services = [
     title: {
       es: 'Barandillas y escaleras',
       gl: 'Varandas e escaleiras',
-      en: 'Railings and stairs',
+      en: 'Railings and staircases',
     },
     paths: {
       es: '/servicios/barandillas-escaleras/',
@@ -57,9 +57,9 @@ const services = [
 
 const locales = ['es', 'gl', 'en'] as const;
 const servicesHeroAlt = {
-  es: 'Muestras conceptuales de perfiles, placas y acabados metálicos.',
-  gl: 'Mostras conceptuais de perfís, placas e acabados metálicos.',
-  en: 'Conceptual samples of metal profiles, plates, and finishes.',
+  es: 'Trabajo de soldadura sobre una pieza metálica, con equipo de protección.',
+  gl: 'Traballo de soldadura nunha peza metálica, con equipo de protección.',
+  en: 'A metal component being welded with protective equipment.',
 } as const;
 
 test('about and services index pages render editorial content and localized links', async ({
@@ -93,7 +93,7 @@ test('about and services index pages render editorial content and localized link
     const heroImage = page.locator('.services-index-visual img');
     await expect(heroImage).toHaveAttribute(
       'src',
-      /about-material-study\/about-material-study-1200\.webp$/,
+      /service-repair-fabrication\/service-repair-fabrication-1200\.webp$/,
     );
     await expect(heroImage).toHaveAttribute(
       'alt',

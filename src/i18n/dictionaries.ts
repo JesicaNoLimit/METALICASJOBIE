@@ -52,15 +52,15 @@ export const dictionaries = {
       legal: 'Información legal',
     },
     pageDescriptions: {
-      home: 'Damos forma al metal: una identidad industrial contemporánea para un proyecto demostrativo.',
+      home: 'Diseño y soluciones en metal para espacios contemporáneos. Puertas, ventanas, estructuras, escaleras y fabricación a medida.',
       about:
-        'Página demostrativa de información sobre el proyecto METÁLICAS JOBIE.',
+        'Una mirada al diseño metálico: materiales, proporciones y soluciones pensadas para cada espacio.',
       services:
-        'Estructura demostrativa de servicios, pendiente de contenido verificado.',
+        'Soluciones de carpintería metálica, estructuras, escaleras y fabricación personalizada.',
       portfolio:
-        'Seis conceptos de diseño metálico claramente identificados como propuestas demostrativas.',
+        'Una selección de propuestas de diseño metálico, materiales y soluciones para distintos espacios.',
       quote:
-        'Página demostrativa de solicitud de presupuesto. No se envían datos.',
+        'Define las características de tu proyecto y revisa tu solicitud paso a paso.',
       contact:
         'Información de contacto pendiente de aprobación; no hay canales empresariales publicados.',
       legal:
@@ -73,13 +73,13 @@ export const dictionaries = {
       heroBody:
         'Soluciones metálicas que unen funcionalidad, resistencia y diseño.',
       heroAlt:
-        'Visualización conceptual de una unión geométrica de perfiles metálicos.',
-      conceptLabel: 'Visualización conceptual',
+        'Composición geométrica de perfiles metálicos en una estructura angular.',
+      conceptLabel: 'Diseño metálico',
       scrollLabel: 'Desplazarse para explorar',
-      introEyebrow: 'Una idea en cada línea',
+      introEyebrow: 'Diseño con intención',
       introTitle: 'Precisión en cada detalle. Carácter en cada estructura.',
       introBody:
-        'METÁLICAS JOBIE es un proyecto ficticio que explora cómo presentar el diseño y la fabricación metálica desde una mirada contemporánea. Este sitio muestra una dirección visual y una experiencia digital en desarrollo; no ofrece servicios reales.',
+        'En METÁLICAS JOBIE, el metal se entiende como materia, estructura y lenguaje. Cada propuesta busca el equilibrio entre proporción, uso y presencia arquitectónica.',
       values: [
         { id: 'design', label: 'Diseño' },
         { id: 'resistance', label: 'Resistencia' },
@@ -87,25 +87,24 @@ export const dictionaries = {
         { id: 'precision', label: 'Precisión' },
         { id: 'custom', label: 'Personalización' },
       ],
-      servicesEyebrow: 'Áreas de exploración',
+      servicesEyebrow: 'Soluciones metálicas',
       servicesTitle: 'El metal, en todas sus formas.',
       servicesBody:
-        'Categorías conceptuales inspiradas en las áreas del proyecto académico. Su presencia no implica actividad empresarial real.',
+        'Ideas para definir cerramientos, recorridos y estructuras con una atención especial a la forma, los materiales y los acabados.',
       serviceLink: 'Explorar servicios',
-      serviceVisualAlt: 'Visualización conceptual para',
+      serviceVisualAlt: 'Solución de metal para',
       portfolioEyebrow: 'Portfolio',
       portfolioTitle: 'Cada proyecto empieza con una posibilidad.',
       portfolioBody:
-        'Una colección de visualizaciones conceptuales para explorar forma, material y espacio. No representa obras ni proyectos ejecutados.',
+        'Una selección de propuestas que exploran la relación entre geometría, material y espacio.',
       portfolioEmptyTitle: 'Un espacio para lo que viene.',
-      portfolioEmptyBody: 'No hay proyectos autorizados para publicar todavía.',
-      portfolioStatus: 'Portfolio en preparación',
-      portfolioVisualAlt:
-        'Composición gráfica abstracta y conceptual, no representa una obra realizada.',
-      processEyebrow: 'Un recorrido previsto',
+      portfolioEmptyBody: 'Estamos preparando nuevas propuestas de diseño.',
+      portfolioStatus: 'Colección en preparación',
+      portfolioVisualAlt: 'Composición gráfica de líneas y perfiles metálicos.',
+      processEyebrow: 'Cómo dar forma a una idea',
       processTitle: 'De la idea al siguiente paso.',
       processBody:
-        'Este es el recorrido previsto para la experiencia de solicitud demostrativa. No supone una prestación real de servicios.',
+        'Un recorrido claro para definir necesidades, ordenar decisiones y preparar una solicitud de presupuesto.',
       processSteps: [
         { number: '01', title: 'Cuéntanos tu idea.' },
         { number: '02', title: 'Define las necesidades.' },
@@ -115,23 +114,23 @@ export const dictionaries = {
       ctaEyebrow: 'Tu próximo paso',
       ctaTitle: 'Tu idea. Nuestra materia prima.',
       ctaBody:
-        'Explora el asistente de presupuestos demostrativo para definir las características de un proyecto. La experiencia todavía no transmite datos.',
+        'Cuéntanos qué necesitas y define las características principales de tu proyecto en unos sencillos pasos.',
       ctaButton: 'Comenzar mi proyecto',
       demoNotice:
         'Proyecto ficticio de demostración · No representa una empresa operativa.',
     },
     aboutPage: {
-      eyebrow: 'Una identidad en construcción',
+      eyebrow: 'Diseño, materia y propósito',
       title: 'Materia, forma y propósito.',
-      lead: 'METÁLICAS JOBIE es un proyecto ficticio que explora una manera contemporánea de contar el diseño y la fabricación metálica.',
+      lead: 'METÁLICAS JOBIE reúne una mirada contemporánea sobre el diseño metálico, donde la forma y la función se piensan como parte de un mismo conjunto.',
       heroAlt:
-        'Composición conceptual de muestras de perfiles y acabados metálicos.',
+        'Muestras de perfiles metálicos y acabados en una composición editorial.',
       philosophyLabel: 'Nuestra filosofía',
       philosophyTitle: 'La precisión también se diseña.',
       philosophyBody:
-        'Imaginamos cada pieza desde la relación entre forma y uso. El metal aporta estructura y presencia; el diseño ayuda a ordenar las decisiones para que cada elemento tenga una razón dentro del conjunto. Esta página expresa una intención de proyecto, no una actividad empresarial en curso.',
-      valuesLabel: 'Principios de diseño',
-      valuesTitle: 'Seis ideas para pensar cada detalle.',
+        'Cada elemento parte de una necesidad y se desarrolla atendiendo a su relación con el espacio. El metal aporta carácter y estructura; el diseño ayuda a definir proporciones, encuentros y acabados con coherencia.',
+      valuesLabel: 'Criterios de diseño',
+      valuesTitle: 'Decisiones que dan forma al conjunto.',
       values: [
         {
           id: 'precision',
@@ -141,7 +140,7 @@ export const dictionaries = {
         {
           id: 'resistance',
           title: 'Resistencia',
-          body: 'Material y forma considerados desde su función conceptual.',
+          body: 'Material y forma, definidos desde el uso y la expresión buscada.',
         },
         {
           id: 'design',
@@ -156,7 +155,7 @@ export const dictionaries = {
         {
           id: 'customization',
           title: 'Personalización',
-          body: 'Una propuesta conceptual que puede adaptarse a cada contexto.',
+          body: 'Soluciones que se ajustan a las necesidades de cada espacio.',
         },
         {
           id: 'detail',
@@ -167,7 +166,7 @@ export const dictionaries = {
       materialsLabel: 'Materia y posibilidades',
       materialsTitle: 'Materiales con carácter propio.',
       materialsBody:
-        'Acero, hierro, acero inoxidable y aluminio ofrecen distintas cualidades visuales y posibilidades de diseño. Su mención es informativa y conceptual; no confirma disponibilidad, procesos, instalaciones ni capacidades productivas de una empresa.',
+        'Acero, hierro, acero inoxidable y aluminio ofrecen distintas expresiones visuales y posibilidades de acabado. La elección depende del uso, el entorno y el resultado que se quiera conseguir.',
       materials: [
         {
           id: 'steel',
@@ -190,84 +189,86 @@ export const dictionaries = {
           body: 'Ligereza visual para composiciones de perfil definido.',
         },
       ],
-      processLabel: 'Un proceso previsto',
+      processLabel: 'Del planteamiento al detalle',
       processTitle: 'De una idea a una solicitud clara.',
       processBody:
-        'La experiencia de demostración propone escuchar una idea, concretar necesidades, revisar la solicitud y preparar un resumen. No supone fabricación ni prestación real de servicios.',
-      ctaTitle: 'Explora las posibilidades del proyecto.',
+        'Definir una solución requiere comprender el espacio, concretar prioridades y valorar materiales, medidas y acabados antes de preparar una solicitud.',
+      ctaTitle: 'Encuentra la solución adecuada para tu espacio.',
       ctaBody:
-        'Consulta las áreas conceptuales o recorre el asistente de presupuesto de demostración, que todavía no transmite datos.',
-      servicesLink: 'Ver áreas de servicio',
+        'Explora las distintas soluciones metálicas y define las características de tu proyecto.',
+      servicesLink: 'Explorar servicios',
       quoteLink: 'Explorar presupuesto',
     },
     servicePage: {
-      eyebrow: 'Área conceptual',
+      eyebrow: 'Soluciones metálicas',
       summaryLabel: 'En pocas palabras',
       descriptionLabel: 'Enfoque',
-      applicationsLabel: 'Aplicaciones conceptuales',
+      applicationsLabel: 'Aplicaciones',
       materialsLabel: 'Materiales posibles',
       customizationsLabel: 'Opciones de personalización',
-      relatedLabel: 'Otras áreas',
+      relatedLabel: 'También puede interesarte',
       breadcrumb: 'Ruta de navegación',
       demoNotice:
-        'Contenido conceptual de un proyecto ficticio. No constituye una oferta ni describe servicios reales disponibles.',
-      quoteAction: 'Preparar una solicitud de demostración',
+        'Los materiales, acabados y configuraciones se valoran según las necesidades de cada proyecto.',
+      quoteAction: 'Cuéntanos qué necesitas',
       allServices: 'Volver a Servicios',
       aboutLink: 'Conocer el enfoque',
-      indexTitle: 'Áreas de exploración',
+      indexTitle: 'Soluciones en metal',
       indexLead:
-        'Cuatro categorías conceptuales describen el alcance editorial de este proyecto. No representan un catálogo de servicios operativos.',
-      indexCta: 'Explorar esta área',
+        'Cerramientos, elementos arquitectónicos y fabricación personalizada para proyectos que buscan combinar utilidad, diseño y una cuidada integración en el espacio.',
+      indexCta: 'Descubrir la solución',
       indexHeroAlt:
-        'Muestras conceptuales de perfiles, placas y acabados metálicos.',
+        'Trabajo de soldadura sobre una pieza metálica, con equipo de protección.',
     },
     portfolioPage: {
-      eyebrow: 'Colección conceptual',
+      eyebrow: 'Proyectos y diseño',
       title: 'Metal, forma y posibilidad.',
-      lead: 'Seis ejercicios de diseño para explorar geometrías, materiales y usos posibles. Ninguno representa una obra realizada.',
+      lead: 'Seis propuestas que exploran geometrías, materiales y formas de integrar el metal en distintos espacios.',
       notice:
-        'Proyectos conceptuales · Ilustraciones demostrativas, no trabajos ejecutados.',
-      filters: 'Filtrar conceptos por categoría',
-      all: 'Todos',
+        'Propuestas de diseño ilustradas con imágenes generadas mediante IA; no representan obras ejecutadas.',
+      filters: 'Filtrar propuestas por categoría',
+      all: 'Todos los proyectos',
       countOne: '{count} proyecto',
       countMany: '{count} proyectos',
-      emptyTitle: 'No hay conceptos en esta categoría.',
+      emptyTitle: 'No hay propuestas en esta categoría.',
       emptyBody: 'Prueba otra categoría o restablece el filtro.',
       reset: 'Ver todos los proyectos',
-      catalogEmptyTitle: 'La colección está en preparación.',
-      catalogEmptyBody: 'Todavía no hay conceptos publicados en este idioma.',
-      openProject: 'Ver concepto',
+      catalogEmptyTitle: 'Nuevas propuestas, próximamente.',
+      catalogEmptyBody: 'La colección se ampliará con nuevas ideas de diseño.',
+      openProject: 'Descubrir propuesta',
       materials: 'Materiales considerados',
-      concept: 'Concepto demostrativo',
+      concept: 'Propuesta de diseño',
       quoteTitle: '¿Tienes una idea que explorar?',
-      quoteBody: 'Prepara una solicitud de demostración. No se enviarán datos.',
-      quoteAction: 'Explorar presupuesto',
+      quoteBody:
+        'Cuéntanos qué solución estás buscando y define las características principales de tu proyecto.',
+      quoteAction: 'Definir mi proyecto',
     },
     projectPage: {
       breadcrumb: 'Ruta de navegación',
-      concept: 'Concepto de diseño · No representa una obra ejecutada',
-      overview: 'La propuesta',
+      concept:
+        'Propuesta de diseño · Visualización generada mediante IA; no representa una obra ejecutada',
+      overview: 'Idea y composición',
       goals: 'Objetivos de diseño',
       applications: 'Aplicaciones posibles',
       materials: 'Materiales considerados',
-      gallery: 'Explorar ilustraciones',
-      openImage: 'Ampliar ilustración',
+      gallery: 'Detalles de la propuesta',
+      openImage: 'Ampliar imagen',
       closeGallery: 'Cerrar galería',
-      imagePosition: 'Ilustración {current} de {total}',
-      relatedService: 'Área relacionada',
-      relatedProjects: 'Otros conceptos',
+      imagePosition: 'Imagen {current} de {total}',
+      relatedService: 'Solución relacionada',
+      relatedProjects: 'Otras propuestas',
       relatedEyebrow: 'Más ideas',
       back: 'Volver a proyectos',
-      quote: 'Usar como referencia para una solicitud demostrativa',
+      quote: 'Usar esta propuesta como referencia',
     },
     demoHeading: 'Proyecto demostrativo',
     footerLinks: 'Explorar',
     noContact: 'No se publican datos de contacto ni perfiles externos.',
     backToTop: 'Volver arriba',
     footerPrimary: 'Navegación',
-    footerServices: 'Áreas conceptuales',
+    footerServices: 'Servicios',
     footerProject:
-      'Un proyecto de demostración. No representa una empresa operativa.',
+      'Proyecto académico y de portfolio · La identidad no representa una empresa operativa.',
   },
   gl: {
     brand: 'METÁLICAS JOBIE · proxecto demostrativo',
@@ -319,15 +320,15 @@ export const dictionaries = {
       legal: 'Información legal',
     },
     pageDescriptions: {
-      home: 'Dámoslle forma ao metal: unha identidade industrial contemporánea para un proxecto demostrativo.',
+      home: 'Deseño e solucións en metal para espazos contemporáneos. Portas, xanelas, estruturas, escaleiras e fabricación á medida.',
       about:
-        'Páxina demostrativa de información sobre o proxecto METÁLICAS JOBIE.',
+        'Unha mirada ao deseño metálico: materiais, proporcións e solucións pensadas para cada espazo.',
       services:
-        'Estrutura demostrativa de servizos, pendente de contido verificado.',
+        'Solucións de carpintaría metálica, estruturas, escaleiras e fabricación personalizada.',
       portfolio:
-        'Seis conceptos de deseño metálico identificados como propostas demostrativas.',
+        'Unha selección de propostas de deseño metálico, materiais e solucións para distintos espazos.',
       quote:
-        'Páxina demostrativa para solicitar orzamento. Non se envían datos.',
+        'Define as características do teu proxecto e revisa a solicitude paso a paso.',
       contact:
         'Información de contacto pendente de aprobación; non hai canles empresariais publicados.',
       legal: 'Información legal demostrativa pendente de revisión profesional.',
@@ -339,13 +340,13 @@ export const dictionaries = {
       heroBody:
         'Solucións metálicas que unen funcionalidade, resistencia e deseño.',
       heroAlt:
-        'Visualización conceptual dunha unión xeométrica de perfís metálicos.',
-      conceptLabel: 'Visualización conceptual',
+        'Composición xeométrica de perfís metálicos nunha estrutura angular.',
+      conceptLabel: 'Deseño metálico',
       scrollLabel: 'Desprazarse para explorar',
-      introEyebrow: 'Unha idea en cada liña',
+      introEyebrow: 'Deseño con intención',
       introTitle: 'Precisión en cada detalle. Carácter en cada estrutura.',
       introBody:
-        'METÁLICAS JOBIE é un proxecto ficticio que explora como presentar o deseño e a fabricación metálica cunha mirada contemporánea. Este sitio mostra unha dirección visual e unha experiencia dixital en desenvolvemento; non ofrece servizos reais.',
+        'En METÁLICAS JOBIE, o metal enténdese como materia, estrutura e linguaxe. Cada proposta busca o equilibrio entre proporción, uso e presenza arquitectónica.',
       values: [
         { id: 'design', label: 'Deseño' },
         { id: 'resistance', label: 'Resistencia' },
@@ -353,25 +354,24 @@ export const dictionaries = {
         { id: 'precision', label: 'Precisión' },
         { id: 'custom', label: 'Personalización' },
       ],
-      servicesEyebrow: 'Áreas de exploración',
+      servicesEyebrow: 'Solucións metálicas',
       servicesTitle: 'O metal, en todas as súas formas.',
       servicesBody:
-        'Categorías conceptuais inspiradas nas áreas do proxecto académico. A súa presenza non implica actividade empresarial real.',
+        'Ideas para definir peches, percorridos e estruturas con atención á forma, aos materiais e aos acabados.',
       serviceLink: 'Explorar servizos',
-      serviceVisualAlt: 'Visualización conceptual para',
+      serviceVisualAlt: 'Solución metálica para',
       portfolioEyebrow: 'Portfolio',
       portfolioTitle: 'Cada proxecto comeza cunha posibilidade.',
       portfolioBody:
-        'Unha colección de visualizacións conceptuais para explorar forma, material e espazo. Non representa obras nin proxectos executados.',
+        'Unha selección de propostas que exploran a relación entre xeometría, material e espazo.',
       portfolioEmptyTitle: 'Un espazo para o que virá.',
-      portfolioEmptyBody: 'Aínda non hai proxectos autorizados para publicar.',
-      portfolioStatus: 'Portfolio en preparación',
-      portfolioVisualAlt:
-        'Composición gráfica abstracta e conceptual, non representa unha obra realizada.',
-      processEyebrow: 'Un percorrido previsto',
+      portfolioEmptyBody: 'Estamos a preparar novas propostas de deseño.',
+      portfolioStatus: 'Colección en preparación',
+      portfolioVisualAlt: 'Composición gráfica de liñas e perfís metálicos.',
+      processEyebrow: 'Como dar forma a unha idea',
       processTitle: 'Da idea ao seguinte paso.',
       processBody:
-        'Este é o percorrido previsto para a experiencia de solicitude demostrativa. Non supón a prestación real de servizos.',
+        'Un percorrido claro para definir necesidades, ordenar decisións e preparar unha solicitude de orzamento.',
       processSteps: [
         { number: '01', title: 'Cóntanos a túa idea.' },
         { number: '02', title: 'Define as necesidades.' },
@@ -381,23 +381,23 @@ export const dictionaries = {
       ctaEyebrow: 'O seguinte paso',
       ctaTitle: 'A túa idea. A nosa materia prima.',
       ctaBody:
-        'Explora o asistente de orzamentos demostrativo para definir as características dun proxecto. A experiencia aínda non transmite datos.',
+        'Cóntanos que precisas e define as características principais do teu proxecto en poucos pasos.',
       ctaButton: 'Comezar o meu proxecto',
       demoNotice:
         'Proxecto ficticio de demostración · Non representa unha empresa operativa.',
     },
     aboutPage: {
-      eyebrow: 'Unha identidade en construción',
+      eyebrow: 'Deseño, materia e propósito',
       title: 'Materia, forma e propósito.',
-      lead: 'METÁLICAS JOBIE é un proxecto ficticio que explora unha maneira contemporánea de contar o deseño e a fabricación metálica.',
+      lead: 'METÁLICAS JOBIE reúne unha mirada contemporánea sobre o deseño metálico, onde a forma e a función se pensan como parte dun mesmo conxunto.',
       heroAlt:
-        'Composición conceptual de mostras de perfís e acabados metálicos.',
+        'Mostras de perfís metálicos e acabados nunha composición editorial.',
       philosophyLabel: 'A nosa filosofía',
       philosophyTitle: 'A precisión tamén se deseña.',
       philosophyBody:
-        'Imaxinamos cada peza desde a relación entre forma e uso. O metal achega estrutura e presenza; o deseño axuda a ordenar as decisións para que cada elemento teña unha razón dentro do conxunto. Esta páxina expresa unha intención de proxecto, non unha actividade empresarial en curso.',
-      valuesLabel: 'Principios de deseño',
-      valuesTitle: 'Seis ideas para pensar cada detalle.',
+        'Cada elemento parte dunha necesidade e desenvólvese atendendo á súa relación co espazo. O metal achega carácter e estrutura; o deseño axuda a definir proporcións, encontros e acabados con coherencia.',
+      valuesLabel: 'Criterios de deseño',
+      valuesTitle: 'Decisións que dan forma ao conxunto.',
       values: [
         {
           id: 'precision',
@@ -407,7 +407,7 @@ export const dictionaries = {
         {
           id: 'resistance',
           title: 'Resistencia',
-          body: 'Material e forma considerados desde a súa función conceptual.',
+          body: 'Material e forma definidos polo uso e pola expresión desexada.',
         },
         {
           id: 'design',
@@ -422,7 +422,7 @@ export const dictionaries = {
         {
           id: 'customization',
           title: 'Personalización',
-          body: 'Unha proposta conceptual que pode adaptarse a cada contexto.',
+          body: 'Solucións que se axustan ás necesidades de cada espazo.',
         },
         {
           id: 'detail',
@@ -433,7 +433,7 @@ export const dictionaries = {
       materialsLabel: 'Materia e posibilidades',
       materialsTitle: 'Materiais con carácter propio.',
       materialsBody:
-        'O aceiro, o ferro, o aceiro inoxidable e o aluminio ofrecen distintas calidades visuais e posibilidades de deseño. A súa mención é informativa e conceptual; non confirma dispoñibilidade, procesos, instalacións nin capacidades produtivas dunha empresa.',
+        'O aceiro, o ferro, o aceiro inoxidable e o aluminio ofrecen distintas expresións visuais e posibilidades de acabado. A elección depende do uso, da contorna e do resultado que se queira acadar.',
       materials: [
         {
           id: 'steel',
@@ -456,85 +456,86 @@ export const dictionaries = {
           body: 'Lixeireza visual para composicións de perfil definido.',
         },
       ],
-      processLabel: 'Un proceso previsto',
+      processLabel: 'Do plantexamento ao detalle',
       processTitle: 'Dunha idea a unha solicitude clara.',
       processBody:
-        'A experiencia de demostración propón escoitar unha idea, concretar necesidades, revisar a solicitude e preparar un resumo. Non supón fabricación nin prestación real de servizos.',
-      ctaTitle: 'Explora as posibilidades do proxecto.',
+        'Definir unha solución require comprender o espazo, concretar prioridades e valorar materiais, medidas e acabados antes de preparar unha solicitude.',
+      ctaTitle: 'Atopa a solución axeitada para o teu espazo.',
       ctaBody:
-        'Consulta as áreas conceptuais ou percorre o asistente de orzamento de demostración, que aínda non transmite datos.',
-      servicesLink: 'Ver áreas de servizo',
+        'Explora as distintas solucións metálicas e define as características do teu proxecto.',
+      servicesLink: 'Explorar servizos',
       quoteLink: 'Explorar orzamento',
     },
     servicePage: {
-      eyebrow: 'Área conceptual',
+      eyebrow: 'Solucións metálicas',
       summaryLabel: 'En poucas palabras',
       descriptionLabel: 'Enfoque',
-      applicationsLabel: 'Aplicacións conceptuais',
+      applicationsLabel: 'Aplicacións',
       materialsLabel: 'Materiais posibles',
       customizationsLabel: 'Opcións de personalización',
-      relatedLabel: 'Outras áreas',
+      relatedLabel: 'Tamén che pode interesar',
       breadcrumb: 'Ruta de navegación',
       demoNotice:
-        'Contido conceptual dun proxecto ficticio. Non constitúe unha oferta nin describe servizos reais dispoñibles.',
-      quoteAction: 'Preparar unha solicitude de demostración',
+        'Os materiais, acabados e configuracións valóranse segundo as necesidades de cada proxecto.',
+      quoteAction: 'Cóntanos que precisas',
       allServices: 'Volver a Servizos',
       aboutLink: 'Coñecer o enfoque',
-      indexTitle: 'Áreas de exploración',
+      indexTitle: 'Solucións en metal',
       indexLead:
-        'Catro categorías conceptuais describen o alcance editorial deste proxecto. Non representan un catálogo de servizos operativos.',
-      indexCta: 'Explorar esta área',
+        'Peches, elementos arquitectónicos e fabricación personalizada para proxectos que buscan combinar utilidade, deseño e unha integración coidada no espazo.',
+      indexCta: 'Descubrir a solución',
       indexHeroAlt:
-        'Mostras conceptuais de perfís, placas e acabados metálicos.',
+        'Traballo de soldadura nunha peza metálica, con equipo de protección.',
     },
     portfolioPage: {
-      eyebrow: 'Colección conceptual',
+      eyebrow: 'Proxectos e deseño',
       title: 'Metal, forma e posibilidade.',
-      lead: 'Seis exercicios de deseño para explorar xeometrías, materiais e usos posibles. Ningún representa unha obra realizada.',
+      lead: 'Seis propostas que exploran xeometrías, materiais e formas de integrar o metal en distintos espazos.',
       notice:
-        'Proxectos conceptuais · Ilustracións demostrativas, non traballos executados.',
-      filters: 'Filtrar conceptos por categoría',
-      all: 'Todos',
+        'Propostas de deseño ilustradas con imaxes xeradas mediante IA; non representan obras executadas.',
+      filters: 'Filtrar propostas por categoría',
+      all: 'Todos os proxectos',
       countOne: '{count} proxecto',
       countMany: '{count} proxectos',
-      emptyTitle: 'Non hai conceptos nesta categoría.',
+      emptyTitle: 'Non hai propostas nesta categoría.',
       emptyBody: 'Proba outra categoría ou restablece o filtro.',
       reset: 'Ver todos os proxectos',
-      catalogEmptyTitle: 'A colección está en preparación.',
-      catalogEmptyBody: 'Aínda non hai conceptos publicados neste idioma.',
-      openProject: 'Ver concepto',
+      catalogEmptyTitle: 'Novas propostas, proximamente.',
+      catalogEmptyBody: 'A colección medrará con novas ideas de deseño.',
+      openProject: 'Descubrir proposta',
       materials: 'Materiais considerados',
-      concept: 'Concepto demostrativo',
+      concept: 'Proposta de deseño',
       quoteTitle: 'Tes unha idea que explorar?',
       quoteBody:
-        'Prepara unha solicitude de demostración. Non se enviarán datos.',
-      quoteAction: 'Explorar orzamento',
+        'Cóntanos que solución buscas e define as características principais do teu proxecto.',
+      quoteAction: 'Definir o meu proxecto',
     },
     projectPage: {
       breadcrumb: 'Ruta de navegación',
-      concept: 'Concepto de deseño · Non representa unha obra executada',
-      overview: 'A proposta',
+      concept:
+        'Proposta de deseño · Visualización xerada mediante IA; non representa unha obra executada',
+      overview: 'Idea e composición',
       goals: 'Obxectivos de deseño',
       applications: 'Aplicacións posibles',
       materials: 'Materiais considerados',
-      gallery: 'Explorar ilustracións',
-      openImage: 'Ampliar ilustración',
+      gallery: 'Detalles da proposta',
+      openImage: 'Ampliar imaxe',
       closeGallery: 'Pechar galería',
-      imagePosition: 'Ilustración {current} de {total}',
-      relatedService: 'Área relacionada',
-      relatedProjects: 'Outros conceptos',
+      imagePosition: 'Imaxe {current} de {total}',
+      relatedService: 'Solución relacionada',
+      relatedProjects: 'Outras propostas',
       relatedEyebrow: 'Máis ideas',
       back: 'Volver aos proxectos',
-      quote: 'Usar como referencia para unha solicitude demostrativa',
+      quote: 'Usar esta proposta como referencia',
     },
     demoHeading: 'Proxecto demostrativo',
     footerLinks: 'Explorar',
     noContact: 'Non se publican datos de contacto nin perfís externos.',
     backToTop: 'Volver arriba',
     footerPrimary: 'Navegación',
-    footerServices: 'Áreas conceptuais',
+    footerServices: 'Servizos',
     footerProject:
-      'Un proxecto de demostración. Non representa unha empresa operativa.',
+      'Proxecto académico e de portfolio · A identidade non representa unha empresa operativa.',
   },
   en: {
     brand: 'METÁLICAS JOBIE · demonstration project',
@@ -586,12 +587,15 @@ export const dictionaries = {
       legal: 'Legal information',
     },
     pageDescriptions: {
-      home: 'We shape metal: a contemporary industrial identity for a fictional demonstration project.',
-      about: 'Demonstration information page for the METÁLICAS JOBIE project.',
-      services: 'Demonstration services structure, pending verified content.',
+      home: 'Metal design and solutions for contemporary spaces. Doors, windows, structures, staircases and custom fabrication.',
+      about:
+        'An approach to metal design: materials, proportions and solutions shaped around each space.',
+      services:
+        'Metalwork, architectural structures, staircases and custom fabrication solutions.',
       portfolio:
-        'Six metal design concepts clearly identified as demonstration proposals.',
-      quote: 'Demonstration quote request page. No data is sent.',
+        'A selection of metal design proposals, materials and solutions for different spaces.',
+      quote:
+        'Define your project requirements and review your request step by step.',
       contact:
         'Contact information pending approval; no business channels are published.',
       legal: 'Demonstration legal information pending professional review.',
@@ -603,13 +607,13 @@ export const dictionaries = {
       heroBody:
         'Metal solutions that bring together function, strength, and design.',
       heroAlt:
-        'Conceptual visualization of an architectural intersection of metal profiles.',
-      conceptLabel: 'Conceptual visualization',
+        'Geometric composition of metal profiles forming an angular structure.',
+      conceptLabel: 'Metal design',
       scrollLabel: 'Scroll to explore',
-      introEyebrow: 'An idea in every line',
+      introEyebrow: 'Design with intention',
       introTitle: 'Precision in every detail. Character in every structure.',
       introBody:
-        'METÁLICAS JOBIE is a fictional project exploring how metal design and fabrication can be presented through a contemporary lens. This site shows a visual direction and a digital experience in progress; it does not offer real services.',
+        'At METÁLICAS JOBIE, metal is considered as material, structure and language. Each proposal seeks a balance between proportion, use and architectural presence.',
       values: [
         { id: 'design', label: 'Design' },
         { id: 'resistance', label: 'Strength' },
@@ -617,25 +621,24 @@ export const dictionaries = {
         { id: 'precision', label: 'Precision' },
         { id: 'custom', label: 'Customization' },
       ],
-      servicesEyebrow: 'Areas of exploration',
+      servicesEyebrow: 'Metal solutions',
       servicesTitle: 'Metal, in every form.',
       servicesBody:
-        'Concept categories inspired by the academic project. Their presence does not imply real business activity.',
+        'Ideas for shaping openings, circulation and structures, with careful attention to form, materials and finishes.',
       serviceLink: 'Explore services',
-      serviceVisualAlt: 'Conceptual visualization for',
+      serviceVisualAlt: 'Metal solution for',
       portfolioEyebrow: 'Portfolio',
       portfolioTitle: 'Every project begins with a possibility.',
       portfolioBody:
-        'A collection of conceptual visualizations exploring form, material, and space. None depict completed work or executed projects.',
+        'A selection of proposals exploring the relationship between geometry, material and space.',
       portfolioEmptyTitle: 'Space for what comes next.',
-      portfolioEmptyBody: 'There are no projects approved for publication yet.',
-      portfolioStatus: 'Portfolio in preparation',
-      portfolioVisualAlt:
-        'Abstract conceptual graphic composition; it does not depict completed work.',
-      processEyebrow: 'A proposed journey',
+      portfolioEmptyBody: 'New design proposals are in preparation.',
+      portfolioStatus: 'Collection in progress',
+      portfolioVisualAlt: 'Graphic composition of lines and metal profiles.',
+      processEyebrow: 'Giving an idea its shape',
       processTitle: 'From idea to next step.',
       processBody:
-        'This is the planned flow for the demonstration request experience. It does not represent real service delivery.',
+        'A clear process for defining needs, organising decisions and preparing a quote request.',
       processSteps: [
         { number: '01', title: 'Tell us about your idea.' },
         { number: '02', title: 'Define what you need.' },
@@ -645,22 +648,23 @@ export const dictionaries = {
       ctaEyebrow: 'Your next step',
       ctaTitle: 'Your idea. Our raw material.',
       ctaBody:
-        'Explore the demonstration quote assistant to define a project’s characteristics. This experience does not transmit data yet.',
+        'Tell us what you have in mind and define the key details of your project in a few steps.',
       ctaButton: 'Start my project',
       demoNotice:
         'Fictional demonstration project · Not an operating business.',
     },
     aboutPage: {
-      eyebrow: 'An identity in progress',
+      eyebrow: 'Design, material and purpose',
       title: 'Material, form, and purpose.',
-      lead: 'METÁLICAS JOBIE is a fictional project exploring a contemporary way to present metal design and fabrication.',
-      heroAlt: 'Conceptual arrangement of metal-profile and finish samples.',
+      lead: 'METÁLICAS JOBIE brings a contemporary perspective to metal design, where form and function are considered as part of the same whole.',
+      heroAlt:
+        'Metal profiles and finish samples arranged in an editorial composition.',
       philosophyLabel: 'Our philosophy',
       philosophyTitle: 'Precision is designed, too.',
       philosophyBody:
-        'We imagine each piece through the relationship between form and use. Metal brings structure and presence; design helps organize decisions so every element has a reason within the whole. This page expresses a project intention, not an operating business.',
+        'Every element begins with a need and develops in relation to its setting. Metal brings structure and character; design helps define proportions, junctions and finishes with coherence.',
       valuesLabel: 'Design principles',
-      valuesTitle: 'Six ideas for considering every detail.',
+      valuesTitle: 'Decisions that shape the whole.',
       values: [
         {
           id: 'precision',
@@ -670,7 +674,7 @@ export const dictionaries = {
         {
           id: 'resistance',
           title: 'Strength',
-          body: 'Material and form considered for a conceptual purpose.',
+          body: 'Material and form shaped by use and the intended expression.',
         },
         {
           id: 'design',
@@ -685,7 +689,7 @@ export const dictionaries = {
         {
           id: 'customization',
           title: 'Customization',
-          body: 'A conceptual proposal that can adapt to its context.',
+          body: 'Solutions shaped around the needs of each space.',
         },
         {
           id: 'detail',
@@ -696,7 +700,7 @@ export const dictionaries = {
       materialsLabel: 'Material and possibility',
       materialsTitle: 'Materials with a character of their own.',
       materialsBody:
-        'Steel, iron, stainless steel, and aluminium offer different visual qualities and design possibilities. This is conceptual information; it does not confirm availability, processes, facilities, or production capacity for any business.',
+        'Steel, iron, stainless steel and aluminium offer distinct visual qualities and finish possibilities. The right choice depends on use, setting and the intended result.',
       materials: [
         {
           id: 'steel',
@@ -719,84 +723,85 @@ export const dictionaries = {
           body: 'Visual lightness for clearly profiled compositions.',
         },
       ],
-      processLabel: 'A proposed process',
+      processLabel: 'From brief to detail',
       processTitle: 'From an idea to a clear request.',
       processBody:
-        'The demonstration experience proposes hearing an idea, defining needs, reviewing the request, and preparing a summary. It does not imply real fabrication or service delivery.',
-      ctaTitle: 'Explore the project’s possibilities.',
+        'Defining a solution starts with understanding the space, setting priorities and considering materials, measurements and finishes before preparing a request.',
+      ctaTitle: 'Find the right solution for your space.',
       ctaBody:
-        'Browse the conceptual areas or try the demonstration quote assistant, which does not transmit data yet.',
-      servicesLink: 'View service areas',
+        'Explore metal solutions and define the key details of your project.',
+      servicesLink: 'Explore services',
       quoteLink: 'Explore the quote flow',
     },
     servicePage: {
-      eyebrow: 'Concept area',
+      eyebrow: 'Metal solutions',
       summaryLabel: 'At a glance',
       descriptionLabel: 'Approach',
-      applicationsLabel: 'Conceptual applications',
+      applicationsLabel: 'Applications',
       materialsLabel: 'Possible materials',
       customizationsLabel: 'Customization options',
-      relatedLabel: 'Other areas',
+      relatedLabel: 'You may also like',
       breadcrumb: 'Breadcrumb',
       demoNotice:
-        'Conceptual content for a fictional project. It is not an offer and does not describe real services available.',
-      quoteAction: 'Prepare a demonstration request',
+        'Materials, finishes and configurations are considered in response to each project’s needs.',
+      quoteAction: 'Tell us what you need',
       allServices: 'Back to Services',
       aboutLink: 'Explore the approach',
-      indexTitle: 'Areas of exploration',
+      indexTitle: 'Solutions in metal',
       indexLead:
-        'Four conceptual categories describe this project’s editorial scope. They are not an operational service catalogue.',
-      indexCta: 'Explore this area',
-      indexHeroAlt:
-        'Conceptual samples of metal profiles, plates, and finishes.',
+        'Openings, architectural elements and custom fabrication for projects that bring together utility, design and thoughtful integration with their surroundings.',
+      indexCta: 'Explore this solution',
+      indexHeroAlt: 'A metal component being welded with protective equipment.',
     },
     portfolioPage: {
-      eyebrow: 'Concept collection',
+      eyebrow: 'Projects and design',
       title: 'Metal, form, and possibility.',
-      lead: 'Six design studies exploring geometry, materials, and possible uses. None depicts completed work.',
+      lead: 'Six proposals exploring geometry, materials and ways to integrate metal into different spaces.',
       notice:
-        'Concept projects · Demonstration illustrations, not executed work.',
-      filters: 'Filter concepts by category',
-      all: 'All',
+        'Design proposals illustrated with AI-generated imagery; they do not represent completed work.',
+      filters: 'Filter proposals by category',
+      all: 'All projects',
       countOne: '{count} project',
       countMany: '{count} projects',
-      emptyTitle: 'No concepts in this category.',
+      emptyTitle: 'No proposals in this category.',
       emptyBody: 'Try another category or reset the filter.',
       reset: 'View all projects',
-      catalogEmptyTitle: 'The collection is being prepared.',
-      catalogEmptyBody: 'There are no concepts published in this language yet.',
-      openProject: 'View concept',
+      catalogEmptyTitle: 'More proposals are on the way.',
+      catalogEmptyBody: 'The collection will grow with new design ideas.',
+      openProject: 'Explore proposal',
       materials: 'Materials considered',
-      concept: 'Demonstration concept',
+      concept: 'Design proposal',
       quoteTitle: 'Have an idea to explore?',
-      quoteBody: 'Prepare a demonstration request. No data will be sent.',
-      quoteAction: 'Explore quote flow',
+      quoteBody:
+        'Tell us what solution you are looking for and define the key details of your project.',
+      quoteAction: 'Define my project',
     },
     projectPage: {
       breadcrumb: 'Breadcrumb',
-      concept: 'Design concept · Does not depict completed work',
-      overview: 'The proposal',
+      concept:
+        'Design proposal · AI-generated visualization; not a completed project',
+      overview: 'Design concept',
       goals: 'Design goals',
       applications: 'Possible applications',
       materials: 'Materials considered',
-      gallery: 'Explore illustrations',
-      openImage: 'Enlarge illustration',
+      gallery: 'Proposal details',
+      openImage: 'Enlarge image',
       closeGallery: 'Close gallery',
-      imagePosition: 'Illustration {current} of {total}',
-      relatedService: 'Related area',
-      relatedProjects: 'Other concepts',
+      imagePosition: 'Image {current} of {total}',
+      relatedService: 'Related solution',
+      relatedProjects: 'More proposals',
       relatedEyebrow: 'More ideas',
       back: 'Back to projects',
-      quote: 'Use as a reference for a demonstration request',
+      quote: 'Use this proposal as a reference',
     },
     demoHeading: 'Demonstration project',
     footerLinks: 'Explore',
     noContact: 'No contact details or external profiles are published.',
     backToTop: 'Back to top',
     footerPrimary: 'Navigation',
-    footerServices: 'Concept areas',
+    footerServices: 'Services',
     footerProject:
-      'A demonstration project. It does not represent an operating business.',
+      'Academic and portfolio project · The identity does not represent an operating business.',
   },
 } as const;
 

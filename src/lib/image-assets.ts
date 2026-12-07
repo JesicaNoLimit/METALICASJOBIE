@@ -44,4 +44,9 @@ export const editorialImages = {
     width: 1200,
     height: 900,
   },
+  servicesHero: {
+    src: '/images/optimized/service-repair-fabrication/service-repair-fabrication-1200.webp',
+    width: 1200,
+    height: 900,
+  },
 } as const;

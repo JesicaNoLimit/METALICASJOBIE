@@ -1,9 +1,9 @@
 ---
 locale: es
 slug: loft-industrial
-title: Loft industrial
-summary: Perfiles metálicos y paños de vidrio organizan una división interior conceptual.
-description: La propuesta explora cómo una retícula de perfiles puede delimitar ambientes y mantener una lectura abierta. Las proporciones, los montantes y los encuentros con el vidrio se presentan como decisiones gráficas. No describe una instalación, un encargo ni prestaciones acústicas o estructurales verificadas.
+title: 'Loft industrial'
+summary: 'Una trama de perfilería y vidrio que organiza el espacio sin perder continuidad.'
+description: 'La propuesta utiliza perfiles metálicos oscuros para ordenar divisiones interiores y enmarcar la luz. La repetición de montantes, la transparencia del vidrio y la presencia de una escalera crean una composición conectada y de carácter industrial.'
 published: true
 projectId: industrial-loft
 translationGroupId: industrial-loft
@@ -12,18 +12,21 @@ classification: conceptual
 serviceId: doors-windows
 categoryIds: [doors-windows]
 designGoals:
-  [Modulación clara, Transparencia visual, Contraste entre estructura y vidrio]
+  - 'Divisiones interiores con relación visual entre estancias.'
+  - 'Espacios que combinan perfilería, vidrio y estructura vista.'
 applications:
-  [
-    División interior conceptual,
-    Referencia visual para perfilería y paños acristalados,
-  ]
+  - 'Organizar el espacio sin bloquear la entrada de luz.'
+  - 'Coordinar perfiles y paños en una retícula equilibrada.'
+  - 'Integrar elementos metálicos en un interior continuo.'
 materials:
-  [Perfiles metálicos oscuros, Vidrio representado de forma esquemática]
+  [
+    'Perfilería metálica oscura.',
+    'Paños de vidrio como recurso de transparencia.',
+  ]
 featured: true
 images:
   - src: /images/optimized/project-industrial-loft/project-industrial-loft-1200.webp
-    alt: 'Interior conceptual tipo loft con ventanales de perfilería metálica y estructura superior.'
+    alt: 'Interior tipo loft con ventanales de perfilería metálica y estructura superior.'
     role: hero
     width: 1200
     height: 900
@@ -32,7 +35,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-13
   - src: /images/optimized/project-loft-detail/project-loft-detail-1200.webp
-    alt: 'Escalera metálica en un espacio interior conceptual de estilo industrial.'
+    alt: 'Escalera metálica en un espacio interior de estilo industrial.'
     role: gallery
     width: 1200
     height: 900
@@ -41,7 +44,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-12
   - src: /images/optimized/project-loft-secondary/project-loft-secondary-1200.webp
-    alt: 'Espacio interior conceptual con ventanales y estructura metálica expuesta.'
+    alt: 'Espacio interior con ventanales y estructura metálica vista.'
     role: detail
     width: 1200
     height: 900
@@ -50,7 +53,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-16
 seo:
-  title: Loft industrial | Proyecto conceptual
-  description: Estudio visual de una división interior conceptual con perfilería metálica y vidrio.
+  title: 'Loft industrial | Perfilería metálica y vidrio'
+  description: 'Una propuesta de interiorismo con divisiones de perfilería metálica, vidrio y estructura vista.'
   robots: noindex
 ---

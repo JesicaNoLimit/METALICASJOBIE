@@ -1,9 +1,9 @@
 ---
 locale: en
 slug: industrial-loft
-title: Industrial loft
-summary: Metal profiles and glass panels organize a conceptual interior partition.
-description: This proposal explores how a profile grid can define interior zones while preserving an open reading of the space. Proportions, mullions and glass junctions are presented as graphic design choices. It does not describe an installation, a commission or verified acoustic or structural performance.
+title: 'Industrial loft'
+summary: 'A grid of metal profiles and glass that organises space while preserving openness.'
+description: 'Dark metal profiles shape interior partitions and frame daylight. Repeating verticals, transparent glass and a visible staircase create a connected composition with an industrial character.'
 published: true
 projectId: industrial-loft
 translationGroupId: industrial-loft
@@ -12,17 +12,17 @@ classification: conceptual
 serviceId: doors-windows
 categoryIds: [doors-windows]
 designGoals:
-  [Clear modulation, Visual transparency, Contrast between frame and glass]
+  - 'Interior partitions that preserve visual connections.'
+  - 'Spaces combining profiles, glass and exposed structure.'
 applications:
-  [
-    Conceptual interior partition,
-    Visual reference for metal profiles and glazed panels,
-  ]
-materials: [Dark metal profiles, Glass represented schematically]
+  - 'Organise the plan without blocking daylight.'
+  - 'Coordinate profiles and panels in a balanced grid.'
+  - 'Integrate metal elements into a continuous interior.'
+materials: ['Dark metal profiles.', 'Glass panels for transparency.']
 featured: true
 images:
   - src: /images/optimized/project-industrial-loft/project-industrial-loft-1200.webp
-    alt: 'Conceptual loft interior with metal-framed windows and an exposed upper structure.'
+    alt: 'Loft interior with metal-framed windows and an overhead structure.'
     role: hero
     width: 1200
     height: 900
@@ -31,7 +31,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-13
   - src: /images/optimized/project-loft-detail/project-loft-detail-1200.webp
-    alt: 'Metal staircase inside a conceptual industrial-style interior.'
+    alt: 'Metal staircase within an industrial-style interior.'
     role: gallery
     width: 1200
     height: 900
@@ -40,7 +40,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-12
   - src: /images/optimized/project-loft-secondary/project-loft-secondary-1200.webp
-    alt: 'Conceptual interior with large windows and exposed metal structure.'
+    alt: 'Interior with framed windows and exposed metal structure.'
     role: detail
     width: 1200
     height: 900
@@ -49,7 +49,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-16
 seo:
-  title: Industrial loft | Concept project
-  description: Visual study of a conceptual interior partition using metal profiles and glass.
+  title: 'Industrial loft | Metal profiles and glass'
+  description: 'An interior design proposal using metal-framed partitions, glass and exposed structure.'
   robots: noindex
 ---

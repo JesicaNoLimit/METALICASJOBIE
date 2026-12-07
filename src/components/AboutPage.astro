@@ -135,10 +135,9 @@ const content = copy.aboutPage;
   <section class="about-cta" aria-labelledby="about-cta-title">
     <div class="container about-cta__inner">
       <div>
-        <p class="eyebrow">{copy.home.demoNotice}</p><Heading
-          id="about-cta-title"
-          level={2}>{content.ctaTitle}</Heading
-        ><p>{content.ctaBody}</p>
+        <Heading id="about-cta-title" level={2}>{content.ctaTitle}</Heading><p>
+          {content.ctaBody}
+        </p>
       </div>
       <div class="about-cta__actions">
         <Button href={getPagePath(locale, 'services')}

@@ -131,7 +131,7 @@ test('current application stores only the visual preference and makes no third-p
   await page.getByRole('button', { name: /Continuar/ }).click();
   await page.locator('#name').fill('Fictional Person');
   await page.locator('#email').fill('person@example.invalid');
-  await page.getByLabel(/Entiendo que esta es una demostración/).check();
+  await page.getByLabel(/Entiendo que esta solicitud no se enviará/).check();
   await page.locator('[data-theme-choice="dark"]').click();
 
   const storage = await page.evaluate(async () => ({

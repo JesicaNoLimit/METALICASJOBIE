@@ -91,11 +91,11 @@ test('all five quote wizard states and simulated result pass axe scans', async (
 
   await page.locator('#name').fill('Persona Ficticia');
   await page.locator('#email').fill('demo@example.invalid');
-  await page.getByLabel(/Entiendo que esta es una demostración/).check();
+  await page.getByLabel(/Entiendo que esta solicitud no se enviará/).check();
   await page.getByRole('button', { name: /Continuar/ }).click();
   await expectNoAxeViolations(page, 'quote review step');
 
-  await page.getByRole('button', { name: /Completar simulación/ }).click();
+  await page.getByRole('button', { name: /Revisar solicitud/ }).click();
   await expect(page.locator('.quote-wizard--result')).toBeVisible();
   await expectNoAxeViolations(page, 'quote simulated success');
 });

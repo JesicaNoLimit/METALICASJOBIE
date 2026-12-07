@@ -82,7 +82,6 @@ const projectPaths = buildProjectPathMap(allProjects);
           <p class="eyebrow">{content.eyebrow} · {categoryLabel}</p>
           <Heading id="service-title" level={1}>{data.title}</Heading>
           <p class="editorial-lead">{data.summary}</p>
-          <p class="service-detail__notice">{content.demoNotice}</p>
           <Button href={quoteHref}
             >{content.quoteAction}<span aria-hidden="true"> ↗</span></Button
           >
@@ -138,9 +137,7 @@ const projectPaths = buildProjectPathMap(allProjects);
           >
         </div>
         <div>
-          <p class="editorial-copy">{data.description}</p><span
-            class="service-detail__demo-tag">{copy.home.conceptLabel}</span
-          >
+          <p class="editorial-copy">{data.description}</p>
         </div>
       </div>
     </section>
@@ -206,10 +203,9 @@ const projectPaths = buildProjectPathMap(allProjects);
     >
       <div class="container about-cta__inner">
         <div>
-          <p class="eyebrow">{copy.home.demoNotice}</p><Heading
-            id="service-cta-title"
-            level={2}>{content.quoteAction}</Heading
-          ><p>{content.demoNotice}</p>
+          <Heading id="service-cta-title" level={2}
+            >{content.quoteAction}</Heading
+          >
         </div>
         <Button href={quoteHref}
           >{copy.nav.quote}<span aria-hidden="true"> ↗</span></Button

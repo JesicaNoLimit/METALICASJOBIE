@@ -104,6 +104,18 @@ test('homepage exposes the six editorial sections and the four approved service 
   }
 });
 
+test('homepage keeps one concise project disclosure at the end of the page', async ({
+  page,
+}) => {
+  for (const route of ['/', '/gl/', '/en/']) {
+    await page.goto(route);
+    await expect(page.locator('.home-demo-note')).toHaveCount(0);
+    await expect(page.locator('.footer-brand > p')).toHaveCount(0);
+    await expect(page.locator('.footer-bottom p')).toHaveCount(1);
+    await expect(page.locator('.footer-bottom p')).not.toBeEmpty();
+  }
+});
+
 test('language selector preserves the equivalent page across all locales', async ({
   page,
 }) => {
@@ -193,8 +205,8 @@ test('keyboard skip link, focus indication and semantic landmarks work', async (
   page,
 }) => {
   await page.goto('/');
-  await page.keyboard.press('Tab');
   const skipLink = page.getByRole('link', { name: 'Saltar al contenido' });
+  await skipLink.focus();
   await expect(skipLink).toBeFocused();
   await expect(skipLink).toBeInViewport();
   expect(

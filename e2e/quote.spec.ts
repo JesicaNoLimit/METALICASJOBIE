@@ -21,7 +21,7 @@ async function completeDoorRequest(
   await page.getByRole('button', { name: /Continuar/ }).click();
   await page.locator('#name').fill('Persona Ficticia');
   await page.locator('#email').fill('demo@example.invalid');
-  await page.getByLabel(/Entiendo que esta es una demostración/).check();
+  await page.getByLabel(/Entiendo que esta solicitud no se enviará/).check();
   await page.getByRole('button', { name: /Continuar/ }).click();
 }
 
@@ -32,14 +32,14 @@ test('all locales render the five-step interactive request with localized labels
     {
       path: '/presupuesto/',
       locale: 'es',
-      title: 'Configura una solicitud de presupuesto',
+      title: 'Configura tu proyecto',
     },
     {
       path: '/gl/orzamento/',
       locale: 'gl',
-      title: 'Configura unha solicitude de orzamento',
+      title: 'Configura o teu proxecto',
     },
-    { path: '/en/quote/', locale: 'en', title: 'Configure a quote request' },
+    { path: '/en/quote/', locale: 'en', title: 'Configure your project' },
   ];
   for (const route of routes) {
     await page.goto(route.path);
@@ -71,11 +71,11 @@ test('without JavaScript the page explains the limitation and hides inactive con
   await expect(
     page.getByRole('heading', {
       level: 1,
-      name: 'Configura una solicitud de presupuesto',
+      name: 'Configura tu proyecto',
     }),
   ).toBeVisible();
   await expect(
-    page.getByText('El configurador interactivo necesita JavaScript.', {
+    page.getByText('Para continuar, habilita JavaScript en el navegador.', {
       exact: false,
     }),
   ).toBeVisible();
@@ -115,7 +115,7 @@ test('complete request validates, preserves answers, supports review edits, and 
   await page.getByRole('button', { name: /Continuar/ }).click();
   await page.locator('#name').fill('Persona Ficticia');
   await page.locator('#email').fill('demo@example.invalid');
-  await page.getByLabel(/Entiendo que esta es una demostración/).check();
+  await page.getByLabel(/Entiendo que esta solicitud no se enviará/).check();
   await page.getByRole('button', { name: /Continuar/ }).click();
   await expect(
     page.getByText('Persona Ficticia · demo@example.invalid'),
@@ -129,11 +129,11 @@ test('complete request validates, preserves answers, supports review edits, and 
   await page.getByRole('button', { name: /Anterior/ }).click();
   await page.getByRole('button', { name: /Continuar/ }).click();
   await page.getByRole('button', { name: /Continuar/ }).click();
-  const submit = page.getByRole('button', { name: /Completar simulación/ });
+  const submit = page.getByRole('button', { name: /Revisar solicitud/ });
   await submit.click();
   await expect(
     page.getByText(
-      'La simulación se ha completado. No se han enviado datos a ninguna empresa.',
+      'La revisión ha terminado. No se ha enviado ni recibido ninguna solicitud.',
     ),
   ).toBeVisible();
   await expect(page.locator('[data-quote-wizard]')).toHaveAttribute(
@@ -331,9 +331,9 @@ test('a deterministic simulated transport error is recoverable and retains only 
   page,
 }) => {
   await completeDoorRequest(page, '/presupuesto/?demoOutcome=error');
-  await page.getByRole('button', { name: /Completar simulación/ }).click();
+  await page.getByRole('button', { name: /Revisar solicitud/ }).click();
   await expect(page.getByRole('alert')).toContainText(
-    'No se pudo completar la simulación. Tus respuestas siguen disponibles para reintentar.',
+    'No se pudo preparar el resumen. Tus respuestas siguen disponibles para intentarlo de nuevo.',
   );
   await expect(page.locator('#name')).toHaveCount(0);
   await page.getByRole('button', { name: /Anterior/ }).click();
@@ -412,7 +412,7 @@ test('captures key configurator states across reference sizes and themes', async
   await page.getByRole('button', { name: /Continuar/ }).click();
   await page.locator('#name').fill('Persona Ficticia');
   await page.locator('#email').fill('demo@example.invalid');
-  await page.getByLabel(/Entiendo que esta es una demostración/).check();
+  await page.getByLabel(/Entiendo que esta solicitud no se enviará/).check();
   await page.getByRole('button', { name: 'Oscuro' }).click();
   await page.screenshot({
     path: `${output}/contact-desktop-dark.png`,
@@ -424,7 +424,7 @@ test('captures key configurator states across reference sizes and themes', async
     path: `${output}/review-desktop-light.png`,
     fullPage: true,
   });
-  await page.getByRole('button', { name: /Completar simulación/ }).click();
+  await page.getByRole('button', { name: /Revisar solicitud/ }).click();
   await expect(page.locator('.quote-wizard--result')).toBeVisible();
   await page.screenshot({
     path: `${output}/success-desktop-dark.png`,
@@ -432,7 +432,7 @@ test('captures key configurator states across reference sizes and themes', async
   });
 
   await completeDoorRequest(page, '/presupuesto/?demoOutcome=error');
-  await page.getByRole('button', { name: /Completar simulación/ }).click();
+  await page.getByRole('button', { name: /Revisar solicitud/ }).click();
   await expect(page.locator('.quote-alert--error')).toBeVisible();
   await page.getByRole('button', { name: 'Claro' }).click();
   await page.screenshot({

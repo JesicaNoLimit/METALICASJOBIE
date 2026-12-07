@@ -31,7 +31,7 @@ const pathMap = buildServicePathMap(allServices);
   >
     <div class="container editorial-hero__grid editorial-hero__grid--services">
       <div class="editorial-hero__copy">
-        <p class="eyebrow">{content.eyebrow} · {copy.home.demoNotice}</p>
+        <p class="eyebrow">{content.eyebrow}</p>
         <Heading id="services-page-title" level={1}
           >{content.indexTitle}</Heading
         >
@@ -44,7 +44,7 @@ const pathMap = buildServicePathMap(allServices);
         <ResponsivePicture
           className="services-index-visual__picture"
           image={{
-            ...editorialImages.aboutMaterials,
+            ...editorialImages.servicesHero,
             alt: content.indexHeroAlt,
           }}
           sizes="(min-width: 64rem) 42vw, 100vw"

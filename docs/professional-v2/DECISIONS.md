@@ -1,5 +1,15 @@
 # Decisiones, alternativas y asuntos pendientes
 
+## Decisiones añadidas — Fase 5.3 (2026-12-07)
+
+- Mantener previews funcionales y axe en puerto unico `4397`; usar build estatico aislado en las suites. CI separa calidad/build, matriz funcional de tres motores y axe Chromium.
+- Fijar `actions/checkout` y `actions/setup-node` por SHA completa, reducir permisos del workflow y desactivar persistencia de credenciales de checkout.
+- Anadir `npm audit --audit-level=high` al job de calidad; no autoactualizar dependencias.
+- La comprobacion E2E de imagenes fuerza `loading=eager` unicamente en el test para verificar carga de todas las imagenes sin confundir lazy diferido con fallo.
+- El hero general de Servicios usa `service-repair-fabrication`; Nosotros conserva su imagen editorial. Son recursos semanticos distintos, ambos locales.
+- No configurar CSP/HSTS hasta identificar scripts inline y dominio HTTPS; preparar CSP Report-Only con hashes calculados para el build como proximo control de publicacion.
+- No hacer commit adicional en Fase 5.3 hasta autorizacion expresa.
+
 ## Fase 4.7.1 — integración
 
 - **Continuar el `noindex` y no poblar el sitemap con URLs públicas** hasta que haya dominio, contenido, traducciones y revisión legal aprobados. Comprobado: robots permite el rastreo, pero las páginas llevan `noindex, nofollow`; sitemap genera un `urlset` vacío porque no hay rutas indexables habilitadas ni dominio.
@@ -188,3 +198,12 @@ Pendiente: revisión humana de traducciones GL/EN, accesibilidad con tecnología
 - Corregir nombres y contraste en su origen sin suprimir reglas axe ni cambiar estrategia de negocio.
 - No instalar ni lanzar lector de pantalla a nivel de sistema; dejar protocolo manual para Narrator o NVDA.
 - No declarar conformidad WCAG ni readiness legal a partir de Lighthouse/axe.
+
+## Decisiones editoriales — Fase 5.3.1
+
+- Presentar el contenido como una web corporativa editorial sin atribuir actividad a una empresa operativa.
+- Consolidar la advertencia general de Inicio en una nota discreta al pie; mantener avisos contextuales en Portfolio/fichas y antes/después del flujo del configurador.
+- Mantener Contacto y los textos legales propios sin cambios; el pie global solo reduce una advertencia repetida.
+- Describir materiales y servicios como posibilidades a definir, no como capacidades o garantías confirmadas.
+- No tocar canonical, sitemap, robots ni la política `noindex` durante la revisión editorial.
+- Ajustar ES/GL/EN para equivalencia semántica y tono natural; revisión humana profesional de traducciones permanece pendiente.

@@ -171,3 +171,7 @@ Astro Check (110 archivos), ESLint, Prettier, 40 unit tests, build de 52 página
 Referencia WCAG 2.2 AA. Se anadio `@axe-core/playwright`/axe-core 4.14.1 solo a desarrollo y una matriz Playwright para 52 paginas estaticas por cuatro estados de tema (208 escaneos), ademas de pruebas de menu movil, galeria, los cinco pasos del wizard, espaciado de texto y `forced-colors`. Se corrigieron contraste, orden de encabezados y nombres visibles/accesibles; Lighthouse de las tres rutas inicialmente inferiores a 100 dio 100 en tres repeticiones por dispositivo. Veanse `ACCESSIBILITY_AUDIT.md`, `ACCESSIBILITY_FINDINGS.md` y `WCAG_TRACEABILITY_MATRIX.md`.
 
 La suite automatizada no equivale a conformidad. No se verifico locucion con Narrador/NVDA; el arbol Chromium es evidencia complementaria. Quedan pendientes lector real, zoom nativo al 200/400 %, revision manual completa y traduccion profesional. El protocolo esta en `ASSISTIVE_TECHNOLOGY_TEST_PLAN.md`.
+
+## Security, cross-browser and CI - Phase 5.3
+
+Current local validation: 40 unit tests, 46 functional Playwright cases in Chromium, Firefox and WebKit independently, and 214 axe runs over the existing 52-page/state matrix in Chromium. Final browser checks use Astro Preview over `dist`, not the development server. CI runs `npm ci`, `npm audit --audit-level=high`, Astro Check, ESLint, Prettier, Vitest, build, three-engine E2E and Chromium axe. Remote GitHub Actions, a real screen reader, native zoom and formal cross-device visual review remain pending. See `PHASE_5_3_REPORT.md` and `CI_VALIDATION_REPORT.md`.

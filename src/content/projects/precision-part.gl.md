@@ -1,9 +1,9 @@
 ---
 locale: gl
 slug: peza-metalica-personalizada
-title: Precisión
-summary: 'Unha peza decorativa de metal calado como exercicio de deseño.'
-description: 'Esta proposta conceptual explora unha peza metálica decorativa con panel calado e contraste de luz. A imaxe mostra un braseiro exterior imaxinado como obxecto visual; non especifica uso, resistencia térmica, instalación nin condicións de seguridade. Non representa unha peza fabricada nin unha obra executada.'
+title: 'Precisión'
+summary: 'Unha peza decorativa de panel calado onde a xeometría e a luz constrúen o detalle.'
+description: 'O motivo recortado crea unha relación cambiante entre superficie e sombra. A peza preséntase como un obxecto de deseño con presenza escultórica; a imaxe non define condicións de uso, comportamento térmico nin requisitos de fabricación.'
 published: true
 projectId: precision-part
 translationGroupId: precision-part
@@ -12,25 +12,18 @@ classification: conceptual
 serviceId: repair-fabrication
 categoryIds: [repair-fabrication]
 designGoals:
-  [
-    Lectura precisa do contorno,
-    Simplificación de planos,
-    Atención aos encontros,
-  ]
+  - 'Obxectos decorativos de linguaxe xeométrica.'
+  - 'Pezas personalizadas nas que o corte define o motivo.'
 applications:
-  [
-    Exploración visual dunha peza personalizada,
-    Referencia conceptual para fabricación de detalle,
-  ]
+  - 'Crear contraste entre cheo e baleiro.'
+  - 'Integrar un patrón calado nunha forma compacta.'
+  - 'Destacar o detalle mediante a luz e o acabado.'
 materials:
-  [
-    Aceiro como referencia de deseño,
-    Superficie metálica representada de forma abstracta,
-  ]
+  ['Metal con acabado escuro.', 'Panel calado de xeometría ornamental.']
 featured: false
 images:
   - src: /images/optimized/project-precision-part/project-precision-part-1200.webp
-    alt: 'Braseiro exterior conceptual con panel metálico calado de siluetas xeométricas.'
+    alt: 'Braseiro exterior con panel metálico calado de siluetas xeométricas.'
     role: hero
     width: 1200
     height: 900
@@ -39,7 +32,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-21
   - src: /images/optimized/service-repair-fabrication/service-repair-fabrication-1200.webp
-    alt: 'Escena de soldadura conceptual con máscara e equipo de protección; non documenta un traballo real.'
+    alt: 'Traballo de soldadura con máscara e equipo de protección.'
     role: gallery
     width: 1200
     height: 900
@@ -48,7 +41,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-09
 seo:
-  title: Precisión | Peza metálica conceptual
-  description: Deseño conceptual dunha peza metálica personalizada, sen planos de fabricación.
+  title: 'Precisión | Deseño de pezas metálicas personalizadas'
+  description: 'Unha peza metálica decorativa con panel calado, xeometría ornamental e contraste de luz e sombra.'
   robots: noindex
 ---

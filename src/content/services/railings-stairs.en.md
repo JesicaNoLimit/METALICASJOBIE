@@ -1,26 +1,26 @@
 ---
 locale: en
 slug: railings-stairs
-title: Railings and stairs
-summary: Architectural routes and boundaries expressed through metal lines.
-description: This area studies the relationship between circulation, protection, and structure from a visual perspective. Lines, supports, and rhythms are presented as design choices that help explain a route. These references are conceptual and do not describe certified systems, calculations, regulatory dimensions, or real installation capacity.
+title: 'Railings and staircases'
+summary: 'Elements that shape circulation and connect levels with a clear architectural presence.'
+description: 'Handrail continuity, the rhythm of supports and the relationship between treads and structure shape stairs and railings. The composition can be considered for interior or exterior settings in response to use and context.'
 published: true
 serviceId: railings-stairs
 categoryId: railings-stairs
 categoryIds: [railings-stairs]
 demonstration: true
 applications:
-  - Vertical circulation and architectural stairs.
-  - Boundaries and transitions between levels.
-  - Railings as a visual and spatial element.
+  - 'Staircases and connections between levels.'
+  - 'Railings for circulation routes and changes in level.'
+  - 'Handrails and integrated support elements.'
 possibleMaterials: [Steel, Iron, Stainless steel]
 customizations:
-  - Rhythm and orientation of the elements.
-  - Relationship between supports, treads, and handrails.
-  - Visual finish of profiles and surfaces.
+  - 'Visual rhythm and spacing of elements.'
+  - 'Geometry of treads, profiles and handrails.'
+  - 'Contrast between materials and finishes.'
 image:
   src: /images/optimized/service-railings-stairs/service-railings-stairs-1200.webp
-  alt: 'Conceptual exterior metal railing with horizontal lines in evening light.'
+  alt: 'Exterior metal railing with horizontal lines in warm evening light.'
   role: hero
   width: 1200
   height: 900
@@ -29,7 +29,7 @@ image:
   credit: ChatGPT Image Generation
   provenanceRef: chatgpt-image-generation-2026-12-06-image-07
 seo:
-  title: Metal railings and stairs | Concept area
-  description: A conceptual study of metal railings and stairs through circulation, protection, and geometry.
+  title: 'Metal railings and staircases | Custom design'
+  description: 'Design ideas for staircases, railings and handrails, with attention to circulation, proportion and setting.'
   robots: noindex
 ---

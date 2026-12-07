@@ -2,12 +2,12 @@ import type { Locale } from './dictionaries';
 
 const messages = {
   es: {
-    title: 'Configura una solicitud de presupuesto',
+    title: 'Configura tu proyecto',
     intro:
-      'Define el proyecto paso a paso. Esta demostración no calcula precios ni envía datos.',
+      'Cuéntanos qué necesitas y define las características de tu proyecto paso a paso.',
     noScript:
-      'El configurador interactivo necesita JavaScript. Esta página sigue siendo solo informativa y no transmite datos.',
-    demo: 'Demostración: utiliza datos ficticios. No representa una empresa operativa.',
+      'Para continuar, habilita JavaScript en el navegador. Esta página no enviará información.',
+    demo: 'Antes de empezar: este configurador es una experiencia de muestra. No calcula precios ni envía solicitudes. Utiliza datos ficticios.',
     stepNames: [
       'Servicio',
       'Materiales',
@@ -19,12 +19,12 @@ const messages = {
     continue: 'Continuar',
     previous: 'Anterior',
     reset: 'Empezar de nuevo',
-    chooseService: '¿Qué tipo de proyecto quieres explorar?',
-    serviceOptions: 'Selecciona un área de servicio',
-    chooseMaterial: 'Materiales y acabados orientativos',
+    chooseService: '¿Qué solución estás buscando?',
+    serviceOptions: 'Selecciona un servicio',
+    chooseMaterial: 'Elige materiales y acabados',
     chooseMaterialHelp:
-      'Las opciones son conceptuales y no confirman disponibilidad ni idoneidad técnica.',
-    serviceReference: 'Proyecto conceptual de referencia',
+      'La elección final dependerá del uso, el entorno y las características de cada proyecto.',
+    serviceReference: 'Propuesta relacionada',
     removeReference: 'Quitar referencia',
     selected: 'Seleccionado',
     material: 'Material',
@@ -86,7 +86,7 @@ const messages = {
     descriptionHelp:
       'No incluyas información sensible. Máximo 2.000 caracteres.',
     preferences: 'Preferencias o detalles por definir',
-    contactTitle: 'Datos ficticios de contacto',
+    contactTitle: 'Tus datos de contacto',
     contactHelp:
       'Se usan solo en esta sesión del navegador y se eliminan al terminar o reiniciar.',
     name: 'Nombre',
@@ -99,16 +99,16 @@ const messages = {
       'no-preference': 'Sin preferencia',
     },
     acknowledgement:
-      'Entiendo que esta es una demostración y que no se enviarán mis datos a ninguna empresa.',
+      'Entiendo que esta solicitud no se enviará ni será recibida por una empresa. Utilizaré datos ficticios.',
     reviewTitle: 'Revisa la solicitud',
     edit: 'Editar',
     noProject: 'Sin proyecto de referencia',
-    submit: 'Completar simulación',
-    submitting: 'Preparando simulación…',
+    submit: 'Revisar solicitud',
+    submitting: 'Preparando el resumen…',
     success:
-      'La simulación se ha completado. No se han enviado datos a ninguna empresa.',
+      'La revisión ha terminado. No se ha enviado ni recibido ninguna solicitud.',
     error:
-      'No se pudo completar la simulación. Tus respuestas siguen disponibles para reintentar.',
+      'No se pudo preparar el resumen. Tus respuestas siguen disponibles para intentarlo de nuevo.',
     retry: 'Reintentar',
     required: 'Completa este campo.',
     invalid: 'Revisa el formato de este campo.',
@@ -119,7 +119,8 @@ const messages = {
     lengthRequired: 'Añade una longitud o indica que está por definir.',
     dimensionRequired:
       'Añade al menos una dimensión o indica que están por definir.',
-    acknowledgementRequired: 'Confirma que comprendes el carácter simulado.',
+    acknowledgementRequired:
+      'Confirma que comprendes que la solicitud no se enviará.',
     descriptionShort: 'Escribe al menos 10 caracteres.',
     invalidRequest: 'Algunos datos no son válidos. Revisa los pasos indicados.',
     status: 'Estado de la solicitud',
@@ -127,21 +128,21 @@ const messages = {
     languageWarning:
       'Hay una solicitud en curso. Si cambias de idioma, sus datos temporales se borrarán. ¿Quieres continuar?',
     privacyNote:
-      'No guardamos datos personales en el navegador ni hacemos peticiones de red.',
+      'Los datos se mantienen solo en memoria durante esta sesión y no se envían a ningún servicio.',
     contextual:
-      'Solicitud preparada con una referencia conceptual; puedes cambiar el servicio o quitarla.',
+      'Has llegado desde una propuesta relacionada. Puedes cambiar el servicio o quitar la referencia.',
     serviceSummary: 'Servicio',
     projectSummary: 'Referencia',
     characteristics: 'Características',
     contactSummary: 'Contacto',
   },
   gl: {
-    title: 'Configura unha solicitude de orzamento',
+    title: 'Configura o teu proxecto',
     intro:
-      'Define o proxecto paso a paso. Esta demostración non calcula prezos nin envía datos.',
+      'Cóntanos que precisas e define paso a paso as características do teu proxecto.',
     noScript:
-      'O configurador interactivo precisa JavaScript. Esta páxina segue sendo só informativa e non transmite datos.',
-    demo: 'Demostración: utiliza datos ficticios. Non representa unha empresa operativa.',
+      'Para continuar, activa JavaScript no navegador. Esta páxina non enviará información.',
+    demo: 'Antes de comezar: este configurador é unha experiencia de mostra. Non calcula prezos nin envía solicitudes. Utiliza datos ficticios.',
     stepNames: [
       'Servizo',
       'Materiais',
@@ -153,12 +154,12 @@ const messages = {
     continue: 'Continuar',
     previous: 'Anterior',
     reset: 'Comezar de novo',
-    chooseService: 'Que tipo de proxecto queres explorar?',
-    serviceOptions: 'Escolle unha área de servizo',
-    chooseMaterial: 'Materiais e acabados orientativos',
+    chooseService: 'Que solución buscas?',
+    serviceOptions: 'Escolle un servizo',
+    chooseMaterial: 'Escolle materiais e acabados',
     chooseMaterialHelp:
-      'As opcións son conceptuais e non confirman dispoñibilidade nin idoneidade técnica.',
-    serviceReference: 'Proxecto conceptual de referencia',
+      'A elección final dependerá do uso, da contorna e das características de cada proxecto.',
+    serviceReference: 'Proposta relacionada',
     removeReference: 'Retirar referencia',
     selected: 'Seleccionado',
     material: 'Material',
@@ -220,7 +221,7 @@ const messages = {
     descriptionHelp:
       'Non inclúas información sensible. Máximo 2.000 caracteres.',
     preferences: 'Preferencias ou detalles por definir',
-    contactTitle: 'Datos ficticios de contacto',
+    contactTitle: 'Os teus datos de contacto',
     contactHelp:
       'Úsanse só nesta sesión do navegador e elimínanse ao rematar ou reiniciar.',
     name: 'Nome',
@@ -233,16 +234,16 @@ const messages = {
       'no-preference': 'Sen preferencia',
     },
     acknowledgement:
-      'Entendo que esta é unha demostración e que non se enviarán os meus datos a ningunha empresa.',
+      'Entendo que esta solicitude non se enviará nin será recibida por ningunha empresa. Utilizarei datos ficticios.',
     reviewTitle: 'Revisa a solicitude',
     edit: 'Editar',
     noProject: 'Sen proxecto de referencia',
-    submit: 'Completar simulación',
-    submitting: 'Preparando a simulación…',
+    submit: 'Revisar solicitude',
+    submitting: 'Preparando o resumo…',
     success:
-      'A simulación completouse. Non se enviaron datos a ningunha empresa.',
+      'A revisión rematou. Non se enviou nin recibiu ningunha solicitude.',
     error:
-      'Non se puido completar a simulación. As respostas seguen dispoñibles para reintentar.',
+      'Non se puido preparar o resumo. As respostas seguen dispoñibles para tentalo de novo.',
     retry: 'Reintentar',
     required: 'Completa este campo.',
     invalid: 'Revisa o formato deste campo.',
@@ -253,7 +254,8 @@ const messages = {
     lengthRequired: 'Engade unha lonxitude ou indica que está por definir.',
     dimensionRequired:
       'Engade polo menos unha dimensión ou indica que están por definir.',
-    acknowledgementRequired: 'Confirma que comprendes o carácter simulado.',
+    acknowledgementRequired:
+      'Confirma que entendes que a solicitude non se enviará.',
     descriptionShort: 'Escribe polo menos 10 caracteres.',
     invalidRequest: 'Algúns datos non son válidos. Revisa os pasos indicados.',
     status: 'Estado da solicitude',
@@ -261,32 +263,32 @@ const messages = {
     languageWarning:
       'Hai unha solicitude en curso. Se cambias de idioma, os datos temporais borraranse. Queres continuar?',
     privacyNote:
-      'Non gardamos datos persoais no navegador nin facemos peticións de rede.',
+      'Os datos mantéñense só en memoria durante esta sesión e non se envían a ningún servizo.',
     contextual:
-      'Solicitude preparada cunha referencia conceptual; podes cambiar o servizo ou retirala.',
+      'Chegaches desde unha proposta relacionada. Podes cambiar o servizo ou retirar a referencia.',
     serviceSummary: 'Servizo',
     projectSummary: 'Referencia',
     characteristics: 'Características',
     contactSummary: 'Contacto',
   },
   en: {
-    title: 'Configure a quote request',
+    title: 'Configure your project',
     intro:
-      'Define the project step by step. This demonstration does not calculate prices or send data.',
+      'Tell us what you need and define your project requirements step by step.',
     noScript:
-      'The interactive configurator requires JavaScript. This page remains informational and does not transmit data.',
-    demo: 'Demonstration: use fictional details. This is not an operating business.',
+      'Enable JavaScript in your browser to continue. This page will not send any information.',
+    demo: 'Before you begin: this configurator is a sample experience. It does not calculate prices or send requests. Please use fictional details.',
     stepNames: ['Service', 'Materials', 'Features', 'Contact', 'Review'],
     stepLabel: 'Step {current} of {total}',
     continue: 'Continue',
     previous: 'Previous',
     reset: 'Start over',
-    chooseService: 'What kind of project would you like to explore?',
-    serviceOptions: 'Select a service area',
-    chooseMaterial: 'Indicative materials and finishes',
+    chooseService: 'What kind of solution are you looking for?',
+    serviceOptions: 'Choose a service',
+    chooseMaterial: 'Choose materials and finishes',
     chooseMaterialHelp:
-      'These options are conceptual and do not confirm availability or technical suitability.',
-    serviceReference: 'Conceptual project reference',
+      'The final choice depends on the use, setting and requirements of each project.',
+    serviceReference: 'Related proposal',
     removeReference: 'Remove reference',
     selected: 'Selected',
     material: 'Material',
@@ -348,7 +350,7 @@ const messages = {
     descriptionHelp:
       'Do not include sensitive information. Maximum 2,000 characters.',
     preferences: 'Preferences or details still to be decided',
-    contactTitle: 'Fictional contact details',
+    contactTitle: 'Your contact details',
     contactHelp:
       'Used only in this browser session and cleared when completed or reset.',
     name: 'Name',
@@ -361,16 +363,15 @@ const messages = {
       'no-preference': 'No preference',
     },
     acknowledgement:
-      'I understand this is a demonstration and my data will not be sent to any company.',
+      'I understand that this request will not be sent or received by a business. I will use fictional details.',
     reviewTitle: 'Review your request',
     edit: 'Edit',
     noProject: 'No project reference',
-    submit: 'Complete simulation',
-    submitting: 'Preparing simulation…',
-    success:
-      'The simulation is complete. No data has been sent to any company.',
+    submit: 'Review request',
+    submitting: 'Preparing your summary…',
+    success: 'Review complete. No request has been sent or received.',
     error:
-      'The simulation could not be completed. Your answers are still available to retry.',
+      'The summary could not be prepared. Your answers are still available to try again.',
     retry: 'Try again',
     required: 'Complete this field.',
     invalid: 'Check the format of this field.',
@@ -380,7 +381,8 @@ const messages = {
     widthHeight: 'Add width and height, or mark them as undecided.',
     lengthRequired: 'Add a length or mark it as undecided.',
     dimensionRequired: 'Add at least one dimension or mark them as undecided.',
-    acknowledgementRequired: 'Confirm that you understand this is simulated.',
+    acknowledgementRequired:
+      'Confirm that you understand the request will not be sent.',
     descriptionShort: 'Enter at least 10 characters.',
     invalidRequest: 'Some details are invalid. Review the indicated steps.',
     status: 'Request status',
@@ -388,9 +390,9 @@ const messages = {
     languageWarning:
       'A request is in progress. Changing language will clear its temporary data. Continue?',
     privacyNote:
-      'Personal data is not saved in browser storage and no network request is made.',
+      'Details remain in memory for this session and are not sent to any service.',
     contextual:
-      'Request opened with a conceptual reference; you can change the service or remove it.',
+      'You arrived from a related proposal. You can change the service or remove the reference.',
     serviceSummary: 'Service',
     projectSummary: 'Reference',
     characteristics: 'Features',

@@ -43,3 +43,7 @@ La prueba E2E es de laboratorio, usa un único motor de navegador y cubre los re
 - Si se añade envío o almacenamiento, repetir evaluación de privacidad/seguridad y actualizar el aviso antes de recopilar datos reales.
 
 No se declara cumplimiento de normativa ni exención de obligaciones. `localStorage` para tema y contenido temporal del wizard no permiten concluir por sí solos la calificación legal del sitio.
+
+## Additional verification - Phase 5.3
+
+Playwright functional suites in Chromium, Firefox and WebKit checked representative flows, storage and network requests; all covered cases passed. A new test enters HTML/JS-looking text in the quote description and verifies literal rendering, no execution, no persistence and no cross-origin request. This extends local evidence; it does not establish absence of all processing or describe the future host. See `SECURITY_AUDIT.md` for limits.

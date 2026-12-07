@@ -1,26 +1,26 @@
 ---
 locale: en
 slug: metal-structures
-title: Metal structures
-summary: Composition, support, and geometry for imagining spatial relationships.
-description: Structures are presented here as a visual language of supports, spans, and diagonals. This category explores how repetition and triangulation can express balance and direction. It does not include calculations, structural advice, code compliance, load capacity, or fabrication commitments.
+title: 'Metal structures'
+summary: 'Profile compositions that bring order, rhythm and presence to architecture.'
+description: 'Frames, portals and modular structures can define boundaries, support design elements or organise a space. Geometry, junctions and finish shape their visual expression; real solutions require a specific technical assessment.'
 published: true
 serviceId: metal-structures
 categoryId: metal-structures
 categoryIds: [metal-structures]
 demonstration: true
 applications:
-  - Conceptual frames and architectural portals.
-  - Trusses and triangulated compositions.
-  - Supports and spatial organizing elements.
+  - 'Pergolas and exterior structures.'
+  - 'Frames and modular compositions.'
+  - 'Metal elements integrated into architectural spaces.'
 possibleMaterials: [Steel, Iron, Aluminium]
 customizations:
-  - Profile rhythm and modularity.
-  - Conceptual geometry of supports and diagonals.
-  - Visual treatment of joints and finishes.
+  - 'Profile and diagonal geometry.'
+  - 'Rhythm, modularity and proportion.'
+  - 'Finishes and contrast between components.'
 image:
   src: /images/optimized/project-modular-structure/project-modular-structure-1200.webp
-  alt: 'Conceptual grid of profiles and diagonals in a modular metal structure.'
+  alt: 'Grid of profiles and diagonals forming a modular metal structure.'
   role: hero
   width: 1200
   height: 900
@@ -29,7 +29,7 @@ image:
   credit: ChatGPT Image Generation
   provenanceRef: chatgpt-image-generation-2026-12-06-image-06
 seo:
-  title: Metal structures | Concept area
-  description: A visual exploration of metal structures, supports, geometry, and composition.
+  title: 'Metal structures | Architectural design solutions'
+  description: 'Design proposals for metal structures, pergolas and modular frames integrated with their surroundings.'
   robots: noindex
 ---

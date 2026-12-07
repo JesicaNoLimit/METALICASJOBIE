@@ -1,9 +1,9 @@
 ---
 locale: es
 slug: precision
-title: Precisión
-summary: 'Una pieza decorativa de metal calado como ejercicio de diseño.'
-description: 'Esta propuesta conceptual explora una pieza metálica decorativa con panel calado y contraste de luz. La imagen muestra un brasero exterior imaginado como objeto visual; no especifica uso, resistencia térmica, instalación ni condiciones de seguridad. No representa una pieza fabricada ni una obra ejecutada.'
+title: 'Precisión'
+summary: 'Una pieza decorativa de panel calado donde la geometría y la luz construyen el detalle.'
+description: 'El motivo recortado crea una relación cambiante entre superficie y sombra. La pieza se presenta como un objeto de diseño con presencia escultórica; su imagen no define condiciones de uso, comportamiento térmico ni requisitos de fabricación.'
 published: true
 projectId: precision-part
 translationGroupId: precision-part
@@ -12,25 +12,18 @@ classification: conceptual
 serviceId: repair-fabrication
 categoryIds: [repair-fabrication]
 designGoals:
-  [
-    Lectura precisa del contorno,
-    Simplificación de planos,
-    Atención a los encuentros,
-  ]
+  - 'Objetos decorativos de lenguaje geométrico.'
+  - 'Piezas personalizadas donde el corte define el motivo.'
 applications:
-  [
-    Exploración visual de una pieza personalizada,
-    Referencia conceptual para fabricación de detalle,
-  ]
+  - 'Crear contraste entre lleno y vacío.'
+  - 'Integrar un patrón calado en una forma compacta.'
+  - 'Destacar el detalle mediante luz y acabado.'
 materials:
-  [
-    Acero como referencia de diseño,
-    Superficie metálica representada de forma abstracta,
-  ]
+  ['Metal con acabado oscuro.', 'Panel calado de geometría ornamental.']
 featured: false
 images:
   - src: /images/optimized/project-precision-part/project-precision-part-1200.webp
-    alt: 'Brasero exterior conceptual con panel metálico calado de siluetas geométricas.'
+    alt: 'Brasero exterior con panel metálico calado de siluetas geométricas.'
     role: hero
     width: 1200
     height: 900
@@ -39,7 +32,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-21
   - src: /images/optimized/service-repair-fabrication/service-repair-fabrication-1200.webp
-    alt: 'Escena de soldadura conceptual con pantalla y equipo de protección; no documenta un trabajo real.'
+    alt: 'Trabajo de soldadura con pantalla y equipo de protección.'
     role: gallery
     width: 1200
     height: 900
@@ -48,7 +41,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-09
 seo:
-  title: Precisión | Pieza metálica conceptual
-  description: Diseño conceptual de una pieza metálica personalizada, sin planos de fabricación.
+  title: 'Precisión | Diseño de pieza metálica personalizada'
+  description: 'Una pieza metálica decorativa con panel calado, geometría ornamental y contraste de luz y sombra.'
   robots: noindex
 ---

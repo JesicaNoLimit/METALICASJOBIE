@@ -1,9 +1,9 @@
 ---
 locale: es
 slug: estructura-modular
-title: Estructura modular
-summary: Una geometría de perfiles que estudia repetición, unión y equilibrio visual.
-description: Esta visualización conceptual ordena perfiles horizontales, verticales y diagonales en una retícula repetible. El foco está en la expresión geométrica y en cómo se relacionan los módulos; no incluye cálculos, cargas, recomendaciones constructivas, validación normativa ni una estructura ejecutada.
+title: 'Estructura modular'
+summary: 'Una retícula de perfiles que convierte la repetición geométrica en lenguaje arquitectónico.'
+description: 'Perfiles horizontales, verticales y diagonales organizan una composición modular de líneas precisas. El contraste entre el tono oscuro de la estructura y los detalles cálidos enfatiza los encuentros y la lectura de cada módulo.'
 published: true
 projectId: modular-structure
 translationGroupId: modular-structure
@@ -12,18 +12,18 @@ classification: conceptual
 serviceId: metal-structures
 categoryIds: [metal-structures]
 designGoals:
-  [
-    Repetición modular,
-    Contraste entre ejes y diagonales,
-    Claridad de las uniones,
-  ]
+  - 'Marcos y composiciones geométricas.'
+  - 'Elementos de diseño integrados en espacios contemporáneos.'
 applications:
-  [Diagrama conceptual de perfiles, Exploración visual de una retícula metálica]
-materials: [Acero como referencia conceptual, Acentos de acabado cobrizo]
+  - 'Ordenar perfiles en una retícula legible.'
+  - 'Explorar el ritmo de diagonales y apoyos.'
+  - 'Destacar los encuentros mediante el acabado.'
+materials:
+  ['Acero con acabado oscuro.', 'Detalles de conexión en tono cobrizo.']
 featured: false
 images:
   - src: /images/optimized/project-modular-structure/project-modular-structure-1200.webp
-    alt: 'Entramado de perfiles y diagonales en una estructura metálica modular, visualización conceptual.'
+    alt: 'Entramado de perfiles y diagonales en una estructura modular.'
     role: hero
     width: 1200
     height: 900
@@ -32,7 +32,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-06
   - src: /images/optimized/project-structure-detail/project-structure-detail-1200.webp
-    alt: 'Intersección conceptual de perfiles metálicos con placas de conexión en tono cobrizo.'
+    alt: 'Encuentro de perfiles metálicos con placas de conexión cobrizas.'
     role: gallery
     width: 1200
     height: 900
@@ -41,7 +41,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-01
 seo:
-  title: Estructura modular | Proyecto conceptual
-  description: Exploración gráfica de perfiles metálicos modulares; no es un diseño estructural calculado.
+  title: 'Estructura modular | Diseño geométrico en metal'
+  description: 'Una propuesta visual de estructura modular con perfiles, diagonales y detalles de conexión en tono cobrizo.'
   robots: noindex
 ---

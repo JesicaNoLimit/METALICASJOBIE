@@ -1,9 +1,9 @@
 ---
 locale: en
 slug: modular-pergola
-title: Modular pergola
-summary: An open-air grid imagined through repetition and shade.
-description: This visual exercise proposes a modular structure made from metal profiles and repeated planes. It studies rhythm, openness and the relationship with light without defining dimensions, anchors, loads, wind resistance or code compliance. It does not represent an installed or built pergola.
+title: 'Modular pergola'
+summary: 'A rhythm of profiles and slats filters light and defines an outdoor space.'
+description: 'The composition pairs a modular metal frame with horizontal elements alternating shade and openness. Side panels and repeating profiles suggest different arrangements in relation to a courtyard and its architecture.'
 published: true
 projectId: modular-pergola
 translationGroupId: modular-pergola
@@ -12,14 +12,17 @@ classification: conceptual
 serviceId: metal-structures
 categoryIds: [metal-structures]
 designGoals:
-  [Modular rhythm, Visual lightness, Relationship between structure and shade]
+  - 'Outdoor spaces connected to courtyards and terraces.'
+  - 'Transitions between interior and exterior.'
 applications:
-  [Visualization of an open canopy, Exploration of repeatable modules]
-materials: [Steel profiles as a visual reference, Schematic shade planes]
+  - 'Set the rhythm of profiles and slats.'
+  - 'Shape the visual balance of shade and openness.'
+  - 'Coordinate the frame with side elements.'
+materials: ['Metal profiles.', 'Slats and panels with coordinated finishes.']
 featured: true
 images:
   - src: /images/optimized/project-modular-pergola/project-modular-pergola-1200.webp
-    alt: 'Conceptual modular metal pergola in an outdoor setting at sunset.'
+    alt: 'Modular metal pergola in an outdoor setting at sunset.'
     role: hero
     width: 1200
     height: 900
@@ -28,7 +31,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-05
   - src: /images/optimized/project-pergola-detail/project-pergola-detail-1200.webp
-    alt: 'Metal pergola with slats and side screens in a conceptual courtyard.'
+    alt: 'Pergola with slats and side panels in a courtyard.'
     role: gallery
     width: 1200
     height: 900
@@ -37,7 +40,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-14
 seo:
-  title: Modular pergola | Concept project
-  description: Graphic concept for a modular outdoor structure without construction specifications.
+  title: 'Modular pergola | Outdoor metal structure design'
+  description: 'A modular pergola proposal with repeating metal profiles, slats and side panels.'
   robots: noindex
 ---

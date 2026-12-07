@@ -1,26 +1,26 @@
 ---
 locale: es
 slug: estructuras-metalicas
-title: Estructuras metálicas
-summary: Composición, soporte y geometría para imaginar nuevas relaciones espaciales.
-description: Las estructuras se presentan aquí como un lenguaje visual de apoyos, luces y diagonales. La categoría propone explorar cómo la repetición y la triangulación pueden expresar equilibrio y dirección. No incluye cálculos, asesoramiento estructural, normativa, capacidades de carga ni compromisos de fabricación.
+title: 'Estructuras metálicas'
+summary: 'Composiciones de perfiles que aportan orden, ritmo y presencia a la arquitectura.'
+description: 'Pórticos, marcos y estructuras modulares pueden definir límites, soportar elementos de diseño o articular un espacio. La geometría, los encuentros y el acabado determinan su expresión visual; las soluciones reales requieren valoración técnica específica.'
 published: true
 serviceId: metal-structures
 categoryId: metal-structures
 categoryIds: [metal-structures]
 demonstration: true
 applications:
-  - Pórticos y marcos arquitectónicos conceptuales.
-  - Cerchas y composiciones trianguladas.
-  - Soportes y elementos de organización espacial.
+  - 'Pérgolas y estructuras exteriores.'
+  - 'Marcos y composiciones modulares.'
+  - 'Elementos metálicos integrados en espacios arquitectónicos.'
 possibleMaterials: [Acero, Hierro, Aluminio]
 customizations:
-  - Modulación y ritmo de los perfiles.
-  - Geometría conceptual de apoyos y diagonales.
-  - Lectura visual de uniones y acabados.
+  - 'Geometría de perfiles y diagonales.'
+  - 'Ritmo, modulación y proporciones.'
+  - 'Acabados y contraste entre piezas.'
 image:
   src: /images/optimized/project-modular-structure/project-modular-structure-1200.webp
-  alt: 'Entramado de perfiles y diagonales en una estructura metálica modular, visualización conceptual.'
+  alt: 'Entramado de perfiles y diagonales en una estructura metálica modular.'
   role: hero
   width: 1200
   height: 900
@@ -29,7 +29,7 @@ image:
   credit: ChatGPT Image Generation
   provenanceRef: chatgpt-image-generation-2026-12-06-image-06
 seo:
-  title: Estructuras metálicas | Área conceptual
-  description: Exploración visual de estructuras metálicas, apoyos, geometría y composición.
+  title: 'Estructuras metálicas | Diseño y soluciones arquitectónicas'
+  description: 'Propuestas para estructuras metálicas, pérgolas y marcos modulares con una composición integrada en el espacio.'
   robots: noindex
 ---

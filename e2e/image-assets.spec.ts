@@ -22,6 +22,22 @@ test('integrated local image assets load with dimensions, alt text, and responsi
 
   for (const route of routes) {
     await page.goto(route);
+    const images = page.locator('img');
+    await images.evaluateAll((elements) => {
+      elements.forEach((element) => {
+        (element as HTMLImageElement).loading = 'eager';
+      });
+    });
+    await expect
+      .poll(() =>
+        images.evaluateAll((elements) =>
+          elements.every((element) => {
+            const image = element as HTMLImageElement;
+            return image.complete && image.naturalWidth > 0;
+          }),
+        ),
+      )
+      .toBe(true);
     const brokenImages = await page.locator('img').evaluateAll((images) =>
       images
         .filter((image) => {

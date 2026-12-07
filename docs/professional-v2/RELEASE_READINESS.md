@@ -63,3 +63,11 @@ No solicitar autorización de publicación hasta resolver las condiciones críti
 - Lighthouse: rutas anteriores en 96/98 puntuaron 100 en tres repeticiones movil y escritorio.
 - No se declara conformidad WCAG; lector de pantalla real y zoom nativo siguen pendientes.
 - Evidencia seleccionada: 18 JSON Lighthouse en `reports/accessibility/lighthouse/after/`; los 255,5 MB anteriores no se movieron ni borraron. Ver `AUDIT_ARTIFACTS_STRATEGY.md`.
+
+## Phase 5.3 review
+
+Frontend security, dependencies and Playwright engines were evaluated locally. Forty-six functional cases pass per engine; 214 axe checks pass in the existing matrix; local `npm audit` reported zero vulnerabilities; the build excludes PNG masters, source maps and internal audit material. This is not a production audit. Hosting headers/TLS/CDN and remote CI execution were not verified. The product remains **not ready for public release** until the gates above and limitations in `PHASE_5_3_REPORT.md` are resolved.
+
+## Revisión editorial — Fase 5.3.1
+
+Copy review completed for Spanish, Galician and English. Contact page content and legal copy remain preserved; repeated demonstration language was reduced while contextual disclosure, simulated-only quote behavior, privacy notices and `noindex` remain. Validation: 40 unit tests, 47 functional cases in each of Chromium/Firefox/WebKit, 214 axe cases, Astro Check (114 files), lint, format and 52-page build passed. Automated axe is not WCAG conformance; professional human translation/legal reviews remain release gates. See `PHASE_5_3_1_REPORT.md`, `COPY_AUDIT.md` and `EDITORIAL_STYLE_GUIDE.md`.

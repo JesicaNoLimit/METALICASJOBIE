@@ -16,12 +16,12 @@ async function finishDoorQuote(page: import('@playwright/test').Page) {
   await page.getByRole('button', { name: /Continuar/ }).click();
   await page.locator('#name').fill('Persona Ficticia');
   await page.locator('#email').fill('demo@example.invalid');
-  await page.getByLabel(/Entiendo que esta es una demostración/).check();
+  await page.getByLabel(/Entiendo que esta solicitud no se enviará/).check();
   await page.getByRole('button', { name: /Continuar/ }).click();
-  await page.getByRole('button', { name: /Completar simulación/ }).click();
+  await page.getByRole('button', { name: /Revisar solicitud/ }).click();
   await expect(page.locator('.quote-wizard--result')).toBeVisible();
   await expect(
-    page.getByText(/No se han enviado datos a ninguna empresa/),
+    page.getByText(/No se ha enviado ni recibido ninguna solicitud/),
   ).toBeVisible();
 }
 
@@ -69,9 +69,9 @@ test('integrated portfolio visitor filters, opens the gallery and submits a proj
   await page.getByRole('button', { name: /Continuar/ }).click();
   await page.locator('#name').fill('Persona Ficticia');
   await page.locator('#email').fill('portfolio@example.invalid');
-  await page.getByLabel(/Entiendo que esta es una demostración/).check();
+  await page.getByLabel(/Entiendo que esta solicitud no se enviará/).check();
   await page.getByRole('button', { name: /Continuar/ }).click();
-  await page.getByRole('button', { name: /Completar simulación/ }).click();
+  await page.getByRole('button', { name: /Revisar solicitud/ }).click();
   await expect(page.locator('.quote-wizard--result')).toBeVisible();
 });
 

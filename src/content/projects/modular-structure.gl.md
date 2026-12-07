@@ -1,9 +1,9 @@
 ---
 locale: gl
 slug: estrutura-modular
-title: Estrutura modular
-summary: Unha xeometría de perfís que estuda repetición, unión e equilibrio visual.
-description: Esta visualización conceptual ordena perfís horizontais, verticais e diagonais nunha retícula repetible. O foco está na expresión xeométrica e na relación entre módulos; non inclúe cálculos, cargas, recomendacións construtivas, validación normativa nin unha estrutura executada.
+title: 'Estrutura modular'
+summary: 'Unha retícula de perfís que converte a repetición xeométrica en linguaxe arquitectónica.'
+description: 'Perfís horizontais, verticais e diagonais organizan unha composición modular de liñas precisas. O contraste entre o ton escuro da estrutura e os detalles cálidos destaca os encontros e a lectura de cada módulo.'
 published: true
 projectId: modular-structure
 translationGroupId: modular-structure
@@ -12,14 +12,17 @@ classification: conceptual
 serviceId: metal-structures
 categoryIds: [metal-structures]
 designGoals:
-  [Repetición modular, Contraste entre eixes e diagonais, Claridade das unións]
+  - 'Marcos e composicións xeométricas.'
+  - 'Elementos de deseño integrados en espazos contemporáneos.'
 applications:
-  [Diagrama conceptual de perfís, Exploración visual dunha retícula metálica]
-materials: [Aceiro como referencia conceptual, Acentos de acabado cobrizo]
+  - 'Ordenar os perfís nunha retícula lexible.'
+  - 'Explorar o ritmo das diagonais e dos apoios.'
+  - 'Destacar os encontros mediante o acabado.'
+materials: ['Aceiro con acabado escuro.', 'Detalles de unión en ton cobrizo.']
 featured: false
 images:
   - src: /images/optimized/project-modular-structure/project-modular-structure-1200.webp
-    alt: 'Ensamblaxe de perfís e diagonais nunha estrutura metálica modular, visualización conceptual.'
+    alt: 'Entramado de perfís e diagonais nunha estrutura modular.'
     role: hero
     width: 1200
     height: 900
@@ -28,7 +31,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-06
   - src: /images/optimized/project-structure-detail/project-structure-detail-1200.webp
-    alt: 'Intersección conceptual de perfís metálicos con placas de conexión en ton cobrizo.'
+    alt: 'Encontro de perfís metálicos con placas de unión cobrizas.'
     role: gallery
     width: 1200
     height: 900
@@ -37,7 +40,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-01
 seo:
-  title: Estrutura modular | Proxecto conceptual
-  description: Exploración gráfica de perfís metálicos modulares; non é un deseño estrutural calculado.
+  title: 'Estrutura modular | Deseño xeométrico en metal'
+  description: 'Unha proposta visual de estrutura modular con perfís, diagonais e detalles de unión en ton cobrizo.'
   robots: noindex
 ---

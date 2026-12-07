@@ -1,9 +1,9 @@
 ---
 locale: es
 slug: horizonte
-title: Horizonte
-summary: Una barandilla conceptual compone el límite arquitectónico con líneas horizontales.
-description: Horizonte imagina una barandilla de lectura contemporánea basada en una línea superior continua y elementos verticales regulares. El proyecto estudia proporción, ritmo y transparencia visual; no acredita cumplimiento de seguridad, normativa, medidas reglamentarias ni instalación real.
+title: 'Horizonte'
+summary: 'Líneas horizontales y perfiles esbeltos trazan un límite visual abierto.'
+description: 'La barandilla se define mediante una secuencia horizontal que acompaña el borde del espacio y mantiene despejada la perspectiva. Los detalles de pasamanos y montantes completan una composición sobria, con un acento cálido sobre el acabado oscuro.'
 published: true
 projectId: horizon-railing
 translationGroupId: horizon-railing
@@ -12,17 +12,17 @@ classification: conceptual
 serviceId: railings-stairs
 categoryIds: [railings-stairs]
 designGoals:
-  [Línea horizontal continua, Ritmo equilibrado, Presencia visual contenida]
+  - 'Bordes arquitectónicos con continuidad visual.'
+  - 'Espacios donde la perspectiva forma parte de la composición.'
 applications:
-  [
-    Referencia gráfica para una barandilla arquitectónica,
-    Estudio visual de montantes y pasamanos,
-  ]
-materials: [Acero como material conceptual, Acabado oscuro con acento cobrizo]
+  - 'Mantener un ritmo horizontal sereno.'
+  - 'Coordinar pasamanos y soportes.'
+  - 'Combinar acabado oscuro y acentos cálidos.'
+materials: ['Acero con acabado oscuro.', 'Detalle metálico en tono cobrizo.']
 featured: false
 images:
   - src: /images/optimized/project-horizon-railing/project-horizon-railing-1200.webp
-    alt: 'Barandilla metálica de líneas horizontales frente a un horizonte costero, imagen conceptual.'
+    alt: 'Barandilla metálica de líneas horizontales frente a un horizonte costero.'
     role: hero
     width: 1200
     height: 900
@@ -31,7 +31,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-17
   - src: /images/optimized/project-horizon-detail/project-horizon-detail-1200.webp
-    alt: 'Detalle de pasamanos y montantes metálicos en un interior conceptual.'
+    alt: 'Detalle interior de pasamanos metálico y montantes verticales.'
     role: gallery
     width: 1200
     height: 900
@@ -40,7 +40,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-08
 seo:
-  title: Horizonte | Barandilla conceptual
-  description: Estudio visual de una barandilla arquitectónica contemporánea, no ejecutada.
+  title: 'Horizonte | Diseño de barandilla metálica'
+  description: 'Una propuesta de barandilla de líneas horizontales, perfiles oscuros y detalles en tono cobrizo.'
   robots: noindex
 ---

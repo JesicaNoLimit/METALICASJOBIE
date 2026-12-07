@@ -60,8 +60,8 @@ await writeFile(manifestPath, manifest, 'utf8');
 const byteCount = await Promise.all(
   records.map(async ({ file }) => (await stat(file)).size),
 );
-console.log(
-  JSON.stringify(
+process.stdout.write(
+  `${JSON.stringify(
     {
       manifest: manifestPath,
       fileCount: records.length,
@@ -70,5 +70,5 @@ console.log(
     },
     null,
     2,
-  ),
+  )}\n`,
 );

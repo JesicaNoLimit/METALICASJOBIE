@@ -77,6 +77,12 @@ test('all localized portfolio listings and 18 conceptual detail routes render wi
       'content',
       'noindex, nofollow',
     );
+    const listingImages = page.locator('[data-project-card] img');
+    await listingImages.evaluateAll((elements) => {
+      elements.forEach((element) => {
+        (element as HTMLImageElement).loading = 'eager';
+      });
+    });
     await expect
       .poll(() =>
         page
@@ -102,6 +108,12 @@ test('all localized portfolio listings and 18 conceptual detail routes render wi
       await expect(page.locator('.project-gallery__item')).toHaveCount(
         project.galleryImages,
       );
+      const detailImages = page.locator('.project-detail img');
+      await detailImages.evaluateAll((elements) => {
+        elements.forEach((element) => {
+          (element as HTMLImageElement).loading = 'eager';
+        });
+      });
       await expect
         .poll(() =>
           page

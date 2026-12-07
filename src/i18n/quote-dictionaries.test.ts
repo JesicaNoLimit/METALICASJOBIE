@@ -8,6 +8,6 @@ describe('quote flow translations', () => {
   it('has matching field and option keys in all locales', () => {
     expect(quoteMessageDifferences()).toEqual([]);
     expect(getQuoteMessages('gl').stepNames).toHaveLength(5);
-    expect(getQuoteMessages('en').success).toContain('No data');
+    expect(getQuoteMessages('en').success).toContain('No request');
   });
 });

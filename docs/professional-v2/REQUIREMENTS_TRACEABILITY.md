@@ -100,3 +100,15 @@ Las pruebas usan Chromium y datos ficticios. La revisión con lector de pantalla
 | Teclado, galeria y wizard             | Playwright: skip link, menu/Escape/foco, dialogo nativo, cinco pasos y resultado.                                      | Recorridos automatizados aprobados; lector real no ejecutado.                                          |
 | Reflow, texto ampliado y preferencias | Anchuras 320/390/768/1024/1440/1920 representativas, espaciado custom y forced-colors.                                 | Sin overflow detectado en muestra; zoom real 200/400 % pendiente.                                      |
 | Tecnologias de asistencia             | Arbol de accesibilidad Chromium e instrucciones manuales preparadas.                                                   | Narrator no pudo verificarse por voz; NVDA no esta instalado. Ver `ASSISTIVE_TECHNOLOGY_TEST_PLAN.md`. |
+
+## Security and CI - Phase 5.3 update
+
+| Requirement                        | Implementation / evidence                                                                                              | Status                                                |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Reproducible dependency install    | `npm ci` completed in a temporary directory from package and lock files; 405 packages installed, zero audit advisories | Locally implemented; clean checkout build pending     |
+| Dependency vulnerability check     | `npm audit --audit-level=high` reported zero advisories; CI quality job runs it                                        | Local check passed; remote CI pending                 |
+| User text is not executed          | E2E with HTML/JS-looking description checks literal rendering and no execution                                         | Verified in three browser engines                     |
+| Privacy and no unauthorized egress | E2E observes browser storage and external requests in covered flows                                                    | Verified in tested routes; future hosting not covered |
+| Browser-engine compatibility       | 46 cases each in Chromium, Firefox and WebKit                                                                          | Verified in Playwright; real Safari/iOS pending       |
+| Reproducible CI without deploy     | Workflow has minimum permissions, pinned SHAs, quality/build, E2E matrix and axe                                       | YAML reviewed; remote GitHub execution pending        |
+| Hosting security headers           | Proposal documented without activating unvalidated policies                                                            | Pending approved domain/hosting                       |

@@ -112,3 +112,7 @@ Documentos de rendimiento disponibles: `PHASE_5_1_REPORT.md`, `PERFORMANCE_BASEL
 ## Estado tras Fase 5.2
 
 Accesibilidad automatizada revisada en 52 paginas estaticas, tres idiomas y cuatro estados de tema; se corrigieron seis problemas de contraste, semantica, nombres y proposito de campo. Las tres rutas con Lighthouse 96/98 puntuaron 100 en tres mediciones movil y escritorio. Esto no es una certificacion WCAG: la prueba real con lector de pantalla y el zoom nativo quedan pendientes. Consulte `PHASE_5_2_REPORT.md`, `ACCESSIBILITY_AUDIT.md`, `ACCESSIBILITY_FINDINGS.md`, `WCAG_TRACEABILITY_MATRIX.md` y `ASSISTIVE_TECHNOLOGY_TEST_PLAN.md`.
+
+## Phase 5.3 status
+
+Clean dependencies installed from the lockfile; npm audit reported no vulnerabilities. Validation: 40 Vitest, 46 Playwright tests per Chromium/Firefox/WebKit engine and 214 axe checks passed; static build, lint, formatting and Astro Check passed. The Services hero uses a different image from About. GitHub Actions is hardened and expanded, but remote execution is unverified. No Phase 5.3 commit, push, merge or deployment was made. See `PHASE_5_3_REPORT.md`, `SECURITY_AUDIT.md`, `DEPENDENCY_AUDIT.md`, `CROSS_BROWSER_COMPATIBILITY.md`, `CI_VALIDATION_REPORT.md` and `REPRODUCIBILITY_GUIDE.md`.

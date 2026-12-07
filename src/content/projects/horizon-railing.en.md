@@ -1,9 +1,9 @@
 ---
 locale: en
 slug: horizon-railing
-title: Horizon
-summary: A conceptual railing shapes an architectural boundary with horizontal lines.
-description: Horizon imagines a contemporary railing built around a continuous top line and regularly spaced vertical elements. The project studies proportion, rhythm and visual transparency; it does not certify safety, code compliance, regulatory dimensions or a real installation.
+title: 'Horizon'
+summary: 'Horizontal lines and slender profiles create an open visual boundary.'
+description: 'The railing follows the edge of a space in a horizontal sequence that keeps the view open. Handrail and support details complete a restrained composition, with a warm accent against a dark finish.'
 published: true
 projectId: horizon-railing
 translationGroupId: horizon-railing
@@ -12,18 +12,17 @@ classification: conceptual
 serviceId: railings-stairs
 categoryIds: [railings-stairs]
 designGoals:
-  [Continuous horizontal line, Balanced rhythm, Restrained visual presence]
+  - 'Architectural edges with visual continuity.'
+  - 'Spaces where the view is part of the composition.'
 applications:
-  [
-    Graphic reference for an architectural railing,
-    Visual study of posts and handrail,
-  ]
-materials:
-  [Steel as a conceptual material, Dark finish with copper-toned accent]
+  - 'Keep a calm horizontal rhythm.'
+  - 'Coordinate handrail and supports.'
+  - 'Pair a dark finish with warm accents.'
+materials: ['Steel with a dark finish.', 'Copper-toned metal detail.']
 featured: false
 images:
   - src: /images/optimized/project-horizon-railing/project-horizon-railing-1200.webp
-    alt: 'Conceptual horizontal metal railing facing a coastal horizon.'
+    alt: 'Horizontal metal railing facing a coastal horizon.'
     role: hero
     width: 1200
     height: 900
@@ -32,7 +31,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-17
   - src: /images/optimized/project-horizon-detail/project-horizon-detail-1200.webp
-    alt: 'Conceptual interior detail of a metal handrail and vertical supports.'
+    alt: 'Interior detail of a metal handrail and vertical supports.'
     role: gallery
     width: 1200
     height: 900
@@ -41,7 +40,7 @@ images:
     credit: ChatGPT Image Generation
     provenanceRef: chatgpt-image-generation-2026-12-06-image-08
 seo:
-  title: Horizon | Concept railing
-  description: Visual study of a contemporary architectural railing that has not been built.
+  title: 'Horizon | Metal railing design'
+  description: 'A railing proposal with horizontal lines, dark profiles and copper-toned details.'
   robots: noindex
 ---
