@@ -1,5 +1,9 @@
 # Hoja de ruta V2
 
+## Estado actual — Fase 5.4
+
+La comparación reproducible de laboratorio V1/V2 de la homepage se completó el 8 de diciembre de 2026 sobre el checkpoint `d7560b7`. Se midieron tres muestras por versión y perfil. Resultados, condiciones y límites: [PHASE_5_4_REPORT.md](PHASE_5_4_REPORT.md). No se inició Fase 6; cualquier fase posterior requiere autorización expresa.
+
 ## Estado tras Fase 5.3
 
 Auditoria de seguridad frontend, privacidad, dependencias, CI y compatibilidad funcional completada localmente. `npm ci` limpio en carpeta temporal, `npm audit` sin avisos, 40 unitarias, 46 E2E por cada motor Chromium/Firefox/WebKit, 214 axe, Astro Check de 114 archivos y build de 52 paginas aprobados. Se unifico el preview a `4397` y se cambio la imagen hero de Servicios por un recurso local distinto al de Nosotros. CI remota, hosting, lector real, zoom nativo y cabeceras de produccion siguen pendientes. Ver `PHASE_5_3_REPORT.md`. Siguiente propuesta: Fase 5.4, previa autorizacion y consolidacion explicita de estos cambios.
@@ -123,3 +127,9 @@ Barrido axe de 52 paginas HTML en tema claro, oscuro y sistema con ambas prefere
 Se revisó el copy de Inicio, Nosotros, Servicios, Portfolio, fichas y configurador en ES/GL/EN. El lenguaje repetitivo de demostración se redujo a avisos contextuales suficientes; Contacto y el contenido legal se preservaron. Se mantuvieron el transporte simulado, privacidad y `noindex`. Validaciones: 40 unitarias, 47 casos funcionales por cada motor Chromium/Firefox/WebKit, 214 axe, Astro Check de 114 archivos y build de 52 páginas. Revisión humana profesional de idiomas/legal y tareas de publicación continúan pendientes. Ver `PHASE_5_3_1_REPORT.md` y `COPY_AUDIT.md`.
 
 Fase 5.4 (comparativa V1/V2) sigue pendiente de autorización expresa.
+
+# Estado de cierre — Fase 6.1
+
+Fase 6.1 completa el cierre técnico y la preparación de publicación sin ampliar producto: consolidación documental y de código de la comparativa Fase 5.4 y revisión legal, protección del artefacto frente a la captura privada y checklist de release. No se ha desplegado ni integrado `main`.
+
+La publicación real sigue bloqueada por las condiciones de `PUBLICATION_CHECKLIST.md`: dominio/alojamiento, revisión legal y lingüística humana, derechos, tratamiento de evidencia académica, validación CI remota y comprobaciones del host. La siguiente actividad aprobada es la preparación del README en Fase 6.2; no se inicia en esta fase.

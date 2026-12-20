@@ -48,9 +48,17 @@ test('contact and legal pages render translated, transparent information in ever
     await page.goto(item.legal);
     await expect(page.locator('html')).toHaveAttribute('lang', item.locale);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.locator('.legal-toc a')).toHaveCount(7);
-    await expect(page.locator('.legal-sections > section')).toHaveCount(7);
-    await expect(page.locator('.legal-review-notice')).toBeVisible();
+    await expect(page.locator('.legal-toc a')).toHaveCount(4);
+    await expect(page.locator('.legal-sections > section')).toHaveCount(4);
+    await expect(page.locator('.legal-note')).toBeVisible();
+    await expect(page.locator('.legal-blocks > section')).toHaveCount(21);
+    await expect(page.locator('.legal-note')).toContainText(
+      item.locale === 'es'
+        ? 'carácter ilustrativo'
+        : item.locale === 'gl'
+          ? 'carácter ilustrativo'
+          : 'illustrative',
+    );
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       'content',
       'noindex, nofollow',

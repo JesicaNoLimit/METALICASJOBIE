@@ -3,11 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Heading from './Heading.astro';
 import { getDictionary, type Locale } from '../i18n/dictionaries';
 import { getPagePath } from '../i18n/routes';
-import { getContactLegal } from '../i18n/contact-legal';
+import { getLegalCopy } from '../i18n/legal-copy';
 
 const { locale } = Astro.props as { locale: Locale };
 const copy = getDictionary(locale);
-const content = getContactLegal(locale).legal;
+const content = getLegalCopy(locale);
 ---
 
 <BaseLayout
@@ -21,11 +21,14 @@ const content = getContactLegal(locale).legal;
       <p class="eyebrow">{content.eyebrow}</p>
       <Heading id="legal-title" level={1}>{content.title}</Heading>
       <p class="editorial-lead">{content.lead}</p>
-      <p class="legal-review-notice">{content.reviewNotice}</p>
     </div>
   </section>
 
   <div class="container legal-document">
+    <aside class="legal-note">
+      <span class="legal-note__icon" aria-hidden="true">i</span>
+      <p>{content.notice}</p>
+    </aside>
     <nav class="legal-toc" aria-label={content.contents}>
       <h2>{content.contents}</h2>
       <ol>
@@ -46,12 +49,23 @@ const content = getContactLegal(locale).legal;
             <Heading id={`${section.id}-title`} level={2}>
               {section.title}
             </Heading>
-            <p>{section.body}</p>
-            <ul>
-              {section.points.map((point) => (
-                <li>{point}</li>
+            <div class="legal-blocks">
+              {section.blocks.map((block) => (
+                <section id={block.id} aria-labelledby={`${block.id}-title`}>
+                  <Heading id={`${block.id}-title`} level={3}>
+                    {block.title}
+                  </Heading>
+                  <p>{block.body}</p>
+                  {block.points.length > 0 && (
+                    <ul>
+                      {block.points.map((point) => (
+                        <li>{point}</li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
               ))}
-            </ul>
+            </div>
           </section>
         ))
       }

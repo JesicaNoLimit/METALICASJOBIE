@@ -1,10 +1,10 @@
-# METÁLICAS JOBIE 2.0 — Diseño y arquitectura
+# METÁLICAS JOBIE 2.0 — Diseño, arquitectura y preparación de publicación
 
-## Estado vigente — Fase 4.7.1
+## Estado vigente — Fase 6.1
 
-Fases 0–4.6 completadas según sus informes; la revisión integrada de Fase 4.7.1 está implementada y validada localmente. Incluye recorridos completos, fallback móvil sin JavaScript y artefactos documentales de trazabilidad, publicación, producción de imágenes y consolidación Git. No se inició la producción de imágenes de Fase 4.7.2 ni la Fase 5. No hay commit, merge, push o despliegue. Consulte [PHASE_4_7_1_REPORT.md](PHASE_4_7_1_REPORT.md) como informe vigente; [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md) detalla lo realmente verificado.
+Fases 0–5.4 y la revisión legal previa a Fase 6.1 están completadas según sus informes. El cierre técnico incorpora la comparativa V1/V2, el copy legal ilustrativo, la exclusión post-build de la evidencia privada y condiciones de publicación. Sigue pendiente cualquier publicación pública: no hay dominio/aprobación de hosting y se mantienen `noindex, nofollow`. Consulte [PHASE_6_1_REPORT.md](PHASE_6_1_REPORT.md), [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md), [RELEASE_PLAN.md](RELEASE_PLAN.md), [REPOSITORY_HYGIENE_REPORT.md](REPOSITORY_HYGIENE_REPORT.md) y [LICENSING_AND_ATTRIBUTION.md](LICENSING_AND_ATTRIBUTION.md).
 
-Entregables complementarios: [IMAGE_PRODUCTION_MANIFEST.md](IMAGE_PRODUCTION_MANIFEST.md), [RELEASE_READINESS.md](RELEASE_READINESS.md) y [GIT_CONSOLIDATION_PLAN.md](GIT_CONSOLIDATION_PLAN.md). Las imágenes finales, dominio, hosting, revisión legal y lingüística humana siguen pendientes.
+El README principal de presentación se reserva para Fase 6.2. La evidencia original de evaluación contiene nombres y comentarios, se conserva fuera del build y no debe publicarse sin autorización; no se ha incorporado aquí.
 
 ## Estado tras Fase 4.3
 
@@ -47,6 +47,13 @@ Esta carpeta define la propuesta de producto, arquitectura, contenido, identidad
 | [IMAGE_ASSET_INVENTORY.md](IMAGE_ASSET_INVENTORY.md) | Clasificación real, destinos, tamaños y checksums |
 | [IMAGE_PROVENANCE.md](IMAGE_PROVENANCE.md) | Procedencia, transformaciones y derechos pendientes |
 | [IMAGE_OPTIMIZATION_REPORT.md](IMAGE_OPTIMIZATION_REPORT.md) | Método y tamaños de variantes/build |
+| [PHASE_5_4_REPORT.md](PHASE_5_4_REPORT.md) | Comparativa local V1/V2 y metodología Lighthouse |
+| [LEGAL_COPY_REVIEW.md](LEGAL_COPY_REVIEW.md) | Revisión informativa legal y privacidad en tres idiomas |
+| [PHASE_6_1_REPORT.md](PHASE_6_1_REPORT.md) | Cierre técnico y limitaciones de publicación |
+| [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md) | Bloqueos y controles previos a publicación |
+| [RELEASE_PLAN.md](RELEASE_PLAN.md) | Secuencia propuesta para una futura release |
+| [REPOSITORY_HYGIENE_REPORT.md](REPOSITORY_HYGIENE_REPORT.md) | Selección de evidencias, privacidad y tamaño |
+| [LICENSING_AND_ATTRIBUTION.md](LICENSING_AND_ATTRIBUTION.md) | Estado de licencias, recursos y créditos |
 
 ## Resumen de propuesta
 

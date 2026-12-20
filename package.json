@@ -34,7 +34,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/exclude-private-academic-evidence.mjs",
     "images:optimize": "node scripts/optimize-images.mjs",
     "images:inventory": "node scripts/image-inventory.mjs",
     "preview": "astro preview",

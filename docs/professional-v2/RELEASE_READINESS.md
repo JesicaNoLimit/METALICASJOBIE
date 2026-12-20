@@ -1,5 +1,23 @@
 # Preparación para publicación
 
+## Cierre técnico de Fase 6.1
+
+La Fase 6.1 consolida la comparación V1/V2 y la revisión editorial legal. El informe de cierre está en [PHASE_6_1_REPORT.md](PHASE_6_1_REPORT.md); la lista operativa, secuencia de release, higiene y licencias se documentan en [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md), [RELEASE_PLAN.md](RELEASE_PLAN.md), [REPOSITORY_HYGIENE_REPORT.md](REPOSITORY_HYGIENE_REPORT.md) y [LICENSING_AND_ATTRIBUTION.md](LICENSING_AND_ATTRIBUTION.md).
+
+La evidencia auténtica de calificación se mantiene fuera del build mediante el paso posterior a `astro build` de `npm run build`. El original aún está bajo `public/` y se sirve en modo desarrollo; no exponer dev ni publicar directamente `public/`. La imagen contiene nombres de pila y comentarios, por lo que queda fuera del commit y del README hasta contar con autorización y una copia pública redactada.
+
+Estado de cierre: **preparación técnica documentada, publicación pública pendiente**. Dominio, alojamiento, derechos, revisión jurídica/lingüística, CI remota y validación de cabeceras siguen pendientes.
+
+La instalación limpia aislada desde lockfile concluyó; npm informó cuatro vulnerabilidades moderadas en la cadena Astro/SVGO/CSS selector. Su auditoría detallada y limitaciones están en `PHASE_6_1_REPORT.md`. El arreglo recomendado automáticamente implica un cambio forzado de versión mayor y no se aplicó; revisar una resolución compatible antes de release.
+
+## Revisión editorial legal
+
+La página Legal presenta ahora una estructura ilustrativa localizada y describe los comportamientos de privacidad comprobados en el código local. No es revisión jurídica ni certificación de cumplimiento. Antes de una actividad real siguen pendientes titular y datos exigibles, tratamientos/bases/plazos según el caso, proveedor de alojamiento y sus registros, canal de derechos cuando proceda, derechos de recursos, dominio/jurisdicción y revisión profesional de textos y traducciones. Véase [LEGAL_COPY_REVIEW.md](LEGAL_COPY_REVIEW.md).
+
+## Comparación de laboratorio V1/V2 (Fase 5.4)
+
+Se registraron nuevas mediciones de Lighthouse sobre Inicio en previews locales comparables. No son métricas de campo ni validan el alojamiento futuro. La política `noindex, nofollow` permanece activa, y dominio, alojamiento, derechos, revisión legal/lingüística humana, cabeceras de producción, CI remota y accesibilidad manual continúan como condiciones pendientes. Véase [PHASE_5_4_REPORT.md](PHASE_5_4_REPORT.md).
+
 Estado de cierre de Fase 4.7.1: **no preparado para publicación pública**. La V2 sigue en desarrollo, lleva `noindex, nofollow`, no dispone de dominio o alojamiento aprobado, y utiliza una entidad y proyectos ficticios.
 
 ## Condiciones pendientes
@@ -16,7 +34,7 @@ Estado de cierre de Fase 4.7.1: **no preparado para publicación pública**. La 
 | Privacidad del hosting    | Pendiente                           | Repetir auditoría en despliegue real y documentar tratamientos de infraestructura                                                              |
 | Recursos e imágenes       | Pendiente                           | Confirmar derechos de recursos originales compartidos; producir recursos nuevos con procedencia/licencia registradas y aprobar su uso          |
 | Autoría académica         | Pendiente                           | Preservar créditos; confirmar permisos/coautoría antes de reutilizar materiales V1                                                             |
-| Evidencia de calificación | Pendiente                           | Incorporar manualmente solo evidencia académica auténtica autorizada; no generarla ni simularla                                                |
+| Evidencia de calificación | Resguardada; publicación pendiente  | Copia auténtica en `docs/academic-v1/evaluation/`; incluye nombres de pila, no entra en `dist` ni se incorpora al README sin aprobación        |
 | CI remota                 | Pendiente de verificación           | Revisar ejecución real de GitHub Actions, protección de ramas y versiones de runtime                                                           |
 | Accesibilidad             | Parcial                             | Auditoría formal y manual, lector de pantalla, navegadores/motores adicionales y verificación WCAG por especialista                            |
 | Rendimiento               | Pendiente                           | Lighthouse reproducible sobre build final y entorno representativo, Core Web Vitals de laboratorio y optimización de imágenes                  |

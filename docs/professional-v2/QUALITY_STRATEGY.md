@@ -1,5 +1,9 @@
 # Estrategia de calidad y medición
 
+## Comparación V1/V2 — Fase 5.4
+
+Se midió Inicio en Lighthouse 13.7.0 sobre previews estáticos locales con tres repeticiones por versión y perfil, y se informan medianas/rangos. V2 obtuvo LCP mediano de 365 ms escritorio y 1.656 ms móvil; transferencia observada 431.058 B y 545.369 B. V1: 2.005 ms y 11.779 ms de LCP; 2.224.187 B en ambos perfiles. Estas cifras son laboratorio local, no campo ni hosting de producción. SEO difiere por el `noindex, nofollow` intencional de V2. Detalle y JSON: [PHASE_5_4_REPORT.md](PHASE_5_4_REPORT.md), `reports/comparison-5-4/`.
+
 ## Evidencia de Fase 4.7.2
 
 El build comprobó las variantes en 52 páginas estáticas; un test E2E añadido recorre rutas representativas y valida que las imágenes locales se decodifican con dimensiones y alt y que los `<picture>` ofrecen fuentes responsive. La suite funcional de Playwright registró 44/44 aprobadas sobre preview estático; se excluyeron los tests de captura que escriben sobre carpetas históricas. El inventario del build mide 13,349,077 bytes en total, con 136 derivados de imagen que suman 11,629,900 bytes; no es una medición de descarga por visita. No se ejecutó Lighthouse. Los originales PNG no forman parte del `dist`.

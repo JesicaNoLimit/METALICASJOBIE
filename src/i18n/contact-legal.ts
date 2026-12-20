@@ -1,4 +1,5 @@
 import type { Locale } from './dictionaries';
+import { getLegalCopy } from './legal-copy';
 
 const content = {
   es: {
@@ -427,9 +428,9 @@ const content = {
 } as const;
 
 export function getContactLegal(locale: Locale) {
-  return content[locale];
+  return { contact: content[locale].contact, legal: getLegalCopy(locale) };
 }
 
 export function getContactLegalSource() {
-  return content.es;
+  return { contact: content.es.contact, legal: getLegalCopy('es') };
 }
