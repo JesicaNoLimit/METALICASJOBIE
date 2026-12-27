@@ -207,3 +207,11 @@ Pendiente: revisión humana de traducciones GL/EN, accesibilidad con tecnología
 - Describir materiales y servicios como posibilidades a definir, no como capacidades o garantías confirmadas.
 - No tocar canonical, sitemap, robots ni la política `noindex` durante la revisión editorial.
 - Ajustar ES/GL/EN para equivalencia semántica y tono natural; revisión humana profesional de traducciones permanece pendiente.
+
+## Remediación acotada de dependencias — Fase 6.3.3 (2026-12-27)
+
+- Mantener Astro `7.4.14`, `@astrojs/react` `7.1.9` y SVGO `4.1.0`; no degradar Astro.
+- Aplicar temporalmente overrides únicamente bajo `astro > svgo`: `css-select@7.0.0` y `css-what@8.1.0`. `domutils@4.1.2` se obtiene transitivamente, sin override independiente.
+- Aceptar que los paquetes forzados quedan fuera de los rangos declarados por SVGO. La validación del build/tests no convierte esto en soporte oficial.
+- Revisar advisories y compatibilidad cada 30 días. Retirar los overrides cuando upstream ofrezca rangos compatibles y repetir instalación limpia, audit, árbol, build y suites.
+- No reportar el resultado actual de 0 avisos como garantía de seguridad. Firefox y Prettier mantienen incidencias de validación documentadas; no se ocultan ni se debilitan los gates.

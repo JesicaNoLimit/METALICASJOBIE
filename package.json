@@ -49,5 +49,13 @@
     "test:e2e:preview": "playwright test --config playwright.preview.config.ts",
     "capture:phase-4-7-3": "playwright test --config playwright.captures.config.ts",
     "test:e2e:ui": "playwright test --ui"
+  },
+  "overrides": {
+    "astro": {
+      "svgo": {
+        "css-select": "7.0.0",
+        "css-what": "8.1.0"
+      }
+    }
   }
 }
