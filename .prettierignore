@@ -1,0 +1,25 @@
+# Preserve the academic implementation and its baseline evidence exactly.
+index.html
+nosotros.html
+servicios.html
+contacto.html
+README.md
+css/**
+js/**
+imagenes/**
+docs/academic-v1/**
+
+# Generated and installed content.
+node_modules/**
+dist/**
+.astro/**
+coverage/**
+playwright-report/**
+test-results/**
+
+# Raw Lighthouse reports are generated evidence and should remain byte-identical.
+docs/professional-v2/reports/performance/**/*.html
+docs/professional-v2/reports/performance/**/*.json
+docs/professional-v2/reports/accessibility/**/*.html
+docs/professional-v2/reports/accessibility/**/*.json
+docs/professional-v2/reports/comparison-5-4/**/*.json

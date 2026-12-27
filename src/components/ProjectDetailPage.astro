@@ -1,0 +1,197 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getDictionary, locales, type Locale } from '../i18n/dictionaries';
+import { getPagePath } from '../i18n/routes';
+import {
+  buildProjectPathMap,
+  getProjectPath,
+  projectQuotePath,
+} from '../i18n/projects';
+import { buildServicePathMap, getServicePath } from '../i18n/services';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Heading from './Heading.astro';
+import ProjectCard from './projects/ProjectCard.astro';
+import ProjectGallery from './projects/ProjectGallery.astro';
+import ResponsivePicture from './ResponsivePicture.astro';
+const { locale, project, projects, categories, services } = Astro.props as {
+  locale: Locale;
+  project: CollectionEntry<'projects'>;
+  projects: CollectionEntry<'projects'>[];
+  categories: CollectionEntry<'categories'>[];
+  services: CollectionEntry<'services'>[];
+};
+const copy = getDictionary(locale);
+const text = copy.projectPage;
+const data = project.data;
+const category = categories.find(
+  (entry) =>
+    entry.data.categoryId === data.categoryIds[0] &&
+    entry.data.locale === locale,
+);
+const service = services.find(
+  (entry) =>
+    entry.data.serviceId === data.serviceId &&
+    entry.data.locale === locale &&
+    entry.data.published,
+);
+const projectPaths = buildProjectPathMap(projects);
+const servicePaths = buildServicePathMap(services);
+const localizedPaths = Object.fromEntries(
+  locales.map((item) => [
+    item,
+    getProjectPath(projectPaths, item, data.projectId),
+  ]),
+) as Partial<Record<Locale, string>>;
+const relatedProjects = projects
+  .filter(
+    (entry) =>
+      entry.data.locale === locale &&
+      entry.data.projectId !== data.projectId &&
+      entry.data.categoryIds.some((id) => data.categoryIds.includes(id)),
+  )
+  .slice(0, 2);
+const quoteHref = projectQuotePath(locale, data.projectId, projects);
+const hero =
+  data.images.find((image) => image.role === 'hero') ?? data.images[0];
+---
+
+<BaseLayout
+  locale={locale}
+  currentPage="portfolio"
+  title={data.seo.title}
+  description={data.seo.description}
+  languageTargets={localizedPaths}
+>
+  <nav class="breadcrumbs container" aria-label={text.breadcrumb}>
+    <ol>
+      <li><a href={getPagePath(locale, 'home')}>{copy.nav.home}</a></li><li>
+        <a href={getPagePath(locale, 'portfolio')}>{copy.nav.work}</a>
+      </li><li aria-current="page">{data.title}</li>
+    </ol>
+  </nav>
+  <article class="project-detail">
+    <header class="project-detail__hero container">
+      <div class="project-detail__copy">
+        <p class="eyebrow">
+          {category?.data.label}
+        </p><Heading id="project-title" level={1}>{data.title}</Heading><p
+          class="editorial-lead"
+        >
+          {data.summary}
+        </p><p class="project-detail__notice">◇ {text.concept}</p>
+      </div>
+      {
+        hero && (
+          <figure class="project-detail__visual">
+            <>
+              <ResponsivePicture
+                className="project-detail__picture"
+                image={hero}
+                sizes="(min-width: 64rem) 50vw, 100vw"
+                loading="eager"
+                fetchPriority="high"
+              />
+            </>
+          </figure>
+        )
+      }
+    </header>
+    <section
+      class="project-detail__overview container"
+      aria-labelledby="project-overview"
+    >
+      <div>
+        <p class="eyebrow">{text.overview}</p><h2 id="project-overview">
+          {data.title}
+        </h2>
+      </div><div>
+        <p class="editorial-copy">{data.description}</p><div
+          class="project-detail__facts"
+        >
+          <section>
+            <h3>{text.goals}</h3><ul>
+              {data.designGoals.map((item) => <li>{item}</li>)}
+            </ul>
+          </section><section>
+            <h3>{text.applications}</h3><ul>
+              {data.applications.map((item) => <li>{item}</li>)}
+            </ul>
+          </section><section>
+            <h3>{text.materials}</h3><ul>
+              {data.materials.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+    <div class="container">
+      <ProjectGallery images={data.images} locale={locale} title={data.title} />
+    </div>
+    <section
+      class="project-detail__related container"
+      aria-labelledby="project-service-heading"
+    >
+      <div>
+        <p class="eyebrow">{text.relatedService}</p><h2
+          id="project-service-heading"
+        >
+          {service?.data.title}
+        </h2><p>{service?.data.summary}</p>
+      </div>{
+        service && (
+          <a
+            class="text-link"
+            href={getServicePath(servicePaths, locale, service.data.serviceId)}
+          >
+            {copy.servicePage.indexCta}
+            <span aria-hidden="true"> ↗</span>
+          </a>
+        )
+      }
+    </section>
+    {
+      relatedProjects.length > 0 && (
+        <section
+          class="project-detail__recommendations container"
+          aria-labelledby="related-projects-heading"
+        >
+          <>
+            <p class="eyebrow">{text.relatedEyebrow}</p>
+            <Heading id="related-projects-heading" level={2}>
+              {text.relatedProjects}
+            </Heading>
+            <div class="project-grid">
+              {relatedProjects.map((entry, index) => (
+                <ProjectCard
+                  project={entry}
+                  locale={locale}
+                  categories={categories.filter(
+                    (item) => item.data.locale === locale,
+                  )}
+                  paths={projectPaths}
+                  index={index}
+                />
+              ))}
+            </div>
+          </>
+        </section>
+      )
+    }
+    <section class="portfolio-cta">
+      <div class="container portfolio-cta__inner">
+        <div>
+          <p class="eyebrow">{copy.home.ctaEyebrow}</p><h2>
+            {text.quote}
+          </h2><p>{copy.portfolioPage.quoteBody}</p>
+        </div><a class="button" href={quoteHref}
+          >{copy.nav.quote}<span aria-hidden="true"> ↗</span></a
+        >
+      </div>
+    </section>
+    <div class="container project-detail__back">
+      <a class="text-link" href={getPagePath(locale, 'portfolio')}
+        >← {text.back}</a
+      >
+    </div>
+  </article>
+</BaseLayout>

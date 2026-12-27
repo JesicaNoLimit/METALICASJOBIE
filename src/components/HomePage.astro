@@ -1,0 +1,109 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { getDictionary, type Locale } from '../i18n/dictionaries';
+import { getPagePath } from '../i18n/routes';
+import { buildServicePathMap } from '../i18n/services';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Brand from './Brand.astro';
+import Button from './Button.astro';
+import Heading from './Heading.astro';
+import HomeServices from './home/HomeServices.astro';
+import HeroIllustration from './home/HeroIllustration.astro';
+import HomePortfolio from './home/HomePortfolio.astro';
+import HomeProcess from './home/HomeProcess.astro';
+import HomeQuoteCallout from './home/HomeQuoteCallout.astro';
+
+const { locale } = Astro.props as { locale: Locale };
+const copy = getDictionary(locale);
+const featuredIds = [
+  'doors-windows',
+  'railings-stairs',
+  'metal-structures',
+  'repair-fabrication',
+];
+const allCategories = await getCollection('categories');
+const allServices = await getCollection('services');
+const servicePaths = buildServicePathMap(allServices);
+const categories = featuredIds
+  .map((categoryId) =>
+    allCategories.find(
+      (entry) =>
+        entry.data.categoryId === categoryId && entry.data.locale === locale,
+    ),
+  )
+  .filter((entry): entry is CollectionEntry<'categories'> => Boolean(entry));
+const homeTitle = copy.home.headline + ' ' + copy.home.headlineAccent;
+---
+
+<BaseLayout
+  locale={locale}
+  currentPage="home"
+  title={homeTitle}
+  description={copy.home.heroBody}
+>
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="container home-hero__grid">
+      <div class="home-hero__copy">
+        <p class="eyebrow">{copy.home.heroEyebrow}</p>
+        <Heading id="home-title" level={1} class="home-hero__title">
+          {copy.home.headline}<span>{copy.home.headlineAccent}</span>
+        </Heading>
+        <p class="home-hero__lead">{copy.home.heroBody}</p>
+        <div class="home-hero__actions">
+          <Button href={getPagePath(locale, 'quote')}
+            >{copy.nav.quote}<span aria-hidden="true"> ↗</span></Button
+          >
+          <a
+            class="button button--secondary"
+            href={getPagePath(locale, 'portfolio')}
+            >{copy.nav.work}<span aria-hidden="true"> ↗</span></a
+          >
+        </div>
+      </div>
+      <HeroIllustration
+        alt={copy.home.heroAlt}
+        caption={copy.home.conceptLabel}
+      />
+      <a class="home-hero__scroll" href="#brand-intro"
+        ><span aria-hidden="true">↓</span>{copy.home.scrollLabel}</a
+      >
+    </div>
+  </section>
+
+  <section
+    class="home-section home-intro"
+    id="brand-intro"
+    aria-labelledby="intro-title"
+  >
+    <div class="container home-intro__grid">
+      <div class="home-intro__identity">
+        <Brand locale={locale} />
+        <p class="eyebrow">{copy.home.introEyebrow}</p>
+      </div>
+      <div class="home-intro__content">
+        <Heading id="intro-title" level={2}>{copy.home.introTitle}</Heading>
+        <p class="home-intro__body">{copy.home.introBody}</p>
+        <ul class="value-list" aria-label={copy.home.introEyebrow}>
+          {
+            copy.home.values.map((value) => (
+              <li>
+                <span aria-hidden="true">+</span>
+                {value.label}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <HomeServices
+    locale={locale}
+    categories={categories}
+    services={allServices.filter((service) => service.data.locale === locale)}
+    servicePaths={servicePaths}
+  />
+  <HomePortfolio locale={locale} />
+  <HomeProcess locale={locale} />
+  <HomeQuoteCallout locale={locale} />
+</BaseLayout>

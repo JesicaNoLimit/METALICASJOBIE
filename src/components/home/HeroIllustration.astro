@@ -1,0 +1,20 @@
+---
+import ResponsivePicture from '../ResponsivePicture.astro';
+import { editorialImages } from '../../lib/image-assets';
+
+const { alt, caption } = Astro.props as { alt: string; caption: string };
+---
+
+<figure class="hero-visual">
+  <ResponsivePicture
+    className="hero-visual__picture"
+    image={{ ...editorialImages.homeHero, alt }}
+    sizes="(min-width: 64rem) 46vw, 100vw"
+    loading="eager"
+    fetchPriority="high"
+  />
+  <figcaption>
+    <span class="eyebrow">{caption}</span><span aria-hidden="true">MJ — 01</span
+    >
+  </figcaption>
+</figure>

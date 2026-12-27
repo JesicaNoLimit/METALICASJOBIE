@@ -41,5 +41,5 @@ Si se necesita publicar la V1, hacerlo bajo una ruta aislada (`/academic-v1/`) m
 - Confirmar rama `develop/v2-professional-edition` en cada fase; usar commits pequeños con un tema y mensaje descriptivo.
 - Evitar `reset --hard`, `clean -fd`, rebase de commits compartidos, cherry-pick masivo y cambios de tags.
 - Revisar `git diff --stat`, `git diff --check`, estado y rutas afectadas antes de pedir revisión.
-- No hacer commit/push/merge/deploy sin autorización correspondiente. No se autoriza ninguno en Fase 2.
+- No hacer commit/push/merge/deploy sin autorización correspondiente. En Fase 3 tampoco se autoriza ninguna de esas acciones.
 - Pull requests explican alcance, screenshots, accesibilidad, tests, riesgos y datos usados; la evaluación académica se enlaza, no se replica.

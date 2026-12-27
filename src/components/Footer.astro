@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import Brand from './Brand.astro';
+import { getDictionary, type Locale } from '../i18n/dictionaries';
+import { getPagePath } from '../i18n/routes';
+import { buildServicePathMap, getServicePath } from '../i18n/services';
+const { locale, currentPage } = Astro.props as {
+  locale: Locale;
+  currentPage?: string;
+};
+const copy = getDictionary(locale);
+const categoryIds = [
+  'doors-windows',
+  'railings-stairs',
+  'metal-structures',
+  'repair-fabrication',
+];
+const entries = await getCollection('categories');
+const services = await getCollection('services');
+const servicePaths = buildServicePathMap(services);
+const featuredCategories = categoryIds
+  .map((categoryId) =>
+    entries.find(
+      (entry) =>
+        entry.data.categoryId === categoryId && entry.data.locale === locale,
+    ),
+  )
+  .filter((entry) => Boolean(entry));
+---
+
+<footer class="site-footer">
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <Brand locale={locale} />
+    </div>
+    <nav class="footer-nav" aria-label={copy.footerPrimary}>
+      <h2>{copy.footerPrimary}</h2>
+      <ul>
+        <li><a href={getPagePath(locale, 'about')}>{copy.nav.about}</a></li>
+        <li>
+          <a href={getPagePath(locale, 'services')}>{copy.nav.services}</a>
+        </li>
+        <li><a href={getPagePath(locale, 'portfolio')}>{copy.nav.work}</a></li>
+        <li><a href={getPagePath(locale, 'contact')}>{copy.nav.contact}</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-nav" aria-label={copy.footerServices}>
+      <h2>{copy.footerServices}</h2>
+      <ul>
+        {
+          featuredCategories.map(
+            (entry) =>
+              entry && (
+                <li>
+                  <a
+                    href={
+                      getServicePath(
+                        servicePaths,
+                        locale,
+                        entry.data.categoryId,
+                      ) ?? getPagePath(locale, 'services')
+                    }
+                  >
+                    {entry.data.label}
+                  </a>
+                </li>
+              ),
+          )
+        }
+      </ul>
+    </nav>
+    <div class="footer-meta">
+      <h2>{copy.nav.quote}</h2>
+      <a href={getPagePath(locale, 'quote')}
+        >{copy.nav.quote}<span aria-hidden="true"> ↗</span></a
+      >
+      <a
+        href={getPagePath(locale, 'legal')}
+        aria-current={currentPage === 'legal' ? 'page' : undefined}
+        >{copy.nav.legal}</a
+      >
+      <p>{copy.noContact}</p>
+      <a class="footer-top" href="#top"
+        ><span aria-hidden="true">↑</span>{copy.backToTop}</a
+      >
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>{copy.footerProject}</p>
+    <span>METÁLICAS JOBIE · 2.0</span>
+  </div>
+</footer>

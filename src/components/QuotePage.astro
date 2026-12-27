@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QuoteWizard, {
+  type QuoteProjectOption,
+  type QuoteServiceOption,
+} from './quote/QuoteWizard';
+import { getDictionary, type Locale } from '../i18n/dictionaries';
+import { getQuoteMessages } from '../i18n/quote-dictionaries';
+
+const { locale } = Astro.props as { locale: Locale };
+const [serviceEntries, projectEntries] = await Promise.all([
+  getCollection('services'),
+  getCollection('projects'),
+]);
+const services: QuoteServiceOption[] = serviceEntries
+  .filter((entry) => entry.data.published && entry.data.locale === locale)
+  .map((entry) => ({
+    id: entry.data.serviceId,
+    title: entry.data.title,
+    summary: entry.data.summary,
+  }));
+const projects: QuoteProjectOption[] = projectEntries
+  .filter((entry) => entry.data.published && entry.data.locale === locale)
+  .map((entry) => ({
+    id: entry.data.projectId,
+    title: entry.data.title,
+    serviceId: entry.data.serviceId ?? '',
+  }));
+// Static routes cannot know the browser's query string at build time. The island
+// validates runtime parameters against these published, localized records.
+const copy = getDictionary(locale);
+const messages = getQuoteMessages(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  currentPage="quote"
+  title={`${messages.title} | ${copy.name}`}
+  description={copy.pageDescriptions.quote}
+  robots="noindex, nofollow"
+>
+  <section class="quote-page section" aria-labelledby="quote-page-title">
+    <div class="container quote-page__intro">
+      <p class="eyebrow">{messages.demo}</p>
+      <h1 id="quote-page-title">{messages.title}</h1>
+      <p class="editorial-lead">{messages.intro}</p>
+      <p class="quote-page__privacy">{messages.privacyNote}</p>
+    </div>
+    <div class="container">
+      <QuoteWizard
+        client:load
+        locale={locale}
+        services={services}
+        projects={projects}
+      />
+      <p class="demo-notice" data-no-js-fallback>{messages.noScript}</p>
+      <script is:inline>
+        document.querySelector('[data-no-js-fallback]')?.remove();
+      </script>
+      <noscript>
+        <style>
+          .quote-wizard {
+            display: none !important;
+          }
+        </style>
+        <p class="demo-notice">{messages.noScript}</p>
+      </noscript>
+    </div>
+  </section>
+</BaseLayout>

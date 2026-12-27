@@ -1,0 +1,93 @@
+---
+import ResponsivePicture from '../ResponsivePicture.astro';
+import type { GalleryImage } from '../../schemas/content';
+
+const {
+  categoryId,
+  alt,
+  loading = 'lazy',
+  fetchPriority,
+} = Astro.props as {
+  categoryId: string;
+  alt: string;
+  loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
+};
+const { image } = Astro.props as { image?: GalleryImage };
+---
+
+<div
+  class:list={['service-art', 'service-art--' + categoryId]}
+  role="img"
+  aria-label={alt}
+>
+  {
+    image ? (
+      <ResponsivePicture
+        className="service-art__picture"
+        image={{ ...image, alt }}
+        sizes="(min-width: 64rem) 25vw, (min-width: 48rem) 50vw, 100vw"
+        loading={loading}
+        fetchPriority={fetchPriority}
+      />
+    ) : (
+      <svg viewBox="0 0 420 250" aria-hidden="true" focusable="false">
+        <path
+          class="service-art__frame"
+          d="M45 218V32h330v186M78 218V63h264v155M45 218h330"
+        />
+        {categoryId === 'doors-windows' && (
+          <>
+            <>
+              <path
+                class="service-art__line"
+                d="M210 63v155M78 144h264M98 82h89v44H98zm135 0h89v44h-89z"
+              />
+              <path class="service-art__accent" d="M210 63v155" />
+            </>
+          </>
+        )}
+        {categoryId === 'railings-stairs' && (
+          <>
+            <>
+              <path
+                class="service-art__line"
+                d="M78 178h48v-32h48v-32h48V82h48V63M78 192h264M91 166v26m48-40v40m48-56v56m48-72v72m48-88v88m48-104v104"
+              />
+              <path
+                class="service-art__accent"
+                d="M78 178h48v-32h48v-32h48V82h48V63"
+              />
+            </>
+          </>
+        )}
+        {categoryId === 'metal-structures' && (
+          <>
+            <>
+              <path
+                class="service-art__line"
+                d="M78 218V116l132-53 132 53v102M78 116h264M144 89v129m132-129v129M78 116l66 102m198-102-66 102m-66-155v155"
+              />
+              <path class="service-art__accent" d="m78 116 132-53 132 53" />
+            </>
+          </>
+        )}
+        {categoryId === 'repair-fabrication' && (
+          <>
+            <>
+              <path
+                class="service-art__line"
+                d="M112 92h196v96H112zM146 126h128m-128 31h84m72-99 31 34m-204 0 31-34"
+              />
+              <path
+                class="service-art__accent"
+                d="m282 76 31-31 31 31-31 31zm-169 112 31-31 31 31-31 31z"
+              />
+            </>
+          </>
+        )}
+      </svg>
+    )
+  }
+  <span class="service-art__index" aria-hidden="true">{categoryId}</span>
+</div>

@@ -1,0 +1,75 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../../i18n/dictionaries';
+import { getDictionary } from '../../i18n/dictionaries';
+import { getProjectPath, type ProjectPathMap } from '../../i18n/projects';
+import ResponsivePicture from '../ResponsivePicture.astro';
+const {
+  project,
+  locale,
+  categories,
+  paths,
+  index = 0,
+  loading = 'lazy',
+  headingLevel = 3,
+} = Astro.props as {
+  project: CollectionEntry<'projects'>;
+  locale: Locale;
+  categories: CollectionEntry<'categories'>[];
+  paths: ProjectPathMap;
+  index?: number;
+  loading?: 'eager' | 'lazy';
+  headingLevel?: 2 | 3;
+};
+const copy = getDictionary(locale);
+const data = project.data;
+const category = categories.find(
+  (entry) => entry.data.categoryId === data.categoryIds[0],
+);
+const hero =
+  data.images.find((image) => image.role === 'hero') ?? data.images[0];
+const href = getProjectPath(paths, locale, data.projectId) ?? '#';
+const HeadingTag = headingLevel === 2 ? 'h2' : 'h3';
+---
+
+<article
+  class="project-card"
+  data-project-card
+  data-category={data.categoryIds[0]}
+>
+  <a
+    class="project-card__visual"
+    href={href}
+    aria-label={`${String(index + 1).padStart(2, '0')}. ${copy.portfolioPage.openProject}: ${data.title}`}
+  >
+    <ResponsivePicture
+      className="project-card__picture"
+      image={hero}
+      sizes="(min-width: 70rem) 33vw, (min-width: 48rem) 50vw, 100vw"
+      loading={loading}
+    />
+    <span class="project-card__number"
+      >{String(index + 1).padStart(2, '0')}</span
+    >
+  </a>
+  <div class="project-card__body">
+    <div class="project-card__meta">
+      <span>{category?.data.label}</span><span class="project-card__badge"
+        >{copy.portfolioPage.concept}</span
+      >
+    </div>
+    <HeadingTag><a href={href}>{data.title}</a></HeadingTag>
+    <p>{data.summary}</p>
+    <p class="project-card__materials">
+      <span>{copy.portfolioPage.materials}:</span>
+      {
+        data.materials
+          .map((material) => material.replace(/[.!?]\s*$/, ''))
+          .join(' · ')
+      }
+    </p>
+    <a class="text-link" href={href}
+      >{copy.portfolioPage.openProject}<span aria-hidden="true"> ↗</span></a
+    >
+  </div>
+</article>

@@ -1,0 +1,32 @@
+---
+interface Props {
+  id?: string;
+  level?: 1 | 2 | 3;
+  eyebrow?: string;
+  class?: string;
+}
+const { id, level = 2, eyebrow, class: className = '' } = Astro.props;
+---
+
+{eyebrow && <p class="eyebrow">{eyebrow}</p>}
+{
+  level === 1 && (
+    <h1 id={id} class:list={['display', className]}>
+      <slot />
+    </h1>
+  )
+}
+{
+  level === 2 && (
+    <h2 id={id} class:list={['display', className]}>
+      <slot />
+    </h2>
+  )
+}
+{
+  level === 3 && (
+    <h3 id={id} class:list={['display', className]}>
+      <slot />
+    </h3>
+  )
+}

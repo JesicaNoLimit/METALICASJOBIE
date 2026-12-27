@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import ServiceDetailPage from '../../components/ServiceDetailPage.astro';
+import { serviceOrder } from '../../i18n/services';
+
+export async function getStaticPaths() {
+  const [services, categories] = await Promise.all([
+    getCollection('services'),
+    getCollection('categories'),
+  ]);
+  return services
+    .filter((service) => service.data.published && service.data.locale === 'es')
+    .sort(
+      (a, b) =>
+        serviceOrder.indexOf(
+          a.data.serviceId as (typeof serviceOrder)[number],
+        ) -
+        serviceOrder.indexOf(b.data.serviceId as (typeof serviceOrder)[number]),
+    )
+    .map((service) => ({
+      params: { slug: service.data.slug },
+      props: {
+        service,
+        allServices: services,
+        categoryLabel:
+          categories.find(
+            (category) =>
+              category.data.categoryId === service.data.categoryId &&
+              category.data.locale === 'es',
+          )?.data.label ?? service.data.title,
+      },
+    }));
+}
+
+const { service, allServices, categoryLabel } = Astro.props;
+---
+
+<ServiceDetailPage
+  locale="es"
+  service={service}
+  allServices={allServices}
+  categoryLabel={categoryLabel}
+/>

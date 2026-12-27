@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import PortfolioPage from '../../../components/PortfolioPage.astro';
+import { projectOrder, validateProjectRelations } from '../../../i18n/projects';
+const [projects, categories, services] = await Promise.all([
+  getCollection('projects'),
+  getCollection('categories'),
+  getCollection('services'),
+]);
+validateProjectRelations(projects, categories, services);
+const published = projects
+  .filter((entry) => entry.data.published && entry.data.locale === 'gl')
+  .sort(
+    (a, b) =>
+      projectOrder.indexOf(a.data.projectId as (typeof projectOrder)[number]) -
+      projectOrder.indexOf(b.data.projectId as (typeof projectOrder)[number]),
+  );
+---
+
+<PortfolioPage locale="gl" projects={published} categories={categories} />

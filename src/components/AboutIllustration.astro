@@ -1,0 +1,15 @@
+---
+import ResponsivePicture from './ResponsivePicture.astro';
+import { editorialImages } from '../lib/image-assets';
+
+const { title } = Astro.props as { title: string };
+---
+
+<figure class="about-illustration">
+  <ResponsivePicture
+    className="about-illustration__picture"
+    image={{ ...editorialImages.aboutMaterials, alt: title }}
+    sizes="(min-width: 64rem) 46vw, 100vw"
+  />
+  <figcaption class="eyebrow">MJ — 02 · {title}</figcaption>
+</figure>

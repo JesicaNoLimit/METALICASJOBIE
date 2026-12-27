@@ -1,0 +1,34 @@
+---
+import Heading from '../Heading.astro';
+import { getDictionary, type Locale } from '../../i18n/dictionaries';
+const { locale } = Astro.props as { locale: Locale };
+const copy = getDictionary(locale);
+---
+
+<section
+  class="home-section home-process"
+  id="process"
+  aria-labelledby="process-title"
+>
+  <div class="container">
+    <div class="section-heading section-heading--split">
+      <div>
+        <p class="eyebrow">{copy.home.processEyebrow}</p>
+        <Heading id="process-title" level={2}>{copy.home.processTitle}</Heading>
+      </div>
+      <p class="section-heading__aside">{copy.home.processBody}</p>
+    </div>
+    <ol class="process-list">
+      {
+        copy.home.processSteps.map((step) => (
+          <li class="process-step">
+            <>
+              <span class="process-step__number">{step.number}</span>
+              <h3>{step.title}</h3>
+            </>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

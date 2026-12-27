@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectDetailPage from '../../../components/ProjectDetailPage.astro';
+import { validateProjectRelations } from '../../../i18n/projects';
+export async function getStaticPaths() {
+  const [projects, categories, services] = await Promise.all([
+    getCollection('projects'),
+    getCollection('categories'),
+    getCollection('services'),
+  ]);
+  validateProjectRelations(projects, categories, services);
+  return projects
+    .filter((entry) => entry.data.published && entry.data.locale === 'en')
+    .map((project) => ({
+      params: { slug: project.data.slug },
+      props: {
+        project,
+        projects: projects.filter((item) => item.data.published),
+        categories,
+        services,
+      },
+    }));
+}
+const { project, projects, categories, services } = Astro.props;
+---
+
+<ProjectDetailPage
+  locale="en"
+  project={project}
+  projects={projects}
+  categories={categories}
+  services={services}
+/>

@@ -16,7 +16,7 @@ Al cerrar la fase, el único cambio del árbol de trabajo previsto es la carpeta
 
 ## 2. Servidor y condiciones de captura
 
-- Servidor: servidor estático de Python (`python -m http.server 8765 --directory C:\Users\jessi\Desktop\METALICASJOBIE`).
+- Servidor: servidor estático de Python (`python -m http.server 8765 --directory .`), ejecutado desde la raíz del repositorio.
 - URL local: `http://127.0.0.1:8765/`.
 - Navegador controlado por Chrome DevTools MCP; agente de usuario Chrome 158.0.0.0 en Windows 10 64-bit, según el informe Lighthouse. El sistema es Windows.
 - Screenshots: DPR 1; PNG de página completa, no recorte de viewport.

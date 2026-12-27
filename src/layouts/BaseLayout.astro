@@ -1,0 +1,220 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+import interLatinFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import spaceGroteskLatinFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { getDictionary, type Locale } from '../i18n/dictionaries';
+import { pageRoutes, type PageId } from '../i18n/routes';
+import {
+  buildHreflangAlternates,
+  canonicalHref,
+  type LocalePaths,
+} from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+  currentPage?: PageId | 'notFound';
+  title?: string;
+  description?: string;
+  robots?: string;
+  languageTargets?: LocalePaths;
+}
+const {
+  locale,
+  currentPage = 'home',
+  title,
+  description,
+  robots = 'noindex, nofollow',
+  languageTargets,
+} = Astro.props;
+const copy = getDictionary(locale);
+const pageTitle =
+  title ??
+  (currentPage !== 'notFound'
+    ? copy.pageTitles[currentPage]
+    : copy.notFoundTitle);
+const pageDescription =
+  description ??
+  (currentPage !== 'notFound'
+    ? copy.pageDescriptions[currentPage]
+    : copy.notFoundBody);
+const siteUrl = import.meta.env.PUBLIC_SITE_URL;
+const routePaths =
+  currentPage === 'notFound'
+    ? {}
+    : (languageTargets ?? pageRoutes[currentPage]);
+const canonical =
+  currentPage === 'notFound'
+    ? undefined
+    : canonicalHref(siteUrl, Astro.url.pathname);
+const alternates = buildHreflangAlternates(siteUrl, routePaths);
+---
+
+<!doctype html>
+<html lang={locale} data-theme="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content={robots} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href={interLatinFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href={spaceGroteskLatinFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <meta name="description" content={pageDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={copy.name} />
+    <meta property="og:title" content={`${pageTitle} | ${copy.name}`} />
+    <meta property="og:description" content={pageDescription} />
+    <meta
+      property="og:locale"
+      content={locale === 'gl' ? 'gl_ES' : locale === 'en' ? 'en_GB' : 'es_ES'}
+    />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <title>{pageTitle} | {copy.name}</title>
+    {canonical && <link rel="canonical" href={canonical} />}
+    {
+      alternates.map((item) => (
+        <link rel="alternate" hreflang={item.locale} href={item.href} />
+      ))
+    }
+    {
+      alternates.length > 0 && (
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={alternates.find((item) => item.locale === 'es')?.href}
+        />
+      )
+    }
+    <script is:inline>
+      document.documentElement.dataset.jsEnabled = 'true';
+      try {
+        const savedTheme = localStorage.getItem('jobie-theme-preference');
+        const validTheme = ['system', 'light', 'dark'].includes(savedTheme)
+          ? savedTheme
+          : 'system';
+        const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+        document.documentElement.dataset.themePreference = validTheme;
+        document.documentElement.dataset.theme =
+          validTheme === 'system' ? systemTheme : validTheme;
+      } catch {
+        document.documentElement.dataset.themePreference = 'system';
+        document.documentElement.dataset.theme = matchMedia(
+          '(prefers-color-scheme: dark)',
+        ).matches
+          ? 'dark'
+          : 'light';
+      }
+    </script>
+    <slot name="head" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">{copy.skip}</a>
+    <Header
+      locale={locale}
+      currentPage={currentPage}
+      languageTargets={languageTargets}
+    />
+    <main id="main-content" tabindex="-1"><slot /></main>
+    <Footer locale={locale} currentPage={currentPage} />
+    <script>
+      import {
+        isThemePreference,
+        persistThemePreference,
+        readThemePreference,
+        resolveTheme,
+      } from '../lib/theme';
+      const root = document.documentElement;
+      const themeChoices = Array.from(
+        document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]'),
+      );
+      const systemPreference = window.matchMedia(
+        '(prefers-color-scheme: dark)',
+      );
+      function getStorage(): Storage | null {
+        try {
+          return window.localStorage;
+        } catch {
+          return null;
+        }
+      }
+      function applyThemePreference(preference: string) {
+        const valid = isThemePreference(preference) ? preference : 'system';
+        root.dataset.themePreference = valid;
+        root.dataset.theme = resolveTheme(
+          valid,
+          systemPreference.matches ? 'dark' : 'light',
+        );
+        themeChoices.forEach((choice) => {
+          choice.setAttribute(
+            'aria-pressed',
+            String(choice.dataset.themeChoice === valid),
+          );
+        });
+      }
+      applyThemePreference(readThemePreference(getStorage()));
+      themeChoices.forEach((choice) =>
+        choice.addEventListener('click', () => {
+          const preference = choice.dataset.themeChoice;
+          if (!isThemePreference(preference)) return;
+          persistThemePreference(getStorage(), preference);
+          applyThemePreference(preference);
+        }),
+      );
+      systemPreference.addEventListener('change', () => {
+        if (root.dataset.themePreference === 'system')
+          applyThemePreference('system');
+      });
+      document
+        .querySelector<HTMLSelectElement>('[data-language-picker]')
+        ?.addEventListener('change', (event) => {
+          const target = event.currentTarget;
+          if (
+            target instanceof HTMLSelectElement &&
+            target.value.startsWith('/')
+          ) {
+            const quoteWizard = document.querySelector<HTMLElement>(
+              '[data-quote-wizard][data-dirty="true"]',
+            );
+            if (
+              quoteWizard &&
+              !window.confirm(quoteWizard.dataset.unsavedWarning ?? '')
+            ) {
+              target.value = window.location.pathname;
+              return;
+            }
+            const destination = new URL(target.value, window.location.origin);
+            const portfolio = document.querySelector<HTMLElement>(
+              '[data-portfolio-index]',
+            );
+            const category = portfolio?.dataset.activeCategory;
+            const allowed = [
+              ...document.querySelectorAll<HTMLElement>('[data-filter]'),
+            ]
+              .map((button) => button.dataset.filter)
+              .filter(Boolean);
+            if (category && category !== 'all' && allowed.includes(category))
+              destination.searchParams.set('category', category);
+            window.location.assign(destination.pathname + destination.search);
+          }
+        });
+    </script>
+  </body>
+</html>

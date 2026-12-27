@@ -1,0 +1,7 @@
+{
+  "categoryId": "foundation-demo-category",
+  "locale": "es",
+  "slug": "conceptual-demo",
+  "label": "Categoría conceptual (demo)",
+  "description": "Fixture no publicado para comprobar el loader de categorías."
+}

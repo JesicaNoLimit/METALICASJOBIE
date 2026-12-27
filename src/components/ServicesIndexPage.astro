@@ -1,0 +1,116 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getDictionary, type Locale } from '../i18n/dictionaries';
+import { buildServicePathMap, getServicePath } from '../i18n/services';
+import { getPagePath } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Heading from './Heading.astro';
+import ServiceArtwork from './home/ServiceArtwork.astro';
+import ResponsivePicture from './ResponsivePicture.astro';
+import { editorialImages } from '../lib/image-assets';
+
+const { locale, services, allServices } = Astro.props as {
+  locale: Locale;
+  services: CollectionEntry<'services'>[];
+  allServices: CollectionEntry<'services'>[];
+};
+const copy = getDictionary(locale);
+const content = copy.servicePage;
+const pathMap = buildServicePathMap(allServices);
+---
+
+<BaseLayout
+  locale={locale}
+  currentPage="services"
+  title={content.indexTitle}
+  description={content.indexLead}
+>
+  <section
+    class="editorial-hero services-hero"
+    aria-labelledby="services-page-title"
+  >
+    <div class="container editorial-hero__grid editorial-hero__grid--services">
+      <div class="editorial-hero__copy">
+        <p class="eyebrow">{content.eyebrow}</p>
+        <Heading id="services-page-title" level={1}
+          >{content.indexTitle}</Heading
+        >
+        <p class="editorial-lead">{content.indexLead}</p>
+        <a class="text-link" href={getPagePath(locale, 'about')}
+          >{content.aboutLink}<span aria-hidden="true"> ↗</span></a
+        >
+      </div>
+      <figure class="services-index-visual">
+        <ResponsivePicture
+          className="services-index-visual__picture"
+          image={{
+            ...editorialImages.servicesHero,
+            alt: content.indexHeroAlt,
+          }}
+          sizes="(min-width: 64rem) 42vw, 100vw"
+          loading="eager"
+          fetchPriority="high"
+        />
+        <figcaption class="services-index-visual__caption">
+          MJ — 02 · {content.eyebrow}
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="service-index-section" aria-labelledby="service-index-title">
+    <div class="container">
+      <div class="service-index-heading">
+        <p class="eyebrow">{content.indexTitle}</p>
+        <Heading id="service-index-title" level={2}
+          >{copy.home.servicesTitle}</Heading
+        >
+      </div>
+      <div class="service-editorial-list">
+        {
+          services.map((service, index) => {
+            const category = service.data.categoryId;
+            const href =
+              getServicePath(pathMap, locale, service.data.serviceId) ??
+              getPagePath(locale, 'services');
+            return (
+              <article
+                class:list={[
+                  'service-editorial',
+                  index % 2 ? 'service-editorial--reverse' : '',
+                ]}
+              >
+                <a
+                  class="service-editorial__visual"
+                  href={href}
+                  aria-label={`${content.indexCta}: ${service.data.title} · 0${index + 1} / ${category}`}
+                >
+                  <ServiceArtwork
+                    categoryId={category ?? 'metal-structures'}
+                    alt={service.data.image?.alt ?? service.data.title}
+                    image={service.data.image}
+                  />
+                  <span class="service-editorial__visual-caption">
+                    0{index + 1} / {category}
+                  </span>
+                </a>
+                <div class="service-editorial__copy">
+                  <p class="eyebrow">{service.data.slug}</p>
+                  <Heading level={2}>{service.data.title}</Heading>
+                  <p class="service-editorial__summary">
+                    {service.data.summary}
+                  </p>
+                  <p>{service.data.description}</p>
+                  <a class="text-link" href={href}>
+                    {content.indexCta}
+                    <span aria-hidden="true"> ↗</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
