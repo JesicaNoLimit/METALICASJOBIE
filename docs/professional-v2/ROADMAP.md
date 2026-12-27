@@ -133,3 +133,7 @@ Fase 5.4 (comparativa V1/V2) sigue pendiente de autorización expresa.
 Fase 6.1 completa el cierre técnico y la preparación de publicación sin ampliar producto: consolidación documental y de código de la comparativa Fase 5.4 y revisión legal, protección del artefacto frente a la captura privada y checklist de release. No se ha desplegado ni integrado `main`.
 
 La publicación real sigue bloqueada por las condiciones de `PUBLICATION_CHECKLIST.md`: dominio/alojamiento, revisión legal y lingüística humana, derechos, tratamiento de evidencia académica, validación CI remota y comprobaciones del host. La siguiente actividad aprobada es la preparación del README en Fase 6.2; no se inicia en esta fase.
+
+## Fase 6.3.3 — Remediación controlada de dependencias
+
+Se aplicó un override temporal de la cadena Astro/SVGO para css-select 7.0.0 y css-what 8.1.0, con domutils 4.1.2 transitivo. `npm audit` informa cero avisos y las pruebas Chromium, WebKit, axe, build, Astro Check, ESLint y Vitest aprobaron. Firefox no pudo ejecutar casos por `Target crashed`; Prettier detecta un documento previo. El override excede los rangos declarados por SVGO y requiere revisión cada 30 días y retirada al existir soporte oficial compatible. Ver `PHASE_6_3_3_REPORT.md`. Esta actualización no autoriza publicación ni cambia otras condiciones de release.

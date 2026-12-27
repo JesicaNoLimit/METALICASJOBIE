@@ -4,15 +4,18 @@ Estado a cierre de Fase 6.1. «Pendiente» significa que no hay evidencia sufici
 
 ## Bloqueos antes de publicación pública
 
+- [ ] Mantener documentado el override temporal de la cadena Astro/SVGO: `npm audit` y el gate de nivel high pasan en la resolución local, pero css-select/css-what exceden los rangos declarados por SVGO. Revisar cada 30 días y retirarlo cuando exista soporte upstream. Ver `PHASE_6_3_3_REPORT.md`.
+
 - [ ] Aprobar dominio y `PUBLIC_SITE_URL`; verificar canonical, hreflang, Open Graph, sitemap y redirecciones en ese host.
 - [ ] Elegir alojamiento y revisar sus logs, cookies técnicas, retención, ubicación, subprocesadores y medidas de seguridad.
 - [ ] Mantener `noindex, nofollow` hasta aprobar expresamente contenido, traducciones y rutas indexables.
 - [ ] Revisar legalmente la información ilustrativa y adaptarla a la entidad y tratamientos reales; no inventar identidad del responsable.
-- [ ] Confirmar derechos y condiciones de uso de recursos gráficos, fuentes, marca y materiales académicos compartidos.
+- [ ] Conservar notices y licencias de dependencias, fuentes y cualquier recurso de terceros; la autora autorizó la publicación de sus recursos propios. Mantener los créditos de la V1 colaborativa.
 - [ ] Revisar traducciones ES/GL/EN por una persona competente; revisión legal de las versiones publicadas.
-- [ ] No publicar la captura de calificación original: contiene nombres de pila y comentarios de evaluación. Obtener autorización de terceros y preparar una copia redactada en Fase 6.2 si se decide mostrarla.
-- [ ] Mantener el original fuera del contenido público y no servir `public/images/image.png` mediante un servidor de desarrollo expuesto.
+- [x] Publicar la captura auténtica de evaluación autorizada por la autora en el README, sin censurar el nombre de pila de Artem ni los comentarios. El respaldo íntegro se conserva fuera del checkout y `dist`; la copia documental de Git no forma parte del sitio.
+- [x] Retirar los originales duplicados de `public/` y del checkout después de verificar el respaldo privado permanente. No exponer Astro dev ni servir `public/` directamente.
 - [ ] Ejecutar CI remota real y revisar protección de rama antes de integrar.
+- [ ] Revisar Firefox en una ejecución real de GitHub Actions; no se declara aprobado hasta que esa ejecución termine correctamente.
 - [ ] Verificar cabeceras, CSP, caché, compresión y comportamiento de privacidad en el host elegido.
 
 ## Comprobaciones antes de generar artefacto

@@ -17,23 +17,25 @@ npx.cmd playwright install chromium
 npm.cmd run dev
 ```
 
-Abrir `http://localhost:4321/`, `http://localhost:4321/gl/` o `http://localhost:4321/en/`. La página solo verifica la base visual, los selectores y las rutas locales; no es una web comercial terminada.
+Abrir `http://localhost:4321/`, `http://localhost:4321/gl/` o `http://localhost:4321/en/`. El sitio contiene la homepage, páginas de servicios y portfolio, configurador local simulado, contacto e información legal ilustrativa. La identidad empresarial y los proyectos del portfolio son ficticios; no se procesan solicitudes comerciales.
 
 ## Scripts disponibles
 
-| Comando                    | Función                                                                              |
-| -------------------------- | ------------------------------------------------------------------------------------ |
-| `npm.cmd run dev`          | Servidor de desarrollo local.                                                        |
-| `npm.cmd run build`        | Genera las rutas estáticas en `dist/`.                                               |
-| `npm.cmd run preview`      | Sirve localmente el build generado.                                                  |
-| `npm.cmd run typecheck`    | Ejecuta `astro check`.                                                               |
-| `npm.cmd run lint`         | ESLint sobre el ámbito nuevo; el código V1 permanece excluido.                       |
-| `npm.cmd run format`       | Formatea archivos elegibles; `.prettierignore` protege legacy y evidencia académica. |
-| `npm.cmd run format:check` | Comprueba formato sin reescritura.                                                   |
-| `npm.cmd test`             | Ejecuta Vitest una vez.                                                              |
-| `npm.cmd run test:watch`   | Ejecuta Vitest en modo observación.                                                  |
-| `npm.cmd run test:e2e`     | Ejecuta Playwright en Chromium y levanta el servidor local automáticamente.          |
-| `npm.cmd run test:e2e:ui`  | Abre la interfaz de Playwright.                                                      |
+| Comando                        | Función                                                                              |
+| ------------------------------ | ------------------------------------------------------------------------------------ |
+| `npm.cmd run dev`              | Servidor de desarrollo local.                                                        |
+| `npm.cmd run build`            | Genera las rutas estáticas en `dist/`.                                               |
+| `npm.cmd run preview`          | Sirve localmente el build generado.                                                  |
+| `npm.cmd run typecheck`        | Ejecuta `astro check`.                                                               |
+| `npm.cmd run lint`             | ESLint sobre el ámbito nuevo; el código V1 permanece excluido.                       |
+| `npm.cmd run format`           | Formatea archivos elegibles; `.prettierignore` protege legacy y evidencia académica. |
+| `npm.cmd run format:check`     | Comprueba formato sin reescritura.                                                   |
+| `npm.cmd test`                 | Ejecuta Vitest una vez.                                                              |
+| `npm.cmd run test:watch`       | Ejecuta Vitest en modo observación.                                                  |
+| `npm.cmd run test:e2e`         | Ejecuta Playwright en Chromium y levanta el servidor local automáticamente.          |
+| `npm.cmd run test:e2e:ui`      | Abre la interfaz de Playwright.                                                      |
+| `npm.cmd run test:a11y`        | Ejecuta la matriz de auditoría automatizada con axe y Playwright.                    |
+| `npm.cmd run test:e2e:preview` | Ejecuta E2E sobre el preview estático de producción.                                 |
 
 ## URL pública y privacidad
 
@@ -41,4 +43,4 @@ Abrir `http://localhost:4321/`, `http://localhost:4321/gl/` o `http://localhost:
 
 ## Lockfile y CI
 
-Usar `npm ci` para respetar `package-lock.json`; no ejecutar `npm install` para actualizar dependencias sin revisión del diff y pruebas. GitHub Actions ejecuta instalación reproducible, typecheck, lint, formato, Vitest, build y E2E en Chromium; no contiene despliegue. Para nuevas versiones, validar engines/peer dependencies y regenerar el lockfile deliberadamente.
+Usar `npm ci` para respetar `package-lock.json`; no ejecutar `npm install` para actualizar dependencias sin revisión del diff y pruebas. GitHub Actions contiene jobs de calidad, pruebas por navegador y accesibilidad, pero no consta una ejecución remota verificada en esta fase y no contiene despliegue. El estado de npm audit y la cadena Astro/SVGO/CSS se documentan en `DEPENDENCY_AUDIT.md`; no considerar la auditoría histórica de Fase 5.3 como estado vigente.

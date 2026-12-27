@@ -1,12 +1,12 @@
 # METÁLICAS JOBIE 2.0 — Diseño, arquitectura y preparación de publicación
 
-## Estado vigente — Fase 6.1
+## Estado vigente — cierre local de publicación, Fase 6.5
 
-Fases 0–5.4 y la revisión legal previa a Fase 6.1 están completadas según sus informes. El cierre técnico incorpora la comparativa V1/V2, el copy legal ilustrativo, la exclusión post-build de la evidencia privada y condiciones de publicación. Sigue pendiente cualquier publicación pública: no hay dominio/aprobación de hosting y se mantienen `noindex, nofollow`. Consulte [PHASE_6_1_REPORT.md](PHASE_6_1_REPORT.md), [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md), [RELEASE_PLAN.md](RELEASE_PLAN.md), [REPOSITORY_HYGIENE_REPORT.md](REPOSITORY_HYGIENE_REPORT.md) y [LICENSING_AND_ATTRIBUTION.md](LICENSING_AND_ATTRIBUTION.md).
+La implementación funcional y visual de V2 está cerrada. El README raíz presenta ambas ediciones e incluye la evaluación académica auténtica autorizada, sin alteraciones, en `docs/academic-v1/evaluation/grade-10-feedback.png`; el build corporativo la excluye. La autora autorizó sus recursos propios. El override de dependencias sigue siendo temporal y debe revisarse cada 30 días. Firefox queda pendiente de una ejecución real de GitHub Actions. No se ha hecho push, merge ni despliegue; no hay URL pública aprobada y se mantiene `noindex, nofollow`.
 
-El README principal de presentación se reserva para Fase 6.2. La evidencia original de evaluación contiene nombres y comentarios, se conserva fuera del build y no debe publicarse sin autorización; no se ha incorporado aquí.
+El estado y las condiciones restantes están en [RELEASE_READINESS.md](RELEASE_READINESS.md), [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md), [PUBLICATION_MANIFEST.md](PUBLICATION_MANIFEST.md), [LICENSING_AND_ATTRIBUTION.md](LICENSING_AND_ATTRIBUTION.md) y [DEPENDENCY_AUDIT.md](DEPENDENCY_AUDIT.md). Los estados fechados de fases anteriores que siguen son **registros históricos**, no afirmaciones del estado actual.
 
-## Estado tras Fase 4.3
+## Estado tras Fase 4.3 — registro histórico
 
 Nosotros, Servicios y las doce fichas de servicio localizadas están implementados. Consulte [PHASE_4_3_REPORT.md](PHASE_4_3_REPORT.md). La validación final y las capturas siguen en curso; la revisión humana de gallego e inglés, derechos de imágenes, dominio y contenido legal continúa pendiente. No se ha hecho commit, merge, push ni despliegue. La Fase 4.4 no ha comenzado.
 
@@ -65,12 +65,12 @@ Esta carpeta define la propuesta de producto, arquitectura, contenido, identidad
 - Tema inicial del sistema, con elección manual persistente y soporte de movimiento reducido.
 - Adaptador simulado para el presupuesto. No se envían solicitudes reales ni se guardan datos personales en almacenamiento del navegador.
 - Sin CMS, base de datos, autenticación, panel ni proveedor de formularios.
-- Empresa ficticia de demostración; ningún dato empresarial se presenta como real.
+- Identidad empresarial de carácter demostrativo; ningún dato comercial se presenta como real. La evaluación académica enlazada en el README raíz no forma parte del sitio.
 - No se usan imágenes académicas; tipografías locales con licencia SIL OFL.
 
 ## Pendiente antes de páginas y contenido de producto
 
-Consultar [DECISIONS.md](DECISIONS.md). Continúan pendientes los derechos de imágenes, revisión humana de traducciones gallegas e inglesas, URL pública, datos verificables de contacto/legal y autorización de cualquier envío real futuro. El presupuesto permanece simulado.
+Consultar [RELEASE_READINESS.md](RELEASE_READINESS.md) y [DECISIONS.md](DECISIONS.md). Continúan pendientes el dominio y alojamiento, la revisión humana de traducciones y textos legales, comprobaciones del host y la validación remota de CI. El presupuesto permanece simulado y el sitio conserva `noindex, nofollow`.
 
 ## Estado Git al completar Fase 3
 

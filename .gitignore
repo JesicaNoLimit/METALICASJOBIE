@@ -18,6 +18,13 @@ blob-report/
 .env.*
 !.env.example
 
+# Local-only publication material, raw audit output, and accidental root file
+/debug.log
+/public/images/image.png
+/docs/academic-v1/evaluation/grade-10-feedback-original.png
+/docs/professional-v2/reports/performance/
+/tablish v2 architecture and technical foundations*
+
 # Editor and OS noise
 .vscode/
 .idea/

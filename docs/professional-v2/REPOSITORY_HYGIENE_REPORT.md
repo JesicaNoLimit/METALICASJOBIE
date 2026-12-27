@@ -1,5 +1,15 @@
 # Higiene del repositorio — Fase 6.1
 
+## Reevaluación de Fase 6.2
+
+- `docs/academic-v1/BASELINE.md` ya no contiene la ruta absoluta de la máquina: ahora documenta el comando con `--directory .`. La modificación corrige el árbol actual, pero **no elimina el dato de los commits históricos**. No se reescribió el historial.
+- El README raíz actual reemplaza las referencias personales de contacto del README previo por un resumen del proyecto. Las versiones anteriores del archivo permanecen en Git y `main` no se modificó; no se afirma que esos datos hayan desaparecido de la historia pública.
+- `.gitignore` ahora excluye específicamente `/debug.log`, `/public/images/image.png`, `/docs/academic-v1/evaluation/grade-10-feedback-original.png`, `/docs/professional-v2/reports/performance/` y el archivo accidental raíz cuyo nombre empieza por `tablish v2 architecture and technical foundations`. Las reglas no afectan a los masters de imágenes que ya están versionados y no los borran de Git.
+- El patrón genérico de identificador AWS dio tres coincidencias en los JSON Lighthouse desktop V2 de la comparación, dentro del campo de datos serializados. No se encontró una asignación de credencial ni otro contexto de autenticación; se clasifican como falsos positivos probables, no como secretos confirmados. La búsqueda de claves privadas y formatos habituales de token no encontró coincidencias en código/configuración versionados.
+- Los dos originales de evaluación siguen sin seguimiento, intactos y byte a byte idénticos: 116.354 bytes, SHA-256 `36c51df059e0415838329fb66cc3667e9a92f332eb130a36481f3fb5b5286aff`. Se recomienda guardar el original en un volumen cifrado con acceso restringido fuera del checkout y del directorio desplegable. No se movió ni eliminó ninguna copia.
+- La copia candidata para el README no se incorporó al repositorio ni al build. La decisión sobre qué nombre ocultar y la aprobación de permisos siguen pendientes.
+- El árbol rastreado suma 635 archivos y 218.757.674 bytes. Los 321 informes Lighthouse brutos locales (255.506.749 bytes) siguen intactos y quedan cubiertos por la regla de ignore.
+
 ## Elementos conservados y excluidos
 
 - Conservados: código, lockfile, workflow, pruebas y documentación seleccionada de las fases autorizadas; capturas comparativas y legales tras inspección.
