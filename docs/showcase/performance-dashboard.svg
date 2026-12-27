@@ -1,0 +1,134 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 1200 470"
+  role="img"
+  aria-labelledby="title desc"
+>
+  <title id="title">
+    V1 frente a V2 — resultados Lighthouse locales de laboratorio
+  </title>
+  <desc id="desc">
+    La homepage V2 mejora Performance y LCP en escritorio y móvil. La
+    transferencia baja 80,6 por ciento en escritorio y 75,5 por ciento en móvil.
+    V1 conserva mejor FCP y menos solicitudes.
+  </desc>
+  <rect width="1200" height="470" rx="8" fill="#F5F4F0" />
+  <text
+    x="42"
+    y="48"
+    fill="#101214"
+    font-family="Arial, sans-serif"
+    font-size="17"
+    font-weight="700"
+    letter-spacing="2"
+  >
+    PERFORMANCE SNAPSHOT · HOMEPAGE
+  </text>
+  <text
+    x="1158"
+    y="48"
+    fill="#51575D"
+    font-family="Arial, sans-serif"
+    font-size="12"
+    text-anchor="end"
+  >
+    LOCAL LAB · 3 RUNS / PROFILE
+  </text>
+  <path d="M42 66H1158" stroke="#A1A7AE" stroke-opacity=".65" />
+  <g font-family="Arial, sans-serif">
+    <text
+      x="42"
+      y="105"
+      fill="#51575D"
+      font-size="13"
+      font-weight="700"
+      letter-spacing="1.4"
+    >
+      LIGHTHOUSE PERFORMANCE
+    </text>
+    <text x="42" y="146" fill="#101214" font-size="15" font-weight="700">
+      Desktop
+    </text>
+    <rect x="160" y="128" width="440" height="24" rx="2" fill="#D8D8D4" />
+    <rect x="160" y="128" width="400" height="24" rx="2" fill="#A1A7AE" />
+    <text x="172" y="145" fill="#101214" font-size="12" font-weight="700">
+      V1 · 91
+    </text>
+    <rect x="650" y="128" width="440" height="24" rx="2" fill="#D8D8D4" />
+    <rect x="650" y="128" width="440" height="24" rx="2" fill="#D97732" />
+    <text x="662" y="145" fill="#101214" font-size="12" font-weight="700">
+      V2 · 100
+    </text>
+    <text x="42" y="185" fill="#101214" font-size="15" font-weight="700">
+      Mobile
+    </text>
+    <rect x="160" y="167" width="440" height="24" rx="2" fill="#D8D8D4" />
+    <rect x="160" y="167" width="330" height="24" rx="2" fill="#A1A7AE" />
+    <text x="172" y="184" fill="#101214" font-size="12" font-weight="700">
+      V1 · 75
+    </text>
+    <rect x="650" y="167" width="440" height="24" rx="2" fill="#D8D8D4" />
+    <rect x="650" y="167" width="440" height="24" rx="2" fill="#D97732" />
+    <text x="662" y="184" fill="#101214" font-size="12" font-weight="700">
+      V2 · 100
+    </text>
+  </g>
+  <path d="M42 216H1158" stroke="#A1A7AE" stroke-opacity=".55" />
+  <g font-family="Arial, sans-serif">
+    <text
+      x="42"
+      y="253"
+      fill="#51575D"
+      font-size="13"
+      font-weight="700"
+      letter-spacing="1.4"
+    >
+      LARGEST CONTENTFUL PAINT
+    </text>
+    <text x="42" y="294" fill="#101214" font-size="15" font-weight="700">
+      Desktop
+    </text>
+    <text x="160" y="294" fill="#51575D" font-size="14">2,005 s</text>
+    <rect x="260" y="277" width="350" height="20" rx="2" fill="#A1A7AE" />
+    <text x="650" y="294" fill="#51575D" font-size="14">0,365 s</text>
+    <rect x="748" y="277" width="64" height="20" rx="2" fill="#D97732" />
+    <text x="845" y="294" fill="#D97732" font-size="15" font-weight="700">
+      −81,8 %
+    </text>
+    <text x="42" y="332" fill="#101214" font-size="15" font-weight="700">
+      Mobile
+    </text>
+    <text x="160" y="332" fill="#51575D" font-size="14">11,779 s</text>
+    <rect x="260" y="315" width="350" height="20" rx="2" fill="#A1A7AE" />
+    <text x="650" y="332" fill="#51575D" font-size="14">1,656 s</text>
+    <rect x="748" y="315" width="98" height="20" rx="2" fill="#D97732" />
+    <text x="878" y="332" fill="#D97732" font-size="15" font-weight="700">
+      −85,9 %
+    </text>
+  </g>
+  <path d="M42 356H1158" stroke="#A1A7AE" stroke-opacity=".55" />
+  <g font-family="Arial, sans-serif">
+    <text
+      x="42"
+      y="398"
+      fill="#51575D"
+      font-size="13"
+      font-weight="700"
+      letter-spacing="1.4"
+    >
+      TRANSFERRED BY LIGHTHOUSE · HOMEPAGE
+    </text>
+    <text x="42" y="437" fill="#101214" font-size="14" font-weight="700">
+      Desktop −80,6 %
+    </text>
+    <text x="260" y="437" fill="#51575D" font-size="13">
+      2.224.187 B → 431.058 B
+    </text>
+    <text x="650" y="437" fill="#101214" font-size="14" font-weight="700">
+      Mobile −75,5 %
+    </text>
+    <text x="845" y="437" fill="#51575D" font-size="13">
+      2.224.187 B → 545.369 B
+    </text>
+  </g>
+</svg>
